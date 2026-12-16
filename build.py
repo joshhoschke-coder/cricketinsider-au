@@ -35,14 +35,15 @@ def main():
     for a, b in SITE_TEXT:
         page = page.replace(a, b)
     page = re.sub(r'<meta name="claude[^"]*"[^>]*>\s*', '', page)
-    shield = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 156'%3E%3Cpath "
-              "d='M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z' fill='%2312804A' stroke='%23F5B800' stroke-width='7'/%3E%3C/svg%3E")
     head = f'''<meta name="description" content="CricketInsider.au: the BBL|16 fixtures, ladder, results, club squads, signings, news and finals history, plus Australia's Test summer.">
 <meta name="theme-color" content="#0A1A2F">
 <meta property="og:title" content="CricketInsider.au">
 <meta property="og:description" content="Big Bash BBL|16 fixtures, ladder, results, squads, signings and news.">
 <meta property="og:url" content="https://cricketinsider.au/">
-<link rel="icon" href="{shield}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:18px 16px 110px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
 '''
     page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL|16 fixtures, ladder, squads &amp; news</title>', page, count=1, flags=re.S)
@@ -55,6 +56,9 @@ def main():
         if n.endswith('.json'):
             shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+    # the full shield logo, as the tab icon, search icon and phone home-screen icon
+    for n in os.listdir(os.path.join(ROOT, 'shell', 'icons')):
+        shutil.copy(os.path.join(ROOT, 'shell', 'icons', n), os.path.join(OUT, n))
     open(os.path.join(OUT, 'CNAME'), 'w').write('cricketinsider.au\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('built', len(os.listdir(OUT)), 'files')

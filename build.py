@@ -44,14 +44,21 @@ def main():
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:18px 16px 110px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
+<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
 '''
     page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL|16 fixtures, ladder, squads &amp; news</title>', page, count=1, flags=re.S)
     page = page.replace('</head>', head + '</head>', 1)
     foot = ('<footer class="site-foot">CricketInsider.au is an independent fan site and isn\'t affiliated with Cricket Australia, '
             'the BBL or its clubs. Follow <a href="https://www.instagram.com/cricketinsider.au/">@cricketinsider.au</a>.</footer>\n')
-    k = page.rfind('</body>')
-    page = page[:k] + foot + page[k:]
+    # the Insider.au network banner, linking the three Insider websites
+    banner = open(os.path.join(ROOT, 'shell', 'insider-banner.html'), encoding='utf-8').read()
+    bcss = open(os.path.join(ROOT, 'shell', 'insider-banner.css'), encoding='utf-8').read()
+    page = page.replace('</head>', '<style>' + bcss + '</style>\n</head>', 1)
+    # inside the page column, just above the menu, so the phone menu stays pinned over it
+    k = page.find('<nav class="nav"')
+    if k < 0:
+        k = page.rfind('</body>')
+    page = page[:k] + banner + foot + page[k:]
     for n in os.listdir(APP):
         if n.endswith('.json'):
             shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Builds the CricketInsider.au website from the CricketInsider.au artifact.
+
+  app/index.raw.html   the artifact's index.html, exactly as served (wrapper and all)
+  app/*.json           the artifact's data files (news, results, tests)
+Writes the public site into docs/ for GitHub Pages.
+"""
+import hashlib, os, re, shutil
+ROOT = os.path.dirname(os.path.abspath(__file__))
+APP, OUT = os.path.join(ROOT, 'app'), os.path.join(ROOT, 'docs')
+
+# words that describe the Instagram tools, which the public site leaves out
+SITE_TEXT = [
+    (', with Instagram graphics and captions for each day', ''),
+]
+# the Instagram buttons and panels, and the Reset button, stay on the Claude artifact only
+HIDE = '.ig-btn,.ig-panel,.lad-acts,#reset-btn{display:none!important}'
+
+def strip_wrapper(s):
+    # the artifact server wraps the page in its own document: keep only the page itself
+    i = s.find('<!DOCTYPE html>')
+    if i < 0:
+        i = s.find('<!doctype html>', 10)
+    if i > 0:
+        s = s[i:]
+        j = s.rfind('</body></html>')
+        if j > 0 and s.count('</html>') > 1:
+            s = s[:j]
+    return s
+
+def main():
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT)
+    page = strip_wrapper(open(os.path.join(APP, 'index.raw.html'), encoding='utf-8').read())
+    for a, b in SITE_TEXT:
+        page = page.replace(a, b)
+    page = re.sub(r'<meta name="claude[^"]*"[^>]*>\s*', '', page)
+    shield = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 156'%3E%3Cpath "
+              "d='M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z' fill='%2312804A' stroke='%23F5B800' stroke-width='7'/%3E%3C/svg%3E")
+    head = f'''<meta name="description" content="CricketInsider.au: the BBL|16 fixtures, ladder, results, club squads, signings, news and finals history, plus Australia's Test summer.">
+<meta name="theme-color" content="#0A1A2F">
+<meta property="og:title" content="CricketInsider.au">
+<meta property="og:description" content="Big Bash BBL|16 fixtures, ladder, results, squads, signings and news.">
+<meta property="og:url" content="https://cricketinsider.au/">
+<link rel="icon" href="{shield}">
+<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:18px 16px 110px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
+'''
+    page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL|16 fixtures, ladder, squads &amp; news</title>', page, count=1, flags=re.S)
+    page = page.replace('</head>', head + '</head>', 1)
+    foot = ('<footer class="site-foot">CricketInsider.au is an independent fan site and isn\'t affiliated with Cricket Australia, '
+            'the BBL or its clubs. Follow <a href="https://www.instagram.com/cricketinsider.au/">@cricketinsider.au</a>.</footer>\n')
+    k = page.rfind('</body>')
+    page = page[:k] + foot + page[k:]
+    for n in os.listdir(APP):
+        if n.endswith('.json'):
+            shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
+    open(os.path.join(OUT, 'CNAME'), 'w').write('cricketinsider.au\n')
+    open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+    print('built', len(os.listdir(OUT)), 'files')
+
+if __name__ == '__main__':
+    main()

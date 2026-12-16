@@ -384,7 +384,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <p class="sub" id="lad-sub"></p>
   <div class="lad-wrap"><table class="lad" id="lad-tbl">
    <caption class="sr">BBL|16 ladder</caption>
-   <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="No result">NR</th><th scope="col" class="n pts">Pts</th><th scope="col" class="n" title="Net run rate">NRR</th><th scope="col" class="n left" title="Regular-season games left"><span class="hide-sm">Games left</span><span class="show-sm">Left</span></th><th scope="col" class="n hide-sm" title="Most points still possible">Max pts</th><th scope="col" class="hide-sm">Form</th><th scope="col" class="hide-sm">Next game</th></tr></thead>
+   <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="No result">NR</th><th scope="col" class="n pts">Pts</th><th scope="col" class="n" title="Net run rate">NRR</th><th scope="col" class="n left" title="Regular-season games left"><span class="hide-sm">Games left</span><span class="show-sm">Left</span></th><th scope="col" class="hide-sm">Form</th><th scope="col" class="hide-sm">Next game</th></tr></thead>
    <tbody id="lad-body"></tbody>
   </table></div>
   <p class="lad-key"><span class="lad-sw"></span>Top four make the finals: 1st v 2nd in the Qualifier, 3rd v 4th in the Knockout. Tap a club for its page.</p>
@@ -969,7 +969,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   document.getElementById("lad-body").innerHTML=rows.map((x,i)=>{const t=T[x.k],nx=x.next;const opp=nx?(nx[2]===x.k?nx[3]:nx[2]):null;
    return `<tr class="${i===3?"cut":""}${i<4?" in":""}"><td class="c pos">${i+1}</td><td class="lclub"><a href="#clubs" data-team="${x.k}"><i style="background:${t.c}"></i><span><b>${t.s}</b><small>${t.n.slice(0,t.n.length-t.s.length).trim()}</small></span></a></td>
     <td class="n">${x.p}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.nr}</td><td class="n pts"><b>${x.pts}</b></td><td class="n nrr ${x.nrr>0?"up":x.nrr<0?"dn":""}">${x.p-x.nr?fmtN(x.nrr):"—"}</td>
-    <td class="n left"><b>${x.left}</b></td><td class="n hide-sm">${x.pts+2*x.left}</td>
+    <td class="n left"><b>${x.left}</b></td>
     <td class="hide-sm form">${x.form.length?x.form.slice(-5).map(r=>`<span class="fm-${r}" title="${r==="W"?"Won":r==="L"?"Lost":"No result"}">${r}</span>`).join(""):'<span class="muted">—</span>'}</td>
     <td class="hide-sm nxt">${nx?`${nx[2]===x.k?"v":"@"} <i class="dot" style="background:${T[opp].c}"></i>${T[opp].s} <small>${lday(nx)}</small>`:"—"}</td></tr>`}).join("")};
  document.getElementById("lad-body").addEventListener("click",e=>{const a=e.target.closest("a[data-team]");if(!a)return;TEAM=a.dataset.team;try{localStorage.setItem("bbl16team",TEAM)}catch(_){}drawClubs()});

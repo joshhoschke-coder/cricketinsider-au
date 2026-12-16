@@ -506,6 +506,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 .nb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;min-height:44px;border:none;border-radius:14px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none}
 .nb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nb[aria-current=page]{color:var(--gold);background:var(--goldsoft)}
+@media(min-width:1024px){.app>*{order:2}.app>.bar{order:0}.app>.nav{order:1;position:sticky;top:12px;bottom:auto;z-index:20;margin:0 auto;width:100%;box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(16,36,63,.96);box-shadow:0 8px 24px rgba(0,0,0,.35)}.nb{flex:1 1 0;flex-direction:row;justify-content:center;min-width:0;min-height:0;gap:8px;padding:10px 8px;border-radius:999px;font-size:14px;letter-spacing:.02em;white-space:nowrap}.nb svg{width:18px;height:18px}.nb:hover{color:var(--fg);background:rgba(255,255,255,.05)}.nb[aria-current=page]:hover{color:var(--gold);background:var(--goldsoft)}.page{scroll-margin-top:96px}}
 @media(max-width:600px){.nav{margin:auto -12px 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.nb{font-size:10px;padding:5px 1px;gap:3px;letter-spacing:0}.nb svg{width:21px;height:21px}}
 </style>
 <nav class="nav" aria-label="Pages">
@@ -988,6 +989,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 window.drawCal();
 /* pages */
 const PAGES=["home","clubs","fixtures","ladder","finals","news","signings"];
+addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0)});
 const route=()=>{let p=location.hash.slice(1);if(!PAGES.includes(p))p="home";
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(id===p)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
  try{window.scrollTo(0,0)}catch(e){}};

@@ -1,6 +1,85 @@
 {
- "updated": "2026-12-15T23:04:19Z",
+ "updated": "2026-12-16T08:27:58Z",
  "stories": [
+  {
+   "id": "c70",
+   "headline": "Aussies dealt big Hazlewood injury blow",
+   "url": "https://www.cricket.com.au/news/4624674/josh-hazlewood-injury-update-australia-v-new-zealand-test-series-latest-news-predicted-xi",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Josh Hazlewood will miss the second Test against New Zealand in Adelaide after lower back pain flared at training, with Australia hoping to have him back for the Boxing Day Test. Pat Cummins is also out of the Adelaide Test, Brendan Doggett has been called into the squad and Michael Neser looks set for a recall.",
+   "league": "Test"
+  },
+  {
+   "id": "c69",
+   "headline": "Hobart Hurricanes v Brisbane Heat: match preview",
+   "url": "https://www.cricket.com.au/news/4620385/hobart-hurricanes-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "no",
+   "teams": [
+    "Hurricanes",
+    "Heat"
+   ],
+   "summary": "Hobart start their season at home to Brisbane on Thursday night, with the first ball at 7:15pm AEDT. Ben McDermott leads the Hurricanes while regular captain Nathan Ellis recovers from a side strain.",
+   "league": "BBL"
+  },
+  {
+   "id": "e3",
+   "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
+   "url": "https://www.cricinfo.com/story/bbl-previews-ellis-david-key-for-hobart-hurricanes-melbourne-stars-lose-marcus-stoinis-1566693",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes",
+    "Stars"
+   ],
+   "summary": "A look at two clubs yet to play: Hobart keep most of their BBL|14 title side and add Shai Hope, though Matthew Wade has retired. The Stars have landed Finn Allen but are without Marcus Stoinis.",
+   "league": "BBL"
+  },
+  {
+   "id": "c67",
+   "headline": "BBL|16 opener makes history with record-breaking viewership",
+   "url": "https://www.cricket.com.au/news/4624579/bbl-16-big-bash-league-chennai-perth-scorchers-150-million-melbourne-renegades-breaks-records-viewership-numbers",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "teams": [
+    "Scorchers",
+    "Renegades"
+   ],
+   "summary": "The Chennai season opener, won by the Scorchers over the Renegades by four wickets, set a league viewership record. TV audiences topped 150 million worldwide, with over 100 million more streaming on JioHotstar and 24,731 at the ground.",
+   "date_exact": "yes",
+   "league": "BBL"
+  },
+  {
+   "id": "c68",
+   "headline": "Connolly backs in-form Scorchers skipper for Australia recall",
+   "url": "https://www.cricket.com.au/news/4624527/australia-test-side-t20i-odi-cooper-connolly-ashton-turner-perth-scorchers",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "teams": [
+    "Scorchers"
+   ],
+   "summary": "Cooper Connolly has backed Scorchers captain Ashton Turner to win back an Australian spot after his unbeaten 63 from 35 balls in the Chennai opener. Connolly joined the champions in India after a Shield game for WA, having missed out on the Test side.",
+   "date_exact": "yes",
+   "league": "BBL"
+  },
+  {
+   "id": "c66",
+   "headline": "'X-factor' Kiwi boost to lead Thunder rebound in BBL|16",
+   "url": "https://www.cricket.com.au/news/4624518/sydney-thunder-bbl16-big-bash-league-season-preview-availability-recruits-new-zealand-fast-bowlers-boult-ferguson-warner-flintoff-coach-konstas-bancroft-sams",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder"
+   ],
+   "summary": "New Zealand quicks Trent Boult and Lockie Ferguson head up a rebuilt Sydney Thunder attack. Andrew Flintoff takes over as coach on a two-year deal after the club came last in two of the past three seasons.",
+   "league": "BBL"
+  },
   {
    "id": "c65",
    "headline": "'The people care': Zampa reveals why he chose the Hurricanes",
@@ -727,66 +806,6 @@
    ],
    "summary": "On the eve of the WBBL|12 final, the Sixers re-signed New Zealand allrounder Melie Kerr and WBBL Young Gun Caoimhe Bray on two-year deals.",
    "league": "WBBL"
-  },
-  {
-   "id": "c1",
-   "headline": "No scores to settle: Inside Stokes' fresh start with Strikers",
-   "url": "https://www.cricket.com.au/news/4618680/ben-stokes-adelaide-strikers-big-bash-leagues-2026-2027-ex-england-captain-tim-paine-t20-cricket-bbl16",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "teams": [
-    "Strikers"
-   ],
-   "summary": "Ben Stokes is back in the Big Bash for the first time in 11 years. After stepping away from international cricket mid-year, the former England captain is treating his summer at Adelaide as a fresh start on his own terms.",
-   "date_exact": "no",
-   "league": "BBL"
-  },
-  {
-   "id": "c18",
-   "headline": "Finals heartbreak fuels Scorchers-Sixers title clash",
-   "url": "https://www.cricket.com.au/news/4618836/perth-scorchers-sydney-sixers-final-wbbl12-womens-big-bash-preview-gardner-perry-mooney-devine",
-   "source": "cricket.com.au",
-   "date": "2026-12-04",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Sixers"
-   ],
-   "summary": "Both sides lost finals a year ago and now meet for the WBBL|12 crown, a match-up of the league's two best bowling attacks plus its top two run-scorers, Ellyse Perry and Beth Mooney.",
-   "league": "WBBL"
-  },
-  {
-   "id": "c19",
-   "headline": "Home sweet home: Inglis 'excited' for maiden Perth Test",
-   "url": "https://www.cricket.com.au/news/4618746/josh-inglis-batting-record-in-perth-australia-v-new-zealand-test-series-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-04",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Josh Inglis, who made a century in Australia's last Test, is set to play his first Test in his home state and hopes his strong WACA record carries over to Perth Stadium.",
-   "league": "Test"
-  },
-  {
-   "id": "c20",
-   "headline": "Lyon fights back after Bancroft brilliance",
-   "url": "https://www.cricket.com.au/news/4618679/match-report-new-south-wales-sheffield-shield-2026-27-day-two-stats-highlights-latest-news-cameron-bancroft-jayden-goodwin",
-   "source": "cricket.com.au",
-   "date": "2026-12-04",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "WA opener Cameron Bancroft brought up his second Shield century of the summer late on day two at the SCG, after a tense exchange with recently dropped Test spinner Nathan Lyon.",
-   "league": "Sheffield Shield"
-  },
-  {
-   "id": "c21",
-   "headline": "Webster struggles again as Tassie pair dig deep",
-   "url": "https://www.cricket.com.au/news/4618684/match-report-south-australia-tasmanian-tigers-sheffield-shield-2026-27-day-two-stats-highlights-latest-news-gabe-bell",
-   "source": "cricket.com.au",
-   "date": "2026-12-04",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Dropped Test allrounder Beau Webster fell lbw for 26 on a slow day in Adelaide, as Australia prepares to add a 14th player to its squad for the Perth Test after this Shield round.",
-   "league": "Sheffield Shield"
   }
  ]
 }

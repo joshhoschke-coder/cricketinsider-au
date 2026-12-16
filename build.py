@@ -62,6 +62,10 @@ def main():
     for n in os.listdir(APP):
         if n.endswith('.json'):
             shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))
+    # visitor counts: Cloudflare Web Analytics
+    tag = open(os.path.join(ROOT, 'shell', 'analytics.html'), encoding='utf-8').read().strip()
+    k = page.rfind('</body>')
+    page = page[:k] + tag + '\n' + page[k:]
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
     # the full shield logo, as the tab icon, search icon and phone home-screen icon
     for n in os.listdir(os.path.join(ROOT, 'shell', 'icons')):

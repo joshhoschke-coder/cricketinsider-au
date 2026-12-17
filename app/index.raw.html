@@ -137,6 +137,7 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
  <div class="ptitle"><span class="kick">Clubs</span><h2>Pick a club</h2><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
  <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
  <div class="tbanner" id="team-banner"></div>
+ <div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div>
  <section class="panel" id="team-games">
   <h2>Upcoming games</h2>
   <p class="sub">Sydney time (AEDT). Tap a game to open it in Fixtures, with its last five meetings.</p>
@@ -186,7 +187,17 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 .tbtn i{width:6px;align-self:stretch;border-radius:3px;background:var(--c);flex:none}.tbtn span{display:flex;flex-direction:column;font-weight:900;font-style:italic;text-transform:uppercase;font-size:16px;line-height:1.1}
 .tbtn small{font-size:11px;font-style:normal;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .tbtn[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--c)}
-.tbanner{margin-bottom:14px}.tb-in{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 28%,var(--panel)) 0%,var(--panel) 65%);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tbanner{margin-bottom:14px}
+.fav-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:-4px 0 14px}
+.fav{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.fav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fav:hover{background:var(--goldsoft)}
+.fav[aria-pressed="true"]{background:var(--gold);color:var(--bg)}.fav[aria-pressed="true"] svg{fill:currentColor}
+.fav:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fav-note{font-size:12.5px;color:var(--muted)}
+.lad tr.is-mine td{background:color-mix(in srgb,var(--gold) 15%,var(--panel2));border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.lad tr.is-mine td.lclub b::after{content:" \2605";color:var(--gold)}
+@media(max-width:600px){.fx-bar select.sel{flex:1 1 0;min-width:0}.fx-bar .fx-mine{flex:none;min-height:44px}.fav-row{margin-top:0}}.tb-in{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 28%,var(--panel)) 0%,var(--panel) 65%);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .tb-name h2{margin:0;font-size:clamp(24px,4vw,34px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
 .tb-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}.tb-meta b{color:var(--fg)}
 .tb-next{font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.tb-next small{color:var(--muted)}
@@ -338,7 +349,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="rchips" id="comp-chips" role="group" aria-label="Show fixtures by competition"></div>
   <h2 id="fx-h">Every game</h2>
   <p class="sub" id="fx-sub">Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included.</p>
-  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
+  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><button type="button" class="fav fx-mine" id="fx-mine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
   <div id="fx-body"></div>
  </section>
 </section>
@@ -613,12 +624,19 @@ tick();const clock=setInterval(tick,1000);
 /* clubs */
 let roleF="ALL";
 let TEAM=null;try{const v=localStorage.getItem("bbl16team");if(v&&T[v])TEAM=v}catch(e){}
+/* my team: the Clubs page opens on it, the ladder highlights it, Fixtures has a My team button */
+let MYTEAM=null;try{const v=localStorage.getItem("bbl16myteam");if(v&&T[v])MYTEAM=v}catch(e){}
+if(MYTEAM)TEAM=MYTEAM;
+const drawFav=()=>{const b=document.getElementById("fav-btn");if(!b)return;const on=MYTEAM===TEAM;b.setAttribute("aria-pressed",on);document.getElementById("fav-lbl").textContent=on?"My team":"Make this my team";
+ document.getElementById("fav-note").textContent=on?"The Clubs page opens on the "+T[TEAM].s+" each time you visit, on this device. Tap again to clear.":MYTEAM?"Your team is the "+T[MYTEAM].s+". Tap to switch to the "+T[TEAM].s+".":"The Clubs page opens on your team each time you visit, on this device.";
+ if(window.drawFxMine)window.drawFxMine()};
+document.getElementById("fav-btn").addEventListener("click",()=>{MYTEAM=MYTEAM===TEAM?null:TEAM;try{if(MYTEAM)localStorage.setItem("bbl16myteam",MYTEAM);else localStorage.removeItem("bbl16myteam")}catch(e){}drawFav();if(window.drawLadder)window.drawLadder()});
 if(!TEAM)TEAM=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n))[0];
 function drawClubs(){const k=TEAM,sq=SQ[k];
  const groups=ROLES.filter(([r])=>roleF==="ALL"||r===roleF).map(([r,lab,col])=>{const ps=sq.filter(p=>p[1]===r);if(!ps.length)return "";
   return `<div class="rgrp"><span class="rl"><i style="background:${col}"></i>${lab} <em>${ps.length}</em></span><ul class="pl">${ps.map(([nm,,f=""])=>`<li><b>${esc(nm)}</b>${f.includes("c")?'<span class="tg cap">Captain</span>':""}${f.includes("o")?'<span class="tg os">Overseas</span>':""}${f.includes("r")?'<span class="tg rp">Replacement</span>':""}${f.includes("x")?'<span class="tg inj">Injured: out for the season</span>':""}</li>`).join("")}</ul></div>`}).join("");
  document.getElementById("club-list").innerHTML=`<div class="club tsquad">${groups||'<p class="none">None in this role.</p>'}</div>`;
- if(window.drawTeam)window.drawTeam()}
+ if(window.drawTeam)window.drawTeam();drawFav()}
 const rchips=document.getElementById("role-chips");
 rchips.innerHTML=[["ALL","All players"],["BAT","Batters"],["WK","Wicketkeepers"],["AR","All-rounders"],["BWL","Bowlers"]].map(([v,l])=>`<button type="button" class="rchip" data-r="${v}" aria-pressed="${v==="ALL"}">${l}</button>`).join("");
 rchips.addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;roleF=b.dataset.r;for(const c of rchips.children)c.setAttribute("aria-pressed",c===b);drawClubs()});
@@ -798,6 +816,11 @@ document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target
   resultLine:w?`${w.n} won by ${r.margin}${r.note?" "+r.note:""}`:(r.margin||""),venue:V[f[4]],pom:r.pom||"",top:r.top||[],summary:r.summary||"",footer:r.source?`Full scorecard at ${r.source}`:"Full scorecard at cricket.com.au",file:`match${r.m}`,caption:resCaption(r,f)},b.closest(".msum").querySelector(".ig-panel"))});
 const pick=k=>{club=k;comp="BBL";try{localStorage.setItem("bbl16comp","BBL")}catch(e){}sel.value=k;try{localStorage.setItem("bbl16club",k)}catch(e){}drawFx()};
 sel.addEventListener("change",()=>pick(sel.value));
+const fxMine=document.getElementById("fx-mine");
+window.drawFxMine=()=>{fxMine.setAttribute("aria-pressed",!!MYTEAM&&club===MYTEAM);fxMine.title=MYTEAM?"Show the "+T[MYTEAM].s+"'s games":"Pick your team on the Clubs page";fxMine.querySelector("span").textContent=MYTEAM?"My team · "+T[MYTEAM].s:"My team"};
+fxMine.addEventListener("click",()=>{if(!MYTEAM){location.hash="clubs";return}pick(club===MYTEAM?"ALL":MYTEAM);window.drawFxMine()});
+sel.addEventListener("change",()=>window.drawFxMine());
+window.drawFxMine();
 
 drawFx();
 
@@ -959,7 +982,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   document.getElementById("lad-sub").textContent=played?`After ${played} of 40 regular-season games. Sydney time.`:"No games played yet: every club is on zero.";
   const fmtN=n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(3);
   document.getElementById("lad-body").innerHTML=rows.map((x,i)=>{const t=T[x.k],nx=x.next;const opp=nx?(nx[2]===x.k?nx[3]:nx[2]):null;
-   return `<tr class="${i===3?"cut":""}${i<4?" in":""}"><td class="c pos">${i+1}</td><td class="lclub"><a href="#clubs" data-team="${x.k}"><i style="background:${t.c}"></i><span><b>${t.s}</b><small>${t.n.slice(0,t.n.length-t.s.length).trim()}</small></span></a></td>
+   return `<tr class="${i===3?"cut":""}${i<4?" in":""}${x.k===MYTEAM?" is-mine":""}"><td class="c pos">${i+1}</td><td class="lclub"><a href="#clubs" data-team="${x.k}"><i style="background:${t.c}"></i><span><b>${t.s}</b><small>${t.n.slice(0,t.n.length-t.s.length).trim()}</small></span></a></td>
     <td class="n">${x.p}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.nr}</td><td class="n pts"><b>${x.pts}</b></td><td class="n nrr ${x.nrr>0?"up":x.nrr<0?"dn":""}">${x.p-x.nr?fmtN(x.nrr):"—"}</td>
     <td class="n left"><b>${x.left}</b></td>
     <td class="hide-sm form">${x.form.length?x.form.slice(-5).map(r=>`<span class="fm-${r}" title="${r==="W"?"Won":r==="L"?"Lost":"No result"}">${r}</span>`).join(""):'<span class="muted">—</span>'}</td>

@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-17T11:08:44Z",
+ "updated": "2026-12-17T13:13:27Z",
  "stories": [
+  {
+   "id": "c76",
+   "headline": "Owen, Meredith injured on horror night for Hobart",
+   "url": "https://www.cricket.com.au/news/4625148/match-report-hobart-hurricanes-v-brisbane-heat-bbl-16-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-17",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes",
+    "Heat"
+   ],
+   "summary": "The Heat chased down the Hurricanes' 157/8 with five wickets and four balls to spare, led by Bevon Jacobs' unbeaten 50 and 44 from Marnus Labuschagne. Hobart also lost Mitch Owen to a lower-leg problem, though his Achilles was cleared, while Riley Meredith needs scans after hurting his right arm in the warm-up.",
+   "league": "BBL"
+  },
+  {
+   "id": "e4",
+   "headline": "PCB denies Shadab NOC to play in BBL for Melbourne Stars",
+   "url": "https://www.espn.com/cricket/story/_/id/50800638/pcb-denies-shadab-khan-noc-play-bbl-melbourne-stars",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-17",
+   "date_exact": "yes",
+   "teams": [
+    "Stars"
+   ],
+   "summary": "Pakistan's cricket board has turned down Shadab Khan's request for clearance to join the Stars this season. He has reportedly already used up the overseas leagues his central contract allows.",
+   "league": "BBL"
+  },
   {
    "id": "c75",
    "headline": "'Plenty of options': Siddle to captain Stars amid injury turmoil",
@@ -780,33 +807,6 @@
    ],
    "summary": "After losing two of the last three finals, Sixers allrounder Joel Davies says the frustration is building and believes this squad has what it takes to finally win BBL|16.",
    "league": "BBL"
-  },
-  {
-   "id": "c25",
-   "headline": "How Vics, Gades pace weapon rocketed from 'clubbie' to 150kph",
-   "url": "https://www.cricket.com.au/news/4616583/matt-hennig-victoria-melbourne-renegades-150kph-speed-gun-sheffield-shield-one-day-cup-bbl-st-kilda-crosthwaite-obrien-rocket-factory",
-   "source": "cricket.com.au",
-   "date": "2026-12-06",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades"
-   ],
-   "summary": "Until recently Matt Hennig was a part-time St Kilda club quick with an office job, but newfound 150kph pace and a 6-46 Shield haul for Victoria have earned him a Renegades deal and a spot on the trip to the Chennai opener.",
-   "league": "BBL"
-  },
-  {
-   "id": "c10",
-   "headline": "Sixers secure third WBBL title after final-over thriller",
-   "url": "https://www.cricket.com.au/news/4619259/wbbl-12-coin-toss-sydney-sixers-perth-scorchers-final-ash-gardner-beth-mooney-final-thrilling-finish",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Scorchers"
-   ],
-   "summary": "The Sixers edged out the Scorchers by one wicket with a ball left in a tense, low-scoring WBBL|12 final at North Sydney Oval. Captain Ash Gardner led the way with three wickets and a top score of 40.",
-   "league": "WBBL"
   }
  ]
 }

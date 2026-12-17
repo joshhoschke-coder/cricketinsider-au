@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-16T08:27:58Z",
+ "updated": "2026-12-17T01:03:30Z",
  "stories": [
+  {
+   "id": "s3",
+   "headline": "David Warner blitz falls short as Adelaide Strikers claim BBL victory in Canberra",
+   "url": "https://www.codesports.com.au/sport/david-warner-blitz-falls-short-as-adelaide-strikers-claim-bbl-victory-in-canberra/news-story/ebbd85c1337e349c73e2fb22f33e528d",
+   "source": "CODE Sports",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Thunder"
+   ],
+   "summary": "The Strikers' 3-223, built around Matt Short's 78 with five sixes, was the highest BBL score made at Manuka Oval. Ben Stokes drew the attention beforehand, but it was his new teammates who shone as the Thunder fell short despite David Warner's knock.",
+   "league": "BBL"
+  },
+  {
+   "id": "c73",
+   "headline": "Warner, Bancroft blast half-tons in loss to red-hot Strikers",
+   "url": "https://www.cricket.com.au/news/4624679/match-report-sydney-thunder-v-adelaide-strikers-bbl-16-stats-highlights-latest-news-matt-short-david-warner-mark-chapman-haris-rauf",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Thunder"
+   ],
+   "summary": "Adelaide opened their season with an 18-run win in Canberra, where Matt Short's 78 set up 3-223, the best BBL total made at Manuka Oval. David Warner (76) and Cameron Bancroft (54) kept the Thunder in the chase, but Haris Rauf's 5-32 held them to 8-205.",
+   "league": "BBL"
+  },
   {
    "id": "c70",
    "headline": "Aussies dealt big Hazlewood injury blow",
@@ -11,6 +39,33 @@
    "teams": [],
    "summary": "Josh Hazlewood will miss the second Test against New Zealand in Adelaide after lower back pain flared at training, with Australia hoping to have him back for the Boxing Day Test. Pat Cummins is also out of the Adelaide Test, Brendan Doggett has been called into the squad and Michael Neser looks set for a recall.",
    "league": "Test"
+  },
+  {
+   "id": "c72",
+   "headline": "Ellis to miss Hurricanes opener as interim skipper revealed",
+   "url": "https://www.cricket.com.au/news/4624663/nathan-ellis-injury-update-ben-mcdermott-captain-shai-hope-nikhil-chaudhary-hobart-hurricanes-predicted-xi-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes",
+    "Heat"
+   ],
+   "summary": "A side strain picked up on Australia's ODI tour of South Africa in September keeps Nathan Ellis out of Hobart's first game, against Brisbane on 17 December. Ben McDermott, back from back trouble and appendicitis, will captain in his place.",
+   "league": "BBL"
+  },
+  {
+   "id": "c71",
+   "headline": "Hurricanes stacked with international talent for BBL|16 tilt",
+   "url": "https://www.cricket.com.au/news/4624656/hobart-hurricanes-bbl16-big-bash-league-season-preview-availability-recruits-adam-zampa-rishad-hossain-shai-hope-ellis-mcdermott-news-jeff-vaughan-interview",
+   "source": "cricket.com.au",
+   "date": "2026-12-16",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes"
+   ],
+   "summary": "Hobart go into BBL|16 among the fancied sides after adding Adam Zampa on a two-year deal to a squad already full of Australian T20 players. The season preview looks at the club's recruits and who is available.",
+   "league": "BBL"
   },
   {
    "id": "c69",
@@ -746,66 +801,6 @@
    "teams": [],
    "summary": "Jake Weatherald hit 148, his fourth Shield hundred of the summer, to push his Test claims and leave Tasmania chasing 313 on the last day in Adelaide.",
    "league": "Sheffield Shield"
-  },
-  {
-   "id": "c13",
-   "headline": "Edgar returns for Scorchers as Sixers bowl first in WBBL final",
-   "url": "https://www.cricket.com.au/news/4619222/wbbl-12-coin-toss-sydney-sixers-perth-scorchers-final-ash-gardner-beth-mooney",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Sixers"
-   ],
-   "summary": "Ash Gardner won the toss and chose to bowl in the WBBL|12 final, with the Scorchers bringing in off-spinner Amy Edgar for Taneale Peschel and the Sixers keeping an unchanged side.",
-   "league": "WBBL"
-  },
-  {
-   "id": "c14",
-   "headline": "WA lead NSW despite Lyon's drought-breaking haul",
-   "url": "https://www.cricket.com.au/news/4619194/match-report-new-south-wales-western-australia-nathan-lyon-will-malajczuk-sheffield-shield-round-six",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Nathan Lyon took 5-153, his first five-for in more than two years, but WA still went past NSW's 405 with 451 and had the Blues 4-64 at stumps. Coach Andrew McDonald wants Lyon available for the India tour.",
-   "league": "Sheffield Shield"
-  },
-  {
-   "id": "c15",
-   "headline": "Murphy shines in Victoria's Shield belting of Queensland",
-   "url": "https://www.cricket.com.au/news/4619195/match-report-victoria-queensland-mcg-sheffield-shield-round-six",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Todd Murphy took seven wickets as Victoria crushed an under-strength Queensland by an innings and 118 runs inside three days at the MCG, with Marnus Labuschagne failing again.",
-   "league": "Sheffield Shield"
-  },
-  {
-   "id": "c16",
-   "headline": "Clayton confirmed to debut in Perth: McDonald",
-   "url": "https://www.cricket.com.au/news/4619156/jack-clayton-confirmed-to-debut-in-perth-test-australia-new-zealand-series-opener-andrew-mcdonald",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Andrew McDonald has confirmed Queensland left-hander Jack Clayton will make his Test debut against New Zealand in Perth, while spinner Corey Rocchiccioli is also in the mix for a first cap.",
-   "league": "Test"
-  },
-  {
-   "id": "c17",
-   "headline": "Sixers lock in Kerr, Bray with two-year extensions",
-   "url": "https://www.cricket.com.au/news/4618977/melie-kerr-caiomhe-bray-re-sign-sydney-sixers-wbbl-womens-big-bash",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers"
-   ],
-   "summary": "On the eve of the WBBL|12 final, the Sixers re-signed New Zealand allrounder Melie Kerr and WBBL Young Gun Caoimhe Bray on two-year deals.",
-   "league": "WBBL"
   }
  ]
 }

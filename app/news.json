@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-17T05:06:04Z",
+ "updated": "2026-12-17T07:05:50Z",
  "stories": [
+  {
+   "id": "c74",
+   "headline": "Melbourne Stars v Adelaide Strikers: match preview",
+   "url": "https://www.cricket.com.au/news/4625037/melbourne-stars-adelaide-strikers-big-bash-league-bbl16-match-preview-venue-team-news-predicted-xi-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-17",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Strikers"
+   ],
+   "summary": "Peter Siddle's Stars open their season at the MCG on Friday night without the injured Marcus Stoinis, with twins Jamie and Craig Overton among the new faces in the squad. The Strikers arrive unchanged after piling on 223/3 to beat the Thunder in their first game.",
+   "league": "BBL"
+  },
   {
    "id": "s3",
    "headline": "David Warner blitz falls short as Adelaide Strikers claim BBL victory in Canberra",
@@ -790,17 +804,6 @@
    "teams": [],
    "summary": "New Zealand batter Daryl Mitchell grew up in Perth from age 14, when his father coached the Western Force, but says he always wanted to play for the Black Caps rather than Australia.",
    "league": "Test"
-  },
-  {
-   "id": "c12",
-   "headline": "Weatherald wows, Tasmania given final day Shield chase",
-   "url": "https://www.cricket.com.au/news/4619196/match-report-south-australia-tasmania-jake-weatherald-sheffield-shield-round-six",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Jake Weatherald hit 148, his fourth Shield hundred of the summer, to push his Test claims and leave Tasmania chasing 313 on the last day in Adelaide.",
-   "league": "Sheffield Shield"
   }
  ]
 }

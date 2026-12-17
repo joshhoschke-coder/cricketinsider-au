@@ -254,6 +254,7 @@ button.fxc{cursor:pointer}button.fxc:hover{border-color:var(--gold)}button.fxc:f
 .fxc.past:not(.played){opacity:.55}.fxc.nx{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
 .fc-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.fc-top b{color:var(--gold);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
 .fc-tag,.fc-nx{align-self:flex-start;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:2px 8px;background:var(--gold);color:#0A1A2F}.fc-nx{background:var(--green);color:#fff}
+.fx-resbtn{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 14px;padding:12px 16px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink,#F4F6F8);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:left}.fx-resbtn em{font-style:normal;font-weight:600;font-size:13px;color:var(--mute,#A9B8CC)}.fx-resbtn svg{width:20px;height:20px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.fx-resbtn:hover,.fx-resbtn:focus-visible{border-color:var(--gold)}.fx-resbtn[aria-expanded=true]{border-color:var(--gold)}
 .fc-t{display:flex;align-items:center;gap:8px;min-width:0}.fc-t>i{width:5px;align-self:stretch;min-height:32px;border-radius:3px;flex:none}
 .fc-t>span{display:flex;flex-direction:column;min-width:0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:18px;line-height:1.05}
 .fc-t small{font-size:10.5px;font-style:normal;font-weight:700;letter-spacing:.06em;color:var(--muted)}
@@ -774,13 +775,15 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
  sel.hidden=comp!=="BBL";stc.style.display=comp!=="BBL"?"none":"";if(comp!=="BBL"){drawIntl();return}
  const now=Date.now();const all=F.filter(f=>club==="ALL"||f[2]===club||f[3]===club);
  const isDone=f=>!!RES[f[0]]||ko(f)<now;
- const rows=all.filter(f=>stF==="ALL"||(stF==="NEXT"?!isDone(f):isDone(f)));
+ const ofx=openRow&&F.find(f=>f[0]===openRow);if(ofx&&isDone(ofx))window.fxShowRes=true;
+ const doneN=all.filter(isDone).length,hideRes=stF==="ALL"&&!window.fxShowRes&&doneN>0;
+ const rows=all.filter(f=>stF==="ALL"?(!hideRes||!isDone(f)):(stF==="NEXT"?!isDone(f):isDone(f)));
  const nextM=(F.find(f=>!isDone(f))||[])[0];
  const wk=f=>{const[d,m]=f[1].split("/").map(Number),dt=new Date(Date.UTC(m===12?2026:2027,m-1,d));const mon=new Date(dt);mon.setUTCDate(dt.getUTCDate()-((dt.getUTCDay()+6)%7));return mon.getTime()};
  const W0=wk(F[0]);
  const groups=[];for(const f of rows){const k=wk(f);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,fs:[]};groups.push(g)}g.fs.push(f)}
  const dl=f=>{const[d,m]=f[1].split("/").map(Number);return `${d} ${m===12?"Dec":"Jan"}`};
- let html="";
+ let html=stF==="ALL"&&doneN?`<button type="button" class="fx-resbtn" id="fx-resbtn" aria-expanded="${!hideRes}"><span>${hideRes?"View results":"Hide results"}</span><em>${doneN} ${doneN===1?"game":"games"} played</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${hideRes?"M6 9l6 6 6-6":"M6 15l6-6 6 6"}"/></svg></button>`:"";
  for(const g of groups){const a=g.fs[0],b=g.fs[g.fs.length-1],wn=Math.round((g.k-W0)/6048e5)+1;
   html+=`<h3 class="rh wkh"><span class="wk-n">Week ${wn}</span>${dl(a)}${a!==b&&dl(a)!==dl(b)?" – "+dl(b):""}<span class="wk-c">${g.fs.length} ${g.fs.length===1?"game":"games"}</span></h3><div class="fxg">`;
   for(const f of g.fs){const isOpen=openRow===f[0],rs=RES[f[0]],w=rs&&rs.winner,past=ko(f)<now&&!rs,nx=f[0]===nextM;
@@ -798,6 +801,7 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
  document.getElementById("fx-body").innerHTML=html;
  const lft=all.filter(f=>!isDone(f)).length;
  document.getElementById("fx-count").textContent=(club==="ALL"?`${all.length} games`:`${all.length} games · ${all.filter(f=>f[2]===club).length} at home`)+` · ${lft} to come`;};
+document.getElementById("fx-body").addEventListener("click",e=>{if(!e.target.closest("#fx-resbtn"))return;window.fxShowRes=!window.fxShowRes;if(!window.fxShowRes&&openRow){const of=F.find(f=>f[0]===openRow);if(of&&(RES[of[0]]||ko(of)<Date.now()))openRow=null}drawFx();const b=document.getElementById("fx-resbtn");if(b)b.focus({preventScroll:true})});
 const toggleRow=tr=>{const n=+tr.dataset.m;openRow=openRow===n?null:n;drawFx();const t=document.querySelector(`.fxc[data-m="${n}"]`);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc[data-m]");if(tr)toggleRow(tr)});
 const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx();const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t)t.focus({preventScroll:true})};

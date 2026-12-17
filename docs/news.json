@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-17T07:05:50Z",
+ "updated": "2026-12-17T09:08:12Z",
  "stories": [
+  {
+   "id": "c75",
+   "headline": "'Plenty of options': Siddle to captain Stars amid injury turmoil",
+   "url": "https://www.cricket.com.au/news/4625126/peter-siddle-to-captain-melbourne-stars-marcus-stoinis-injury-predicted-xi-bbl-16-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-17",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Strikers"
+   ],
+   "summary": "Veteran quick Peter Siddle, 42, will lead the Stars this season with Marcus Stoinis out for the whole campaign with a hamstring injury. The former Strikers stand-in skipper says he will lean on Glenn Maxwell, Hilton Cartwright and keeper Sam Harper for help in the field.",
+   "league": "BBL"
+  },
   {
    "id": "c74",
    "headline": "Melbourne Stars v Adelaide Strikers: match preview",
@@ -793,17 +807,6 @@
    ],
    "summary": "The Sixers edged out the Scorchers by one wicket with a ball left in a tense, low-scoring WBBL|12 final at North Sydney Oval. Captain Ash Gardner led the way with three wickets and a top score of 40.",
    "league": "WBBL"
-  },
-  {
-   "id": "c11",
-   "headline": "Perth-raised Mitchell never tempted by Tasman switch",
-   "url": "https://www.cricket.com.au/news/4619239/new-zealand-perth-stadium-test-series-australia-daryl-mitchell",
-   "source": "cricket.com.au",
-   "date": "2026-12-05",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "New Zealand batter Daryl Mitchell grew up in Perth from age 14, when his father coached the Western Force, but says he always wanted to play for the Black Caps rather than Australia.",
-   "league": "Test"
   }
  ]
 }

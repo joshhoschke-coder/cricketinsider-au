@@ -53,6 +53,26 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 #dash-root section.ins{border:0;background:none;padding:0;border-radius:0;box-shadow:none;max-width:none;order:998}
 #dash-root .site-foot{order:999;max-width:none;width:100%;box-sizing:border-box;margin:0;padding:16px 0 20px}
 </style>
+<style>/* ---------- language selector ---------- */
+.site-lang { display: flex; align-items: center; gap: 6px; margin-left: 14px; padding: 0 4px 0 10px; min-height: 36px; border: 1px solid var(--line, #24406A); border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--fg, #F4F6F8); }
+.site-lang:focus-within { border-color: var(--gold, #F5B800); }
+.site-lang-lbl { display: flex; align-items: center; }
+.site-lang-lbl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.site-lang-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-lang-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 600; color: inherit; background: transparent; border: 0; padding: 8px 22px 8px 2px; cursor: pointer; outline: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 10px top 55%, right 5px top 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.site-lang-select option { color: #0A1A2F; background: #FFFFFF; }
+.site-lang-code { display: none; }
+@media (max-width: 600px) {
+  .bar .upd { order: 3; }
+  .site-lang { order: 2; position: relative; margin-left: auto; min-height: 36px; min-width: 44px; padding: 0 10px; gap: 5px; justify-content: center; box-sizing: border-box; }
+  .site-lang-code { display: inline; margin-left: 5px; font-size: 12px; font-weight: 700; }
+  .site-lang-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; font-size: 16px; }
+}
+/* hide Google Translate's own bar, tooltips and highlights */
+body { top: 0 !important; }
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame, .goog-te-spinner-pos, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+.goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -75,6 +95,24 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
  <div><h1>Cricket<span>Insider</span><span class="pill">.au</span></h1><div class="tag">BBL|16 <span>fixtures · clubs · finals</span></div></div>
  <div class="upd"><span class="lbl">News updated</span> <b id="upd-at">—</b></div>
  <button type="button" class="rst" id="reset-btn" title="Clear saved choices and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+<div class="site-lang notranslate" translate="no"><label for="site-lang-select" class="site-lang-lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"></path></svg><span class="site-lang-sr">Language</span><span class="site-lang-code" aria-hidden="true">EN</span></label><select id="site-lang-select" class="site-lang-select" aria-label="Translate this page">
+<option value="en">English</option>
+<option value="sm">Gagana Sāmoa</option>
+<option value="to">Lea Faka-Tonga</option>
+<option value="mi">Te Reo Māori</option>
+<option value="fj">Na Vosa Vakaviti</option>
+<option value="tpi">Tok Pisin</option>
+<option value="zh-CN">简体中文</option>
+<option value="hi">हिन्दी</option>
+<option value="vi">Tiếng Việt</option>
+<option value="ar">العربية</option>
+<option value="ko">한국어</option>
+<option value="ja">日本語</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="it">Italiano</option>
+<option value="el">Ελληνικά</option>
+</select></div><div id="google_translate_element" hidden></div>
 </header>
 
 <style>
@@ -1402,6 +1440,68 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
         catch (e) { note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Could not save here: press and hold (or right-click) the image to save it.'; }
         save.disabled = false; }, 'image/png'); });
   };
+})();
+</script>
+<script>// Language selector: Google Translate, loaded only once a visitor picks a language.
+(function () {
+  var HOST = location.hostname.replace(/^www\./, '');
+  function current() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : 'en';
+  }
+  function setCookie(v) {
+    var exp = v ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    var val = 'googtrans=' + (v ? '/en/' + v : '') + exp + '; path=/';
+    document.cookie = val;
+    document.cookie = val + '; domain=' + HOST;
+    document.cookie = val + '; domain=.' + HOST;
+  }
+  // keep names (brand, BBL clubs) in English
+  var KEEP = '.mark, .bar h1, .pill, .site-lang';
+  var CLUBS = /^(?:(?:adelaide|brisbane|hobart|melbourne|perth|sydney)\s+)?(?:strikers|heat|hurricanes|renegades|stars|scorchers|sixers|thunder)$/i;
+  function keep(root) {
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll(KEEP).forEach(function (el) { el.classList.add('notranslate'); });
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue.trim();
+      if (t && t.length < 60 && t.split(/\s+v(?:s\.?)?\s+/i).every(function (x) { return CLUBS.test(x.trim()); }) && n.parentElement) n.parentElement.classList.add('notranslate');
+    }
+  }
+  function start() {
+    var sel = document.getElementById('site-lang-select');
+    if (!sel) return;
+    var lang = current();
+    sel.value = [].some.call(sel.options, function (o) { return o.value === lang; }) ? lang : 'en';
+    var code = document.querySelector('.site-lang-code');
+    if (code) code.textContent = sel.value.slice(0, 2).toUpperCase();
+    sel.addEventListener('change', function () {
+      setCookie(sel.value === 'en' ? '' : sel.value);
+      location.reload();
+    });
+    if (lang === 'en') return;
+    document.documentElement.lang = lang;
+    keep(document);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { keep(n);  } }); });
+    }).observe(document.body, { childList: true, subtree: true });
+    window.googleTranslateInit = function () {
+      new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+    };
+    // if Google doesn't offer the chosen language, go back to English
+    var tries = 0, check = setInterval(function () {
+      var combo = document.querySelector('.goog-te-combo');
+      if (combo && combo.options.length > 1) {
+        clearInterval(check);
+        if (![].some.call(combo.options, function (o) { return o.value === lang; })) { setCookie(''); location.reload(); }
+      } else if (++tries > 40) clearInterval(check);
+    }, 250);
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateInit';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25aa4eba3c91423499dd9fa69bdd508f"}'></script><!-- End Cloudflare Web Analytics -->

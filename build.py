@@ -59,6 +59,16 @@ def main():
     if k < 0:
         k = page.rfind('</body>')
     page = page[:k] + banner + foot + page[k:]
+    # the language selector (Google Translate, loaded only once a visitor picks a language), in the header
+    lang = open(os.path.join(ROOT, 'shell', 'translate.html'), encoding='utf-8').read().strip()
+    k = page.find('</header>')
+    if k >= 0:
+        page = page[:k] + lang + '\n' + page[k:]
+    tcss = open(os.path.join(ROOT, 'shell', 'translate.css'), encoding='utf-8').read()
+    tjs = open(os.path.join(ROOT, 'shell', 'translate.js'), encoding='utf-8').read()
+    page = page.replace('</head>', '<style>' + tcss + '</style>\n</head>', 1)
+    k = page.rfind('</body>')
+    page = page[:k] + '<script>' + tjs + '</script>\n' + page[k:]
     for n in os.listdir(APP):
         if n.endswith('.json'):
             shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))

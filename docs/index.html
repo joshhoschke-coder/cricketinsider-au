@@ -167,6 +167,7 @@ body { top: 0 !important; }
   <p class="sub">Sydney time (AEDT). The clock moves on to the next game once one starts.</p>
  </div>
  <div class="strip" id="strip" aria-label="Next five games"></div>
+ <section class="panel" id="home-tests" hidden></section>
  <section class="panel" id="calendar">
   <h2>Season calendar</h2>
   <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Tap a game to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
@@ -826,7 +827,22 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  if((d.top||[]).length)L.push(`🔥 ${d.top.join(" · ")}`);
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
-fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx()}).catch(()=>{});
+fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests()}).catch(()=>{});
+/* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
+let homeTest=null;
+const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
+ for(const s of INTL.filter(x=>x.k==="TEST"))for(const m of s.m)list.push({s,m,st:Date.parse(m[1]),en:mEnd(m),td:TST[s.s+"|"+m[0]]});
+ const cur=list.filter(x=>(x.td&&x.td.live)||(x.st<=now&&x.en>=now)),nxt=list.filter(x=>x.st>now&&!cur.includes(x)).sort((a,b)=>a.st-b.st)[0],
+  done=list.filter(x=>x.en<now&&x.td&&!x.td.live&&!cur.includes(x)).sort((a,b)=>b.en-a.en)[0],show=[...(cur.length?cur:done?[done]:[]),...(nxt?[nxt]:[])];
+ if(!show.length){box.hidden=true;return}box.hidden=false;
+ box.innerHTML=`<h2>Tests</h2><p class="sub">Australia's men's Tests. Tap a Test for its day-by-day summary, with a post and story graphic for each day.</p><div class="fxg">`+show.map(({s,m,st,en,td})=>{
+  const k=s.s+"|"+m[0],op=!!td&&homeTest===k,live=td?!!td.live:(st<=now&&en>=now);
+  const teams=s.c.map(c=>{const sc=td&&((td.final||[]).find(i=>i[0]===c)||[])[1];return `<span class="fc-t${td&&td.winner?(td.winner===c?" won":" lost"):""}"><i style="background:${CTRY[c][1]}"></i><span><small>&nbsp;</small>${cName(c)}</span>${sc?`<em>${esc(sc)}</em>`:""}</span>`}).join('<span class="fc-v">v</span>');
+  const inner=`<span class="fc-top"><b>${esc(s.s.replace(/^Australia v /,"v "))} · ${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>`;
+  if(td)return `<button type="button" class="fxc tst played${op?" open":""}" data-htk="${esc(k)}" aria-expanded="${op}" aria-label="${esc(s.s)}, ${esc(m[0])}. Show the day-by-day summary">${inner}${live?'<span class="ibadge live">On now</span>':""}<span class="fc-res"><b>${esc(td.result)}</b></span><span class="fc-go">${op?"Hide days":"Day-by-day summary"}</span></button>${op?`<div class="fx-det">${testHtml(td,s,m)}</div>`:""}`;
+  return `<div class="fxc">${inner}${live?'<span class="ibadge live">On now</span>':'<span class="badge">Next Test</span>'}</div>`}).join("")+"</div>"};
+document.getElementById("home-tests").addEventListener("click",e=>{const b=e.target.closest(".fxc.tst[data-htk]");if(!b)return;const k=b.dataset.htk;homeTest=homeTest===k?null:k;drawHomeTests();const t=[...document.querySelectorAll("#home-tests .fxc[data-htk]")].find(x=>x.dataset.htk===k);if(t)t.focus({preventScroll:true})});
+drawHomeTests();
 const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let n=0,left=0,html="";
  for(const s of ss){
   html+=`<h3 class="rh">${s.c.map(k=>`<span class="dot" style="background:${CTRY[k][1]}"></span>`).join("")}${esc(s.s)}</h3><p class="isub">${esc(s.tag)}</p><div class="fxg">`;
@@ -902,12 +918,13 @@ const toggleRow=tr=>{const n=+tr.dataset.m;openRow=openRow===n?null:n;drawFx();c
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc[data-m]");if(tr)toggleRow(tr)});
 const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx();const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc.tst");if(tr)toggleTest(tr)});
-document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
+const igtClick=e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
  const s=INTL.find(x=>t.key.startsWith(x.s+"|")),m=s&&s.m.find(x=>s.s+"|"+x[0]===t.key),d=t.days.find(x=>x.d===+b.dataset.day);if(!s||!m||!d)return;
  const last=(d.d===t.days.length&&!t.live),[a,c]=s.c;
  const inn=d.sc.map(i=>({city:"",nick:cName(i[0]),color:CTRY[i[0]][1],score:i[1],sub:i[2]||"",win:!!d.win&&i[0]===d.win}));
  window.igMake("result",b.dataset.fmt,{kicker:`${a} v ${c} · ${m[0].toUpperCase()} · DAY ${d.d}`,brandSub:"TESTS · BBL|16 · FIXTURES · CLUBS",date:d.date,headline:d.head,colors:s.c.map(k=>CTRY[k][1]),inn,
-  resultLine:last?t.result:`Stumps, Day ${d.d}`,venue:m[3],pom:last?t.pom:"",top:d.top||[],summary:d.sum,footer:"Scores: "+(t.source||"ESPNcricinfo"),file:(a+c+m[0]+"day"+d.d).replace(/\W/g,""),caption:testCaption(t,s,m,d)},b.closest(".tday").querySelector(".ig-panel"))});
+  resultLine:last?t.result:`Stumps, Day ${d.d}`,venue:m[3],pom:last?t.pom:"",top:d.top||[],summary:d.sum,footer:"Scores: "+(t.source||"ESPNcricinfo"),file:(a+c+m[0]+"day"+d.d).replace(/\W/g,""),caption:testCaption(t,s,m,d)},b.closest(".tday").querySelector(".ig-panel"))};
+document.getElementById("fx-body").addEventListener("click",igtClick);document.getElementById("home-tests").addEventListener("click",igtClick);
 document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target.closest(".ig-btn[data-igm]");if(!b)return;const r=RES[+b.dataset.igm],f=F.find(x=>x[0]===+b.dataset.igm);if(!r||!f||!window.igMake)return;
  const[dd,mm]=f[1].split("/").map(Number),date=`${mm===12?2026:2027}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
  const inn=(r.inn||[]).filter(i=>T[i[0]]).map(i=>{const t=T[i[0]];return{city:t.n.slice(0,t.n.length-t.s.length).trim(),nick:t.s,color:t.c,score:i[1],overs:i[2],win:i[0]===r.winner}});

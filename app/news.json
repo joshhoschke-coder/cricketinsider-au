@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-17T21:08:55Z",
+ "updated": "2026-12-18T01:12:57Z",
  "stories": [
+  {
+   "id": "c77",
+   "headline": "Injury-ravaged Stars out to break BBL title duck",
+   "url": "https://www.cricket.com.au/news/4624962/melbourne-stars-bbl-16-season-preview-cameron-white-finn-allen-marcus-stoinis-big-bash-league",
+   "source": "cricket.com.au",
+   "date": "2026-12-18",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Scorchers"
+   ],
+   "summary": "The Melbourne Stars remain the only BBL club without a title after 15 seasons, and go into BBL|16 hit by injuries. Their recruits include English fast-bowling twins Jamie and Craig Overton and opener Finn Allen, who won last season's title with the Scorchers.",
+   "league": "BBL"
+  },
   {
    "id": "c76",
    "headline": "Owen, Meredith injured on horror night for Hobart",
@@ -793,19 +807,6 @@
     "Sixers"
    ],
    "summary": "Heat quick Xavier Bartlett will miss the 15 December opener against the Sixers after surgery to remove loose cartilage from his left knee, but says his recovery is on track for a return in the second half of the season.",
-   "league": "BBL"
-  },
-  {
-   "id": "c29",
-   "headline": "'Go one better': Why Sixers are primed for title push",
-   "url": "https://www.cricket.com.au/news/4619945/joel-davies-wants-to-go-one-better-sydney-sixers-kfc-bbl16-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-07",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers"
-   ],
-   "summary": "After losing two of the last three finals, Sixers allrounder Joel Davies says the frustration is building and believes this squad has what it takes to finally win BBL|16.",
    "league": "BBL"
   }
  ]

@@ -105,7 +105,7 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
  <section class="panel" id="home-tests" hidden></section>
  <section class="panel" id="calendar">
   <h2>Season calendar</h2>
-  <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Tap a game to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
+  <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Australia's men's Tests are shown day by day too. Tap a game or Test to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
   <div class="rchips" id="cal-tabs" role="group" aria-label="Choose a month"></div>
   <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
   <div class="cal" id="cal-grid"></div>
@@ -235,7 +235,7 @@ button.cg:hover{border-color:var(--gold)}
 .cg-t{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;line-height:1.2;overflow-wrap:anywhere}.cg-t i{width:8px;height:8px;border-radius:50%;flex:none}.cg-t.lost{color:var(--muted);font-weight:600}
 .cg-v{font-size:11px;color:var(--muted);padding-left:14px;line-height:1}
 .cg-ven{font-size:11.5px;color:var(--muted);line-height:1.25}.cg-res{font-size:11.5px;font-weight:800;color:#4ADE80}
-.cg.fin{border-color:var(--gold);cursor:default}.cg-fn{font-weight:900;font-size:14px}
+.cg.fin{border-color:var(--gold);cursor:default}.cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
 @media(max-width:760px){
  .cal-head{display:none}.cal{grid-template-columns:1fr;gap:6px}.cd.pad{display:none}
  .cd{min-height:0;flex-direction:row;align-items:flex-start;gap:10px;padding:8px 10px}.cd.off{padding:6px 10px}
@@ -594,17 +594,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
  const gameHtml=f=>{const r=RES[f[0]];const w=r&&r.winner;
   const team=k=>`<span class="cg-t${w?(w===k?" won":" lost"):""}"><i style="background:${T[k].c}"></i>${T[k].s}</span>`;
   return `<button type="button" class="cg" data-m="${f[0]}" aria-label="Match ${f[0]}: ${T[f[2]].n} v ${T[f[3]].n}, ${f[5]}, ${V[f[4]]}"><span class="cg-top"><b>${f[5]}</b>${f[6]?`<em>${esc(f[6])}</em>`:""}</span>${team(f[2])}<span class="cg-v">v</span>${team(f[3])}<span class="cg-ven">${V[f[4]]}</span>${r?`<span class="cg-res">${w&&T[w]?T[w].s+" won":esc(r.margin||"No result")}</span>`:""}</button>`};
+ const testCg=({s,m,n})=>{const tk=s.s+"|"+m[0],td=TST[tk],dd=td&&td.days.find(x=>x.d===n),[a,b]=s.c,last=dd&&n===td.days.length&&!td.live;
+  return `<button type="button" class="cg tcg" data-tk="${esc(tk)}" aria-label="${esc(s.s)}, ${esc(m[0])}, day ${n}, ${esc(m[3])}. Open in Fixtures"><span class="cg-top"><b>Test · Day ${n}</b>${n===1?`<em>${stT(m[1])}</em>`:""}</span><span class="cg-t"><i style="background:${CTRY[a][1]}"></i>${cName(a)}</span><span class="cg-v">v</span><span class="cg-t"><i style="background:${CTRY[b][1]}"></i>${cName(b)}</span><span class="cg-ven">${esc(m[0])} · ${esc(m[3])}</span>${dd?`<span class="cg-res">${last?"Result":"Stumps"}: ${esc(dd.sc.map(i=>cName(i[0])+" "+i[1]).join(", "))}</span>`:""}</button>`};
  window.drawCal=()=>{const[y,m,name]=MONTHS[mi];
+  const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
+   while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(tdays[k]||(tdays[k]=[])).push({s,m:mt,n});t+=864e5;n++}}
   tabs.innerHTML=MONTHS.map((x,i)=>`<button type="button" class="rchip" data-i="${i}" aria-pressed="${i===mi}">${x[2]} ${x[0]}</button>`).join("");
   const first=new Date(Date.UTC(y,m,1)),lead=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   let html="";for(let i=0;i<lead;i++)html+=`<div class="cd pad" aria-hidden="true"></div>`;
   for(let d=1;d<=days;d++){const k=key(y,m,d),gs=byDay[k]||[],fx=fin[k],dow=DAYS[new Date(Date.UTC(y,m,d)).getUTCDay()];
-   const on=gs.length||fx;
+   const ts=tdays[k]||[],on=gs.length||fx||ts.length;
    html+=`<div class="cd${on?" on":" off"}${k<"2026-12-12"||k>"2027-01-26"?" out":""}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${name.slice(0,3)}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
-    <div class="cd-g">${gs.map(gameHtml).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
+    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
   document.getElementById("cal-grid").innerHTML=html};
  tabs.addEventListener("click",e=>{const b=e.target.closest(".rchip");if(!b)return;mi=+b.dataset.i;window.drawCal()});
- document.getElementById("cal-grid").addEventListener("click",e=>{const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
+ document.getElementById("cal-grid").addEventListener("click",e=>{const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
 }
 /* open one BBL game in Fixtures, from anywhere on the page */
 window.openGame=m=>{club="ALL";comp="BBL";sel.value="ALL";stF="ALL";for(const c of stc.children)c.setAttribute("aria-pressed",c.dataset.s==="ALL");try{localStorage.setItem("bbl16club","ALL");localStorage.setItem("bbl16comp","BBL")}catch(e){}openRow=m;drawFx();location.hash="fixtures";
@@ -748,7 +752,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  if((d.top||[]).length)L.push(`🔥 ${d.top.join(" · ")}`);
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
-fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests()}).catch(()=>{});
+fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -839,6 +843,9 @@ const toggleRow=tr=>{const n=+tr.dataset.m;openRow=openRow===n?null:n;drawFx();c
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc[data-m]");if(tr)toggleRow(tr)});
 const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx();const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc.tst");if(tr)toggleTest(tr)});
+/* open one Test in Fixtures (Tests view), from the calendar */
+window.openTestFx=k=>{comp="TEST";try{localStorage.setItem("bbl16comp","TEST")}catch(e){}openTest=TST[k]?k:null;drawFx();location.hash="fixtures";
+ setTimeout(()=>{const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true})}},80)};
 const igtClick=e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
  const s=INTL.find(x=>t.key.startsWith(x.s+"|")),m=s&&s.m.find(x=>s.s+"|"+x[0]===t.key),d=t.days.find(x=>x.d===+b.dataset.day);if(!s||!m||!d)return;
  const last=(d.d===t.days.length&&!t.live),[a,c]=s.c;

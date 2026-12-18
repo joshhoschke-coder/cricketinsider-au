@@ -55,9 +55,6 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 .ptitle{display:flex;flex-direction:column;gap:4px}
 .ptitle h2{font-size:clamp(24px,5vw,32px);font-weight:900;font-style:italic;text-transform:uppercase;margin:0}.ptitle h2::before{display:none}
 .ptitle p{margin:0;color:var(--muted);max-width:62ch}
-.tgrid[hidden]{display:none}
-.pt-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.pt-row .club-sel{flex:0 1 280px;font-weight:700}
-@media(max-width:600px){.pt-row .club-sel{flex:1 1 100%;font-size:16px}}
 .next{background:var(--panel);border:2px solid rgba(245,184,0,.55);box-shadow:0 0 36px rgba(245,184,0,.16),inset 0 0 24px rgba(245,184,0,.05);border-radius:26px;padding:clamp(16px,3.5vw,28px);display:flex;flex-direction:column;gap:14px}
 .cdtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .cdwhen{color:var(--muted);font-size:clamp(13px,2.6vw,15px);font-weight:500}
@@ -137,8 +134,8 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 .more:hover{background:var(--goldsoft)}
 </style>
 <section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
- <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><select class="sel club-sel" id="club-sel" aria-label="Club"></select></div><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
- <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club" hidden></div>
+ <div class="ptitle"><span class="kick">Clubs</span><h2>Pick a club</h2><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
+ <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
  <div class="tbanner" id="team-banner"></div>
  <div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div>
  <section class="panel" id="team-games">
@@ -937,10 +934,6 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const ago2=d=>{const t=new Date(d+"T12:00:00+11:00");const days=Math.round((Date.now()-t)/864e5);return days<=0?"Today":days===1?"Yesterday":days<7?days+" days ago":fmtD(d)};
  const safeU=u=>/^https?:\/\//.test(u||"")?u:"";
  grid.innerHTML=ORD.map(k=>`<button type="button" class="tbtn" data-tk="${k}" style="--c:${T[k].c}" aria-pressed="false"><i></i><span><small>${T[k].n.slice(0,T[k].n.length-T[k].s.length).trim()}</small>${T[k].s}</span></button>`).join("");
- {const cs=document.getElementById("club-sel");if(cs){cs.innerHTML=ORD.map(k=>`<option value="${k}">${T[k].n}</option>`).join("");
-  const sync=()=>{const on=grid.querySelector('.tbtn[aria-pressed="true"]');if(on&&cs.value!==on.dataset.tk)cs.value=on.dataset.tk};
-  cs.addEventListener("change",()=>{const b=grid.querySelector(`.tbtn[data-tk="${cs.value}"]`);if(b)b.click()});
-  new MutationObserver(sync).observe(grid,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});setTimeout(sync,0)}}
  const gRow=(f,res)=>{const home=f[2]===TEAM,opp=home?f[3]:f[2],r=res&&RES[f[0]];
   let out="";if(r){const won=r.winner===TEAM,nr=!r.winner;out=`<span class="tg-out ${nr?"nr":won?"w":"l"}">${nr?"NR":won?"W":"L"}</span><span class="tg-sc">${r.winner&&T[r.winner]?`${T[r.winner].s} won by ${esc(r.margin)}`:esc(r.margin||"No result")}</span>`}
   return `<li><button type="button" class="tg-row" data-m="${f[0]}"><span class="tg-d"><b>${lday(f)}</b><small>${f[5]}</small></span>

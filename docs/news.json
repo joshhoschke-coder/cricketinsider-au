@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:12:57Z",
+ "updated": "2026-12-18T03:08:04Z",
  "stories": [
   {
    "id": "c77",
@@ -13,6 +13,21 @@
     "Scorchers"
    ],
    "summary": "The Melbourne Stars remain the only BBL club without a title after 15 seasons, and go into BBL|16 hit by injuries. Their recruits include English fast-bowling twins Jamie and Craig Overton and opener Finn Allen, who won last season's title with the Scorchers.",
+   "league": "BBL"
+  },
+  {
+   "id": "c78",
+   "headline": "'No heights we can't go': Robinson loving life at the Heat",
+   "url": "https://www.cricket.com.au/news/4625582/no-heights-we-cant-go-tim-robinson-loving-life-at-the-brisbane-heat-bbl16-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-18",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Hurricanes",
+    "Sixers"
+   ],
+   "summary": "New Heat signing Tim Robinson believes Brisbane can make a deep run in BBL|16 after their first win, a five-wicket result against the Hurricanes in Hobart. Robinson didn't need to bat on Thursday night but had already made his mark with a debut half-century against the Sixers.",
    "league": "BBL"
   },
   {
@@ -68,6 +83,17 @@
     "Strikers"
    ],
    "summary": "Peter Siddle's Stars open their season at the MCG on Friday night without the injured Marcus Stoinis, with twins Jamie and Craig Overton among the new faces in the squad. The Strikers arrive unchanged after piling on 223/3 to beat the Thunder in their first game.",
+   "league": "BBL"
+  },
+  {
+   "id": "c79",
+   "headline": "'Extraordinary' Marsh money strengthens BBL private capital case: CA",
+   "url": "https://www.cricket.com.au/news/4625178/extraordinary-marsh-money-strengthens-bbl-private-capital-case-ca",
+   "source": "cricket.com.au",
+   "date": "2026-12-17",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Cricket Australia boss Todd Greenberg says ties with India and Pakistan are still strong despite the row over Mitch Marsh's huge deal to swap the IPL for the PSL. After the BBL's first games in Chennai, he also said CA wants an Australian T20 tour of India every year.",
    "league": "BBL"
   },
   {
@@ -780,33 +806,6 @@
     "Scorchers"
    ],
    "summary": "Will Sutherland's Renegades begin BBL|16 against the Scorchers in Chennai on 12 December, the league's first game abroad, and the trip marks the beginning of the end for the club in its current form.",
-   "league": "BBL"
-  },
-  {
-   "id": "c27",
-   "headline": "Ferguson, Sams buoyed by Thunder's off-season arrivals",
-   "url": "https://www.cricket.com.au/news/4620038/lockie-ferguson-daniel-sams-andrew-freddie-flintoff-trent-boult-bbl-16-sydney-thunder-fast-bowling",
-   "source": "cricket.com.au",
-   "date": "2026-12-07",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder"
-   ],
-   "summary": "The Thunder go into BBL|16 with a pace-heavy look: new coach Andrew Flintoff and signing Trent Boult join a local quicks group of Daniel Sams, Wes Agar and Harry Hoekstra.",
-   "league": "BBL"
-  },
-  {
-   "id": "c28",
-   "headline": "X marks the spot: Bartlett targets Boxing Day return from injury",
-   "url": "https://www.cricket.com.au/news/4619971/xavier-bartlett-knee-injury-update-brisbane-heat-bbl-16-big-bash-latest-news-test-selection-hopes-ashes",
-   "source": "cricket.com.au",
-   "date": "2026-12-07",
-   "date_exact": "yes",
-   "teams": [
-    "Heat",
-    "Sixers"
-   ],
-   "summary": "Heat quick Xavier Bartlett will miss the 15 December opener against the Sixers after surgery to remove loose cartilage from his left knee, but says his recovery is on track for a return in the second half of the season.",
    "league": "BBL"
   }
  ]

@@ -810,16 +810,16 @@ const mEnd=m=>Date.parse((m[2]||m[1].slice(0,10))+"T23:59:59"+m[1].slice(-6));
 let TST={},openTest=null;
 const cName=k=>(CTRY[k]||[k])[0];
 const testHtml=(t,s,m)=>{const safeU=/^https?:\/\//.test(t.url||"")?t.url:"";const k=esc(t.key);
- return `<div class="msum"><div class="h-top"><span class="kick">Test summary</span>${t.pom?`<span class="m-pom">Player of the match <b>${esc(t.pom)}</b></span>`:""}</div>
+ return `<div class="msum"><div class="h-top"><span class="kick">${t.live?`Live · after day ${t.days.length}`:"Test summary"}</span>${t.pom?`<span class="m-pom">Player of the match <b>${esc(t.pom)}</b></span>`:""}</div>
  <div class="m-sc">${t.final.map(i=>`<div class="m-inn${i[0]===t.winner?" win":""}"><span><i class="dot" style="background:${CTRY[i[0]][1]}"></i>${cName(i[0])}</span><b>${esc(i[1])}</b></div>`).join("")}</div>
  <p class="m-res"><b>${esc(t.result)}</b>${t.toss?` · ${esc(t.toss)}`:""}</p>${t.summary?`<p class="m-txt">${esc(t.summary)}</p>`:""}
  ${safeU?`<div class="sacts"><a class="slink" href="${esc(safeU)}" target="_blank" rel="noopener">Full report${t.source?" on "+esc(t.source):""}</a></div>`:""}</div>
- <div class="tdays">${t.days.map(d=>`<div class="msum tday"><div class="h-top"><span class="kick">Day ${d.d} · ${dLab(isoDay(d.date))}</span><span class="m-pom">${d.d===t.days.length?"<b>Result</b>":"<b>Stumps</b>"}</span></div>
+ <div class="tdays">${t.days.map(d=>`<div class="msum tday"><div class="h-top"><span class="kick">Day ${d.d} · ${dLab(isoDay(d.date))}</span><span class="m-pom">${(d.d===t.days.length&&!t.live)?"<b>Result</b>":"<b>Stumps</b>"}</span></div>
   <p class="m-res"><b>${esc(d.head)}</b></p>
   <div class="m-sc">${d.sc.map(i=>`<div class="m-inn${d.win&&i[0]===d.win?" win":""}"><span><i class="dot" style="background:${CTRY[i[0]][1]}"></i>${cName(i[0])}</span><b>${esc(i[1])}</b>${i[2]?`<small>${esc(i[2])}</small>`:""}</div>`).join("")}</div>
   <p class="m-txt">${esc(d.sum)}</p>${(d.top||[]).length?`<div class="m-top">${d.top.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
   <div class="sacts"><button type="button" class="ig-btn" data-igt="${k}" data-day="${d.d}" data-fmt="post">Post graphic</button><button type="button" class="ig-btn" data-igt="${k}" data-day="${d.d}" data-fmt="story">Story graphic</button></div><div class="ig-panel" hidden></div></div>`).join("")}</div>`};
-const testCaption=(t,s,m,d)=>{const last=d.d===t.days.length,[a,b]=s.c;const L=[];
+const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.c;const L=[];
  L.push(`${cName(a)} v ${cName(b)} · ${m[0]} · Day ${d.d} ${last?"🏆":"🏏"}`,"",`${d.head}`,"");
  d.sc.forEach(i=>L.push(`${cName(i[0])} ${i[1]}${i[2]?` (${i[2]})`:""}`));L.push(`📍 ${m[3]}`);
  if(last){L.push("",`✅ ${t.result}`);if(t.pom)L.push(`⭐ Player of the match: ${t.pom}`)}
@@ -834,7 +834,7 @@ const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let
    const tk=s.s+"|"+m[0],td=TST[tk],op=td&&openTest===tk;
    const teams=s.c.map(k=>`<span class="fc-t"><i style="background:${CTRY[k][1]}"></i><span><small>&nbsp;</small>${cName(k)}</span></span>`).join('<span class="fc-v">v</span>');
    const inner=`<span class="fc-top"><b>${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>`;
-   if(td){html+=`<button type="button" class="fxc tst played${op?" open":""}" data-tk="${esc(tk)}" aria-expanded="${op}" aria-label="${esc(s.s)}, ${esc(m[0])}. Show the day-by-day summary">${inner}<span class="fc-res"><b>${esc(td.result)}</b></span><span class="fc-go">${op?"Hide days":"Day-by-day summary"}</span></button>`;
+   if(td){html+=`<button type="button" class="fxc tst played${op?" open":""}" data-tk="${esc(tk)}" aria-expanded="${op}" aria-label="${esc(s.s)}, ${esc(m[0])}. Show the day-by-day summary">${inner}${td.live?'<span class="ibadge live">On now</span>':""}<span class="fc-res"><b>${esc(td.result)}</b></span><span class="fc-go">${op?"Hide days":"Day-by-day summary"}</span></button>`;
     if(op)html+=`<div class="fx-det">${testHtml(td,s,m)}</div>`;continue}
    html+=`<div class="fxc${past?" past":""}">${inner}${live?'<span class="ibadge live">On now</span>':""}${m[4]?`<span class="badge">${esc(m[4])}</span>`:""}</div>`}
   html+="</div>"}
@@ -904,7 +904,7 @@ const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx(
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc.tst");if(tr)toggleTest(tr)});
 document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
  const s=INTL.find(x=>t.key.startsWith(x.s+"|")),m=s&&s.m.find(x=>s.s+"|"+x[0]===t.key),d=t.days.find(x=>x.d===+b.dataset.day);if(!s||!m||!d)return;
- const last=d.d===t.days.length,[a,c]=s.c;
+ const last=(d.d===t.days.length&&!t.live),[a,c]=s.c;
  const inn=d.sc.map(i=>({city:"",nick:cName(i[0]),color:CTRY[i[0]][1],score:i[1],sub:i[2]||"",win:!!d.win&&i[0]===d.win}));
  window.igMake("result",b.dataset.fmt,{kicker:`${a} v ${c} · ${m[0].toUpperCase()} · DAY ${d.d}`,brandSub:"TESTS · BBL|16 · FIXTURES · CLUBS",date:d.date,headline:d.head,colors:s.c.map(k=>CTRY[k][1]),inn,
   resultLine:last?t.result:`Stumps, Day ${d.d}`,venue:m[3],pom:last?t.pom:"",top:d.top||[],summary:d.sum,footer:"Scores: "+(t.source||"ESPNcricinfo"),file:(a+c+m[0]+"day"+d.d).replace(/\W/g,""),caption:testCaption(t,s,m,d)},b.closest(".tday").querySelector(".ig-panel"))});

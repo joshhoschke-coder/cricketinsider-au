@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:12:56Z",
+ "updated": "2026-12-18T21:08:20Z",
  "stories": [
   {
    "id": "c77",
@@ -42,6 +42,20 @@
     "Sixers"
    ],
    "summary": "Both clubs have named unchanged squads for the first Sydney Smash of BBL|16 at ENGIE Stadium on Saturday, with the Thunder chasing their first win and the Sixers looking to follow up their big victory over the Heat.",
+   "league": "BBL"
+  },
+  {
+   "id": "c81",
+   "headline": "Vintage Maxwell gives Stars ideal start in hunt for elusive BBL title",
+   "url": "https://www.cricket.com.au/news/4625562/match-report-melbourne-stars-v-adelaide-strikers-bbl16-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-18",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Strikers"
+   ],
+   "summary": "Glenn Maxwell's 53 off 34 led the Stars to a five-wicket win over the Strikers at the MCG in their season opener, after tight bowling held Adelaide to 155. Hilton Cartwright hit the winning boundary with four balls left.",
    "league": "BBL"
   },
   {
@@ -795,17 +809,6 @@
     "Hurricanes"
    ],
    "summary": "Opener Mitch Owen backs a Hurricanes line-up featuring Tim David, Nathan Ellis, Beau Webster and Ben McDermott to reclaim the title they won in 2024-25, saying the group is as confident as ever while stressing results matter more than reputations.",
-   "league": "BBL"
-  },
-  {
-   "id": "c40",
-   "headline": "Global TV guide: Where and how to watch BBL|16",
-   "url": "https://www.cricket.com.au/news/4621339/global-tv-guide-where-and-how-to-watch-bbl16-big-bash-seven-7plus-fox-kayo-eurosport-fancode-india-australia-uk-new-zealand-united-states",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "A country-by-country rundown of where to watch and listen to BBL|16, from Kayo, Fox Cricket and Seven in Australia to Sky in New Zealand and the UK.",
    "league": "BBL"
   }
  ]

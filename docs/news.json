@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:08:31Z",
+ "updated": "2026-12-19T21:08:38Z",
  "stories": [
   {
    "id": "c83",
@@ -67,6 +67,20 @@
     "Hurricanes"
    ],
    "summary": "Hobart have been dealt a double blow, with Mitch Owen and Riley Meredith, both hurt in the loss to the Heat, expected to be sidelined for the remainder of the season.",
+   "league": "BBL"
+  },
+  {
+   "id": "c84",
+   "headline": "Kiwi quicks help Thunder flip script on Sixers",
+   "url": "https://www.cricket.com.au/news/4626099/sydney-thunder-v-sydney-sixers-smash-bbl16-highlights-scores-report-big-bash-warner-konstas-billings-siefert-philippe",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Sixers"
+   ],
+   "summary": "New Zealand pacemen Lockie Ferguson, with a three-wicket over, and Trent Boult did the damage as the Thunder edged the Sixers by five runs on DLS in a rain-cut 17-over game at ENGIE Stadium. The result snapped the Thunder's losing run and gave them their first win of BBL|16.",
    "league": "BBL"
   },
   {
@@ -798,19 +812,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "A season guide covering BBL|16, which opens in Chennai on 12 December, the league's first game abroad, before the Australian leg begins at the Gabba three days later. Every major city hosts a game before Christmas.",
-   "league": "BBL"
-  },
-  {
-   "id": "c34",
-   "headline": "'Slogger' Donald ready to light up BBL|16 after T20I spectacle",
-   "url": "https://www.cricket.com.au/news/4620442/aneurin-donald-perth-scorchers-england-t20-international-mitch-marsh-partnership",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers"
-   ],
-   "summary": "England's Aneurin Donald, signed by Perth to fill the gap left by Finn Allen, stayed on after the T20I series in which his 85 from 32 balls on the Gold Coast won player of the match, and is set to open with Mitch Marsh.",
    "league": "BBL"
   }
  ]

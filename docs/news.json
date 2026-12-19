@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-19T07:08:06Z",
+ "updated": "2026-12-19T09:12:55Z",
  "stories": [
+  {
+   "id": "c82",
+   "headline": "Perth Scorchers v Hobart Hurricanes: match preview",
+   "url": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers",
+    "Hurricanes"
+   ],
+   "summary": "Young quick Mahli Beardman is set for his first game of the season for the Scorchers after recovering from a quad strain. The Hurricanes arrive in Perth without the injured Mitch Owen and Riley Meredith, with Marcus Bean and Iain Carlisle brought into the squad.",
+   "league": "BBL"
+  },
+  {
+   "id": "e5",
+   "headline": "Mitchell Owen and Riley Meredith likely to miss the rest of the BBL through injury",
+   "url": "https://cricinfo.com/ci/content/story/1567632.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-19",
+   "date_exact": "no",
+   "teams": [
+    "Hurricanes"
+   ],
+   "summary": "Hobart have been dealt a double blow, with Mitch Owen and Riley Meredith, both hurt in the loss to the Heat, expected to be sidelined for the remainder of the season.",
+   "league": "BBL"
+  },
   {
    "id": "c77",
    "headline": "Injury-ravaged Stars out to break BBL title duck",
@@ -785,30 +812,6 @@
     "Scorchers"
    ],
    "summary": "A rundown of the playing conditions that make the Big Bash different from the IPL, with the new designated batter and fielder rule set to debut when the Renegades meet the Scorchers at Chepauk on 12 December.",
-   "league": "BBL"
-  },
-  {
-   "id": "c30",
-   "headline": "Cummins delays call on bowling line-up for Perth Test",
-   "url": "https://www.cricket.com.au/news/4620323/australia-new-zealand-first-test-xi-perth-stadium-debut-jack-clayton-team-line-up-squad-changes-corey-rocchiccioli-scott-boland-four-quicks",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Jack Clayton will debut at No.3 with Steve Smith at four, but Pat Cummins says the last spot, four quicks or debutant off-spinner Corey Rocchiccioli, will wait until a final look at the Perth pitch on match morning.",
-   "league": "Test"
-  },
-  {
-   "id": "c31",
-   "headline": "Stacked Hurricanes 'as confident as ever' ahead of first clash",
-   "url": "https://www.cricket.com.au/news/4620309/mitch-owen-bbl-16-hobart-hurricanes-squad-changes-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Opener Mitch Owen backs a Hurricanes line-up featuring Tim David, Nathan Ellis, Beau Webster and Ben McDermott to reclaim the title they won in 2024-25, saying the group is as confident as ever while stressing results matter more than reputations.",
    "league": "BBL"
   }
  ]

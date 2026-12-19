@@ -1,6 +1,47 @@
 {
- "updated": "2026-12-19T11:08:09Z",
+ "updated": "2026-12-19T13:08:31Z",
  "stories": [
+  {
+   "id": "c83",
+   "headline": "Meredith, Owen face surgery in bleak outlook for Hurricanes",
+   "url": "https://www.cricket.com.au/news/4626075/copy-match-report-hobart-hurricanes-v-brisbane-heat-bbl-16-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes"
+   ],
+   "summary": "Hobart have confirmed Mitch Owen and Riley Meredith could both need surgery after being hurt in the season-opening loss to the Heat. Meredith's shoulder-area injury is expected to rule him out for the summer, pending a specialist's view.",
+   "league": "BBL"
+  },
+  {
+   "id": "e6",
+   "headline": "Ferguson stars as Thunder prevail in Sydney derby",
+   "url": "https://www.cricinfo.com/ci/content/story/1567693.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Sixers"
+   ],
+   "summary": "Lockie Ferguson's late burst of wickets swung a rain-shortened Sydney derby the Thunder's way. They edged the Sixers by five runs on DLS for their first win of the season.",
+   "league": "BBL"
+  },
+  {
+   "id": "o3",
+   "headline": "Ruthless Thunder over sinks Sixers in BBL upset",
+   "url": "https://aapnews.aap.com.au/news/ruthless-thunder-over-sinks-sixers-in-bbl-upset",
+   "source": "AAP",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Sixers"
+   ],
+   "summary": "The Sixers looked in control of their chase until they called the power surge, when Lockie Ferguson took three wickets in one over. The Thunder then survived a tense final over to win the 17-over derby by five runs on DLS.",
+   "league": "BBL"
+  },
   {
    "id": "c82",
    "headline": "Perth Scorchers v Hobart Hurricanes: match preview",
@@ -770,48 +811,6 @@
     "Scorchers"
    ],
    "summary": "England's Aneurin Donald, signed by Perth to fill the gap left by Finn Allen, stayed on after the T20I series in which his 85 from 32 balls on the Gold Coast won player of the match, and is set to open with Mitch Marsh.",
-   "league": "BBL"
-  },
-  {
-   "id": "c35",
-   "headline": "McSweeney succeeds Khawaja for Brisbane Heat captaincy",
-   "url": "https://www.cricket.com.au/news/4620438/nathan-mcsweeney-brisbane-heat-bbl-16-captaincy-usman-khawaja-championship-winning",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [
-    "Heat"
-   ],
-   "summary": "Nathan McSweeney, who led the Heat to the BBL|13 title over the Sixers, takes over the captaincy full-time for BBL|16 from Usman Khawaja, last season's skipper.",
-   "league": "BBL"
-  },
-  {
-   "id": "c32",
-   "headline": "Scorchers join Hurricanes, Stars in moving to court private investors",
-   "url": "https://www.cricket.com.au/news/4620411/perth-scorchers-test-market-big-bash-league-privatisation-update-melbourne-stars-hobart-hurricanes-minority-partner-stake-cricket-australia",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Hurricanes",
-    "Stars"
-   ],
-   "summary": "The Scorchers have become the fourth BBL club to join Cricket Australia's process for exploring a minority private investor, though WA Cricket boss John Stephenson says no decision to sell has been made.",
-   "league": "BBL"
-  },
-  {
-   "id": "c33",
-   "headline": "The BBL quirks that set Chennai opener apart from IPL experience",
-   "url": "https://www.cricket.com.au/news/4588261/big-bash-league-bbl-rules-differences-to-ipl-chennai-opening-match-bbl16-melbourne-renegades-perth-scorchers-power-surge-designated-batter",
-   "source": "cricket.com.au",
-   "date": "2026-12-08",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Scorchers"
-   ],
-   "summary": "A rundown of the playing conditions that make the Big Bash different from the IPL, with the new designated batter and fielder rule set to debut when the Renegades meet the Scorchers at Chepauk on 12 December.",
    "league": "BBL"
   }
  ]

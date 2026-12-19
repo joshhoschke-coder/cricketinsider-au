@@ -3,21 +3,21 @@
   "news": {
    "file": "news.json",
    "format": "json",
-   "blob": "9a7a5d635336d66785aa7409b9d0b1dd",
+   "blob": "3fd7e2b66430e1e7e1af1ac344da8dff",
    "title": "Cricket news",
    "updated": {
-    "at": "2026-12-19T11:08:09Z",
+    "at": "2026-12-19T13:08:31Z",
     "by": "Scheduled task"
    }
   },
   "results": {
    "file": "results.json",
    "format": "json",
-   "blob": "dd00429215d48594f16b6ba6882c6d1b",
+   "blob": "449d996b3d65c21a57ef6824e339e61c",
    "title": "BBL|16 results",
    "updated": {
-    "at": "2026-12-19T10:30:00Z",
-    "by": "Claude"
+    "at": "2026-12-19T13:08:31Z",
+    "by": "Scheduled task"
    }
   },
   "tests": {

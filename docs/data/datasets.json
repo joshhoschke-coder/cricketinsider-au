@@ -1,0 +1,41 @@
+{
+ "datasets": {
+  "news": {
+   "file": "news.json",
+   "format": "json",
+   "blob": "f90b24eac1dc939fd936041529b07699",
+   "title": "Cricket news",
+   "updated": {
+    "at": "2026-12-19T10:30:00Z",
+    "by": "Claude"
+   }
+  },
+  "results": {
+   "file": "results.json",
+   "format": "json",
+   "blob": "dd00429215d48594f16b6ba6882c6d1b",
+   "title": "BBL|16 results",
+   "updated": {
+    "at": "2026-12-19T10:30:00Z",
+    "by": "Claude"
+   }
+  },
+  "tests": {
+   "file": "tests.json",
+   "format": "json",
+   "blob": "35f5a475e584fd4c162538de104f7f26",
+   "title": "Australian men's Tests, day by day",
+   "updated": {
+    "at": "2026-12-19T10:30:00Z",
+    "by": "Claude"
+   }
+  }
+ },
+ "files": {
+  "app.js": "85e6d13bee5f397b",
+  "fonts.css": "a947f764943934c8",
+  "index.html": "277f23dbe3c0db45",
+  "style.css": "608edb39d475a1c4"
+ },
+ "params": {}
+}

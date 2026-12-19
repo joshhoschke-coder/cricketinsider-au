@@ -1,0 +1,167 @@
+<div class="ci">
+<div class="app">
+
+<header class="bar">
+ <div class="mark" aria-hidden="true"><svg viewBox="0 0 132 156"><path d="M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z" fill="#12804A" stroke="#F5B800" stroke-width="7"/><rect x="40" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="61" y="56" width="10" height="62" rx="2" fill="#F5B800"/><rect x="82" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="38" y="48" width="56" height="6" rx="3" fill="#FFFFFF"/><circle cx="66" cy="30" r="11" fill="#F5B800"/></svg></div>
+ <div><h1>Cricket<span>Insider</span><span class="pill">.au</span></h1><div class="tag">BBL|16 <span>fixtures · clubs · finals</span></div></div>
+ <div class="upd"><span class="lbl">News updated</span> <b id="upd-at">—</b></div>
+ <button type="button" class="rst" id="reset-btn" title="Clear saved choices and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+</header>
+
+<main>
+<section class="page" id="home" aria-labelledby="nav-home">
+ <div class="next" id="next-game">
+  <div class="cdtop"><span class="kick" id="nx-k">Match 1 · first ball</span><span class="cdwhen" id="nx-when">—</span></div>
+  <div class="clock" role="timer" aria-label="Countdown to the next BBL game">
+   <div class="ub"><div class="num" id="cd-d">—</div><div class="unit">days</div></div>
+   <div class="ub"><div class="num" id="cd-h">—</div><div class="unit">hrs</div></div>
+   <div class="ub"><div class="num" id="cd-m">—</div><div class="unit">mins</div></div>
+   <div class="ub"><div class="num" id="cd-s">—</div><div class="unit">secs</div></div>
+  </div>
+  <button type="button" class="cdm nx-open" id="nx-open"><b id="nx-match">—</b> · <span id="nx-venue">—</span><span class="fxgo">Match details →</span></button>
+  <p class="sub">Sydney time (AEDT). The clock moves on to the next game once one starts.</p>
+ </div>
+ <div class="strip" id="strip" aria-label="Next five games"></div>
+ <section class="panel" id="home-tests" hidden></section>
+ <section class="panel" id="calendar">
+  <h2>Season calendar</h2>
+  <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Australia's men's Tests are shown day by day too. Tap a game or Test to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
+  <div class="rchips" id="cal-tabs" role="group" aria-label="Choose a month"></div>
+  <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="cal" id="cal-grid"></div>
+ </section>
+</section>
+
+<section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
+ <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
+ <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
+ <div class="tbanner" id="team-banner"></div>
+ <section class="panel" id="team-games">
+  <h2>Upcoming games</h2>
+  <p class="sub">Sydney time (AEDT). Tap a game to open it in Fixtures, with its last five meetings.</p>
+  <ul class="tgames" id="tg-next"></ul>
+  <div id="tg-res-wrap" hidden><h3 class="tsub">Results so far</h3><ul class="tgames" id="tg-res"></ul></div>
+ </section>
+ <div class="tfeed">
+  <section class="panel" id="team-news">
+   <h2>News</h2>
+   <p class="sub">Stories that mention this club, newest first.</p>
+   <p class="sub" id="tn-count"></p>
+   <ul class="tnews" id="tn-list"><li class="nempty">Loading stories…</li></ul>
+   <button type="button" class="nmore" id="tn-more" hidden>Show all stories</button>
+  </section>
+  <section class="panel" id="team-moves">
+   <h2>Signings</h2>
+   <p class="sub">Who came in and who left for BBL|16. "Until" is the last season of the contract.</p>
+   <div id="tm-body"></div>
+  </section>
+ </div>
+ <section class="panel" id="team-squad">
+  <h2>Squad</h2>
+  <p class="sub">The full contracted list as at 26 November, sorted by role. Clubs can still add players, so game-day squads may differ. Two Tom Rogers play in the BBL: one for the Stars and one for the Renegades.</p>
+  <div class="rchips" id="role-chips" role="group" aria-label="Show players by role"></div>
+  <div id="club-list"></div>
+ </section>
+</section>
+
+<section class="page" id="fixtures" hidden aria-labelledby="nav-fixtures">
+ <div class="ptitle"><span class="kick">Fixtures</span><h2 id="fx-title">The regular season</h2><p id="fx-intro">All 40 regular-season games, 10 per club, week by week. Tap a game to see how the last five meetings between those clubs went, plus the result and a match summary once it has been played. Pick a club to see just its games.</p></div>
+ <section class="panel">
+  <div class="rchips" id="comp-chips" role="group" aria-label="Show fixtures by competition"></div>
+  <h2 id="fx-h">Every game</h2>
+  <p class="sub" id="fx-sub">Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included.</p>
+  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><button type="button" class="fav fx-mine" id="fx-mine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
+  <div id="fx-body"></div>
+ </section>
+</section>
+
+<section class="page" id="ladder" hidden aria-labelledby="nav-ladder">
+ <div class="ptitle"><span class="kick">Ladder</span><h2>BBL|16 ladder</h2><p>Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
+ <section class="panel" id="ladder-panel">
+  <h2>Standings</h2>
+  <p class="sub" id="lad-sub"></p>
+  <div class="lad-wrap"><table class="lad" id="lad-tbl">
+   <caption class="sr">BBL|16 ladder</caption>
+   <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="No result">NR</th><th scope="col" class="n pts">Pts</th><th scope="col" class="n" title="Net run rate">NRR</th><th scope="col" class="n left" title="Regular-season games left"><span class="hide-sm">Games left</span><span class="show-sm">Left</span></th><th scope="col" class="hide-sm">Form</th><th scope="col" class="hide-sm">Next game</th></tr></thead>
+   <tbody id="lad-body"></tbody>
+  </table></div>
+  <p class="lad-key"><span class="lad-sw"></span>Top four make the finals: 1st v 2nd in the Qualifier, 3rd v 4th in the Knockout. Tap a club for its page.</p>
+  <div class="sacts lad-acts"><button type="button" class="ig-btn" data-igl="post">Post graphic</button><button type="button" class="ig-btn" data-igl="story">Story graphic</button></div>
+  <div class="ig-panel" id="lad-ig" hidden></div>
+ </section>
+ <p class="foot">Net run rate: runs scored per over minus runs conceded per over. A team bowled out counts its full 20 overs. No-result games are left out of NRR. The ladder updates as results are added.</p>
+</section>
+
+<section class="page" id="finals" hidden aria-labelledby="nav-finals">
+ <div class="ptitle"><span class="kick">Finals</span><h2>Four teams, one trophy</h2><p>How the BBL|16 finals work, and every champion since the league began. The top four after 17 January play off. Finishing first or second buys a second chance. Venues depend on ladder positions and the final has a reserve day.</p></div>
+ <section class="panel">
+  <h2>Path to the final</h2>
+  <p class="sub">Venues to be confirmed.</p>
+  <div class="path">
+   <div class="step"><span class="d">Tue 19 Jan</span><b>Qualifier</b><span class="m">1st v 2nd</span><p>The winner goes straight to the final and the loser gets another shot.</p></div>
+   <div class="step"><span class="d">Wed 20 Jan</span><b>Knockout</b><span class="m">3rd v 4th</span><p>Win or your summer is over.</p></div>
+   <div class="step"><span class="d">Sat 23 Jan</span><b>Challenger</b><span class="m">Qualifier loser v Knockout winner</span><p>For the last spot in the final.</p></div>
+   <div class="step final"><span class="d">Tue 26 Jan</span><b>The Final</b><span class="m">Qualifier winner v Challenger winner</span><p>Australia Day public holiday.</p></div>
+  </div>
+ </section>
+ <div class="tiles">
+  <div class="tile"><div class="lbl">Defending champs</div><div class="big">Scorchers</div><div class="note">Chasing a seventh title</div></div>
+  <div class="tile"><div class="lbl">Last game of the regular season</div><div class="big">Sun 17 Jan</div><div class="note">Heat v Thunder, the Gabba</div></div>
+  <div class="tile"><div class="lbl">Finals games</div><div class="big">4</div><div class="note">Over eight days</div></div>
+  <div class="tile"><div class="lbl">Season length</div><div class="big">44 games</div><div class="note">40 regular, 4 finals</div></div>
+ </div>
+
+ <section class="panel" id="history">
+  <h2>History: every champion</h2>
+  <p class="sub">Titles won by each club across the first 15 seasons, BBL|01 (2011–12) to BBL|15 (2025–26).</p>
+  <div class="hon" id="honours"></div>
+  <h3 class="rh">Every final</h3>
+  <div class="wrap"><table class="fin-tbl"><thead><tr><th>Season</th><th>Champion</th><th>Beat in the final</th><th class="hide-sm">Margin</th><th class="hide-sm">Venue</th></tr></thead><tbody id="finals-list"></tbody></table></div>
+ </section>
+</section>
+
+<section class="page" id="news" hidden aria-labelledby="nav-news">
+ <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first. Each story is tagged with its competition. Tap a headline for a short summary and a link to the full story.</p></div>
+ <section class="panel">
+  <h2>Stories</h2>
+  <p class="sub">Checked every hour. Summaries are written by Claude from each article's opening; follow the link for the full story.</p>
+  <div class="ctrls"><select class="sel" id="news-league" aria-label="Filter news by competition"></select><select class="sel" id="news-club" aria-label="Filter news by club"></select><span class="count" id="news-count"></span></div>
+  <ul class="news" id="news-list"><li class="nempty">Loading stories…</li></ul>
+  <button type="button" class="nmore" id="news-more" hidden>Show more stories</button>
+ </section>
+</section>
+
+<section class="page" id="signings" hidden aria-labelledby="nav-signings">
+ <div class="ptitle"><span class="kick">Signings</span><h2>Who's in, who's out</h2><p>Every player movement for BBL|16, club by club. This is the first season since BBL|11 without an overseas draft: clubs signed imports directly, with up to three on each primary list and no minimum.</p></div>
+ <section class="panel">
+  <h2>Headline signings</h2>
+  <p class="sub">The biggest names on the move this off-season.</p>
+  <div class="sg-hl" id="sg-hl"></div>
+ </section>
+ <section class="panel">
+  <h2>Ins and outs</h2>
+  <p class="sub" id="sg-sub">"Until" is the last season of each new contract. Overseas players are marked OS.</p>
+  <div class="ctrls"><label class="sr" for="sg-club">Club</label><select class="sel" id="sg-club"></select></div>
+  <div class="rchips" id="sg-chips" role="group" aria-label="Show signings by type"></div>
+  <p class="sub" id="sg-count"></p>
+  <div class="sg-list" id="sg-list"></div>
+ </section>
+ <p class="foot">Player movements from club announcements and cricket.com.au's BBL|16 squad tracker, checked 14 December 2026. Clubs can still sign replacement players during the season. CricketInsider.au is an unofficial fan guide: check the official BBL app or cricket.com.au before buying tickets, as times and squads can change.</p>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Pages">
+ <a class="nb" id="nav-home" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Upcoming</span></a>
+ <a class="nb" id="nav-clubs" href="#clubs"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.4 7.8-8 9-4.6-1.2-8-4.6-8-9V6z"/></svg><span>Clubs</span></a>
+ <a class="nb" id="nav-fixtures" href="#fixtures"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Fixtures</span></a>
+ <a class="nb" id="nav-ladder" href="#ladder"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"/></svg><span>Ladder</span></a>
+ <a class="nb" id="nav-finals" href="#finals"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Finals</span></a>
+ <a class="nb" id="nav-news" href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span>News</span></a>
+ <a class="nb" id="nav-signings" href="#signings"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10.5-4M16 14v6M13 17h6"/></svg><span>Signings</span></a>
+</nav>
+</div>
+</div>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>

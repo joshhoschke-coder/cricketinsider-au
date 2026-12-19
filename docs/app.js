@@ -1,542 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CricketInsider.au</title>
-<meta name="claude:search" content="An unofficial Big Bash League season guide styled as a dark navy and gold sports app with a bottom tab bar. It shows a countdown to the next game, every club's squad, the full fixture list with head-to-head history, Australia's Test and ODI/T20I schedule, the finals path and past champions, and a filterable cricket news feed. A Reset button clears saved choices and filters. Also called a BBL fan guide or cricket dashboard.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: League Insider AU house style, applied to cricket: punchy, stat-first, phone-first.
-   IDEA: an app with a bottom tab bar; each tab is its own page.
-   PICTURE: the big gold-ringed countdown clock to first ball; club-colour bars everywhere else.
-   COLOUR and TYPE: navy #0A1A2F ground, panels #10243F, gold #F5B800 accent, green #12804A buttons. Inter, 900 italic uppercase titles.
-   LAYOUT: header bar, one page at a time, sticky bottom nav with icons. */
-:root{color-scheme:dark;--bg:#0A1A2F;--panel:#10243F;--panel2:#163052;--line:#24406A;--fg:#F4F6F8;--muted:#A9B8CC;--gold:#F5B800;--goldsoft:rgba(245,184,0,.14);--green:#12804A}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.app{max-width:1100px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;gap:24px;padding:clamp(14px,3vw,32px) clamp(14px,3vw,32px) 0}
-h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--gold);flex:none}
-.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.5vw,24px)}
-.kick{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(12px,2.6vw,15px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="app">
+(function () {
+/* CricketInsider.au dashboard: routing that works inside the dashboard and on the website */
+window.CI_HASH=!!window.CI_SITE;
+let CI_PAGE="home";
+const ciGet=()=>window.CI_HASH?location.hash.slice(1):CI_PAGE;
+const ciGo=p=>{if(window.CI_HASH)location.hash=p;else{CI_PAGE=p;if(window.ciRoute)window.ciRoute()}};
+document.addEventListener("click",e=>{if(window.CI_HASH)return;const a=e.target.closest&&e.target.closest('.ci a[href^="#"]');if(!a)return;const p=a.getAttribute("href").slice(1);if(["home","clubs","fixtures","ladder","finals","news","signings"].includes(p)){e.preventDefault();ciGo(p)}});
+/* data: news, results and tests come from the dashboard's datasets */
+const ciData=(id,ok,err)=>{let last;dash.onData(()=>{const r=dash.data(id);if(r.status==="ok"&&r.data&&!Array.isArray(r.data)&&r.data!==last){last=r.data;try{ok(r.data)}catch(e){console.error(e)}}else if((r.status==="error"||r.status==="missing")&&err&&last===undefined){last=null;err()}})};
 
-<style>
-.bar{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.mark{flex:none;width:52px;height:62px}.mark svg{width:100%;height:100%;display:block}
-.bar h1{font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(24px,5vw,34px);line-height:1;margin:0;letter-spacing:-.01em}
-.bar h1 span{color:var(--gold)}
-.bar h1 .pill{display:inline-block;font-style:normal;text-transform:none;font-size:.45em;vertical-align:.3em;margin-left:6px;padding:3px 7px;border-radius:5px;background:#fff;color:var(--bg)}
-.tag{margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.tag span{color:var(--gold)}
-.upd{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}.upd b{color:var(--fg)}
-.upd .lbl{text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-.rst{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:13px;font-weight:800}
-.rst:hover{background:var(--goldsoft)}.rst svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:600px){.app{padding:12px 12px 0;gap:16px}.mark{width:40px;height:48px}.bar{gap:10px}.bar h1{font-size:22px}.tag{font-size:10px;letter-spacing:.12em}.upd{margin-left:0;width:100%;text-align:left}}
-</style>
-<header class="bar">
- <div class="mark" aria-hidden="true"><svg viewBox="0 0 132 156"><path d="M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z" fill="#12804A" stroke="#F5B800" stroke-width="7"/><rect x="40" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="61" y="56" width="10" height="62" rx="2" fill="#F5B800"/><rect x="82" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="38" y="48" width="56" height="6" rx="3" fill="#FFFFFF"/><circle cx="66" cy="30" r="11" fill="#F5B800"/></svg></div>
- <div><h1>Cricket<span>Insider</span><span class="pill">.au</span></h1><div class="tag">BBL|16 <span>fixtures · clubs · finals</span></div></div>
- <div class="upd"><span class="lbl">News updated</span> <b id="upd-at">—</b></div>
- <button type="button" class="rst" id="reset-btn" title="Clear saved choices and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
-</header>
-
-<style>
-.page{display:flex;flex-direction:column;gap:24px}.page[hidden]{display:none}
-.ptitle{display:flex;flex-direction:column;gap:4px}
-.ptitle h2{font-size:clamp(24px,5vw,32px);font-weight:900;font-style:italic;text-transform:uppercase;margin:0}.ptitle h2::before{display:none}
-.ptitle p{margin:0;color:var(--muted);max-width:62ch}
-.rm-list{list-style:none;margin:6px 0 0;padding:0}.rm{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.rm-b{flex:none;width:48px;height:32px;border-radius:8px;background:var(--c);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.05em;display:grid;place-items:center;text-shadow:0 1px 2px rgba(0,0,0,.35)}.rm-t{display:flex;flex-direction:column;gap:2px;min-width:0}.rm-t b{font-size:15px}.rm-t small{color:var(--muted);font-size:12.5px}
-.fm-top{margin-top:14px}.fm-key{font-size:12px;color:var(--muted)}.fm-box{margin-top:4px}
-.fm-row{border-top:1px solid var(--line)}.fm-row summary{display:flex;align-items:center;gap:10px;padding:10px 0;min-height:44px;cursor:pointer;list-style:none}.fm-row summary::-webkit-details-marker{display:none}.fm-row summary b{font-size:15px}
-.fm-pills{margin-left:auto;display:flex;gap:4px}.fp{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:#5E7896}.fp.W{background:#16A34A}.fp.L{background:#DC2626}.fp.sm{width:22px;height:22px;font-size:10.5px}
-.fm-chev{flex:none;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.fm-row[open] .fm-chev{transform:rotate(180deg)}
-.fm-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}.fm-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px}.fm-list small{display:block;color:var(--muted);font-size:12px}
-@media(max-width:600px){.fp{width:24px;height:24px;font-size:11px}.fm-row summary b{font-size:14px}}
-.pt-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}.pt-row .fav-row{margin:0!important}
-@media(max-width:600px){.pt-row{gap:6px 14px}.pt-row .fav-row{display:contents}.pt-row .fav-note{flex-basis:100%}}
-.next{background:var(--panel);border:2px solid rgba(245,184,0,.55);box-shadow:0 0 36px rgba(245,184,0,.16),inset 0 0 24px rgba(245,184,0,.05);border-radius:26px;padding:clamp(16px,3.5vw,28px);display:flex;flex-direction:column;gap:14px}
-.cdtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cdwhen{color:var(--muted);font-size:clamp(13px,2.6vw,15px);font-weight:500}
-.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px)}
-.ub{text-align:center;border-radius:16px;padding:clamp(10px,2.4vw,18px) 4px;background:var(--panel2)}
-.num{font-weight:900;font-style:italic;font-size:clamp(32px,9vw,64px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.unit{margin-top:8px;color:var(--muted);font-size:clamp(11px,2.2vw,14px);text-transform:uppercase;letter-spacing:.16em;font-weight:700}
-.cdm{font-size:clamp(16px,3.2vw,20px);color:var(--muted)}.cdm b{color:var(--fg)}
-.next .sub{margin:0}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.fx{flex:0 0 clamp(220px,42%,260px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.fxk{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
-.fxd{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;white-space:nowrap}
-.fxt{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700}
-.fxt i{width:5px;height:22px;border-radius:3px;flex:none}
-.fxv{color:var(--muted);font-size:13px;margin-top:4px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}
-.tile::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--green)}
-.tile .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
-.tile .big{font-weight:800;font-size:clamp(20px,3.2vw,26px);line-height:1.15;margin:6px 0;white-space:nowrap}
-.tile .note{color:var(--muted);font-size:13px}
-@media(max-width:600px){.page{gap:16px}.next{padding:14px;border-radius:20px;gap:10px}.clock{gap:6px}.ub{padding:10px 2px;border-radius:12px}.num{font-size:30px}.unit{font-size:10px;letter-spacing:.1em;margin-top:4px}.fx{flex-basis:80%;padding:14px;border-radius:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:12px;border-radius:14px}.tile .big{font-size:17px;white-space:normal}.tile .lbl{font-size:10px}.panel{padding:12px;border-radius:14px}}
-</style>
-<main>
-<section class="page" id="home" aria-labelledby="nav-home">
- <div class="next" id="next-game">
-  <div class="cdtop"><span class="kick" id="nx-k">Match 1 · first ball</span><span class="cdwhen" id="nx-when">—</span></div>
-  <div class="clock" role="timer" aria-label="Countdown to the next BBL game">
-   <div class="ub"><div class="num" id="cd-d">—</div><div class="unit">days</div></div>
-   <div class="ub"><div class="num" id="cd-h">—</div><div class="unit">hrs</div></div>
-   <div class="ub"><div class="num" id="cd-m">—</div><div class="unit">mins</div></div>
-   <div class="ub"><div class="num" id="cd-s">—</div><div class="unit">secs</div></div>
-  </div>
-  <button type="button" class="cdm nx-open" id="nx-open"><b id="nx-match">—</b> · <span id="nx-venue">—</span><span class="fxgo">Match details →</span></button>
-  <p class="sub">Sydney time (AEDT). The clock moves on to the next game once one starts.</p>
- </div>
- <div class="strip" id="strip" aria-label="Next five games"></div>
- <section class="panel" id="home-tests" hidden></section>
- <section class="panel" id="calendar">
-  <h2>Season calendar</h2>
-  <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Australia's men's Tests are shown day by day too. Tap a game or Test to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
-  <div class="rchips" id="cal-tabs" role="group" aria-label="Choose a month"></div>
-  <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-  <div class="cal" id="cal-grid"></div>
- </section>
-</section>
-
-<style>
-.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-.club{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.chead{display:flex;align-items:center;gap:10px}
-.chead i{width:6px;height:28px;border-radius:3px;flex:none}
-.chead b{font-size:19px;font-weight:900;font-style:italic;text-transform:uppercase;flex:1;line-height:1.1}
-.odds{font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cmeta{font-size:13px;color:var(--muted)}.cmeta b{color:var(--fg);font-weight:600}
-.blk{display:flex;flex-direction:column;gap:2px}
-.blk .l{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
-.blk .l.in{color:#4ADE80}.blk .l.out{color:#F87171}
-.blk span{font-size:14px;line-height:1.4}
-.mix{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);padding:8px 0;border-block:1px solid var(--line)}.mix b{color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
-.rgrp{display:flex;flex-direction:column;gap:4px}
-.rl{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.rl i{width:9px;height:9px;border-radius:50%;flex:none}.rl em{font-style:normal;color:var(--fg)}
-.pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px}
-.pl li{font-size:14.5px;line-height:1.35;padding:3px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
-.pl b{font-weight:600}
-.tg{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 6px;white-space:nowrap}
-.tg.os{border:1px solid var(--gold);color:var(--gold)}.tg.cap{background:var(--gold);color:var(--bg)}.tg.rp{border:1px solid var(--line);color:var(--muted)}.tg.inj{background:#7F1D1D;color:#fff}
-.none{margin:0;color:var(--muted);font-size:14px}
-.moves>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--gold);min-height:36px;display:flex;align-items:center}
-.moves>summary::-webkit-details-marker{display:none}.moves>summary::after{content:"+";margin-left:8px;font-weight:900}.moves[open]>summary::after{content:"–"}
-.moves[open]{display:flex;flex-direction:column;gap:8px}
-.rchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
-.rchip{flex:none;font-weight:800;font-size:14px;padding:9px 16px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
-.rchip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.more{align-self:flex-start;font-weight:700;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);margin-top:auto}
-.more:hover{background:var(--goldsoft)}
-</style>
-<section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
- <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
- <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
- <div class="tbanner" id="team-banner"></div>
- <section class="panel" id="team-games">
-  <h2>Upcoming games</h2>
-  <p class="sub">Sydney time (AEDT). Tap a game to open it in Fixtures, with its last five meetings.</p>
-  <ul class="tgames" id="tg-next"></ul>
-  <div id="tg-res-wrap" hidden><h3 class="tsub">Results so far</h3><ul class="tgames" id="tg-res"></ul></div>
- </section>
- <div class="tfeed">
-  <section class="panel" id="team-news">
-   <h2>News</h2>
-   <p class="sub">Stories that mention this club, newest first.</p>
-   <p class="sub" id="tn-count"></p>
-   <ul class="tnews" id="tn-list"><li class="nempty">Loading stories…</li></ul>
-   <button type="button" class="nmore" id="tn-more" hidden>Show all stories</button>
-  </section>
-  <section class="panel" id="team-moves">
-   <h2>Signings</h2>
-   <p class="sub">Who came in and who left for BBL|16. "Until" is the last season of the contract.</p>
-   <div id="tm-body"></div>
-  </section>
- </div>
- <section class="panel" id="team-squad">
-  <h2>Squad</h2>
-  <p class="sub">The full contracted list as at 26 November, sorted by role. Clubs can still add players, so game-day squads may differ. Two Tom Rogers play in the BBL: one for the Stars and one for the Renegades.</p>
-  <div class="rchips" id="role-chips" role="group" aria-label="Show players by role"></div>
-  <div id="club-list"></div>
- </section>
-</section>
-
-<style>
-.sg-hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.sg-card{background:var(--panel2);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.sg-card b{font-size:17px}.sg-card .mv{color:var(--muted);font-size:13px;font-weight:700}.sg-card p{margin:2px 0 0;font-size:14px;color:#DCE4EE}
-.sg-list{display:grid;gap:12px}
-.sg-club{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.sg-club h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:18px}.sg-club h3 small{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
-.sg-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.sg-cols{grid-template-columns:1fr}}
-.sg-col h4{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.sg-col.in h4{color:#4ADE80}.sg-col.out h4{color:#F87171}
-.sg-col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.sg-col li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
-.sg-col li b{font-weight:800}.sg-col li .fr{color:var(--muted);font-size:13px}.sg-col li .nt{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.sg-t{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--muted)}.sg-t.os{background:var(--gold);color:#0A1A2F;border-color:var(--gold)}
-.sg-col .none{color:var(--muted);font-size:14px;background:none;border:none;padding:0}
-</style>
-<style>
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}@media(max-width:700px){.tgrid{grid-template-columns:repeat(2,1fr)}}
-.tbtn{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-.tbtn i{width:6px;align-self:stretch;border-radius:3px;background:var(--c);flex:none}.tbtn span{display:flex;flex-direction:column;font-weight:900;font-style:italic;text-transform:uppercase;font-size:16px;line-height:1.1}
-.tbtn small{font-size:11px;font-style:normal;font-weight:700;color:var(--muted);letter-spacing:.06em}
-.tbtn[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--c)}
-.tbanner{margin-bottom:14px}
-.fav-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:-4px 0 14px}
-.fav{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
-.fav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.fav:hover{background:var(--goldsoft)}
-.fav[aria-pressed="true"]{background:var(--gold);color:var(--bg)}.fav[aria-pressed="true"] svg{fill:currentColor}
-.fav:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.fav-note{font-size:12.5px;color:var(--muted)}
-.lad tr.is-mine td{background:color-mix(in srgb,var(--gold) 15%,var(--panel2));border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
-.lad tr.is-mine td.lclub b::after{content:" \2605";color:var(--gold)}
-@media(max-width:600px){.fx-bar select.sel{flex:1 1 0;min-width:0}.fx-bar .fx-mine{flex:none;min-height:44px}.fav-row{margin-top:0}}.tb-in{background:linear-gradient(120deg,color-mix(in srgb,var(--c) 28%,var(--panel)) 0%,var(--panel) 65%);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.tb-name h2{margin:0;font-size:clamp(24px,4vw,34px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
-.tb-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}.tb-meta b{color:var(--fg)}
-.tb-next{font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.tb-next small{color:var(--muted)}
-.tgames{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.tg-row{width:100%;display:grid;grid-template-columns:110px 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-.tg-row:hover{border-color:var(--gold)}.tg-d{display:flex;flex-direction:column;font-size:14px}.tg-d small,.tg-v small{color:var(--muted);font-size:12.5px}
-.tg-v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px}.tg-v small{flex-basis:100%}.tg-ha{color:var(--muted);font-weight:800;width:18px}
-.tg-out{font-weight:900;border-radius:8px;padding:3px 8px;font-size:13px}.tg-out.w{background:var(--green);color:#fff}.tg-out.l{background:#7F1D1D;color:#fff}.tg-out.nr{background:var(--panel);color:var(--muted)}
-.tg-sc{grid-column:2/4;font-size:13px;color:var(--muted)}.tsub{margin:16px 0 8px;font-size:15px}
-@media(max-width:600px){.tg-row{grid-template-columns:94px 1fr auto;gap:4px 8px}}
-.tfeed{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}@media(max-width:860px){.tfeed{grid-template-columns:1fr;gap:0}}
-.tnews{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tn-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.tn-h{display:block;font-weight:800;font-size:15px;line-height:1.35;color:var(--fg);text-decoration:none}a.tn-h:hover{color:var(--gold)}.tn-item p{margin:6px 0 0;font-size:13.5px;color:#DCE4EE}
-.tm-cols{grid-template-columns:1fr}.tsquad{padding:0;background:none;border:none}
-</style>
-<style>
-.cal-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 6px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cd{min-height:96px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.cd.pad{background:transparent;border:none}.cd.off{opacity:.55}.cd.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-.cd-n{display:flex;align-items:center;gap:6px}.cd-n b{font-size:15px;font-weight:900}.cd-w{display:none}.cd-today{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--gold);color:#0A1A2F;border-radius:999px;padding:1px 6px}
-.cd-none{display:none}.cd-g{display:flex;flex-direction:column;gap:6px;min-width:0}
-.cg{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 7px;cursor:pointer;min-width:0}
-button.cg:hover{border-color:var(--gold)}
-.cg-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:12px;color:var(--gold)}.cg-top em{font-style:normal;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.cg-t{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;line-height:1.2;overflow-wrap:anywhere}.cg-t i{width:8px;height:8px;border-radius:50%;flex:none}.cg-t.lost{color:var(--muted);font-weight:600}
-.cg-v{font-size:11px;color:var(--muted);padding-left:14px;line-height:1}
-.cg-ven{font-size:11.5px;color:var(--muted);line-height:1.25}.cg-res{font-size:11.5px;font-weight:800;color:#4ADE80}
-.cg.fin{border-color:var(--gold);cursor:default}.cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
-@media(max-width:760px){
- .cal-head{display:none}.cal{grid-template-columns:1fr;gap:6px}.cd.pad{display:none}
- .cd{min-height:0;flex-direction:row;align-items:flex-start;gap:10px;padding:8px 10px}.cd.off{padding:6px 10px}
- .cd-n{flex:none;width:74px;flex-direction:column;align-items:flex-start;gap:3px}.cd-n b{display:none}.cd-w{display:block;font-weight:800;font-size:14px}
- .cd-none{display:block;font-size:13px;color:var(--muted);align-self:center}
- .cd.out{display:none}.cd-g{flex:1}
- .cg-t{font-size:15px}.cg-ven{font-size:12.5px}
-}
-</style>
-<style>
-button.fx{font:inherit;color:var(--fg);text-align:left;cursor:pointer}button.fx:hover,button.fx:focus-visible{border-color:var(--gold)}
-.fxgo{font-size:12.5px;font-weight:800;color:var(--gold);margin-top:auto}
-.nx-open{font-family:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:12px;padding:4px 8px;margin:0 -8px;cursor:pointer;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
-.nx-open:hover,.nx-open:focus-visible{border-color:var(--gold)}.nx-open .fxgo{flex-basis:100%}
-</style>
-<style>
-.fx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 4px}.fx-bar .sel{flex:0 1 260px}.fx-bar .fx-st{margin:0}.fx-bar .count{margin-left:auto}
-@media(max-width:600px){.fx-bar .sel{flex:1 1 100%}.fx-bar .count{margin-left:0;flex-basis:100%}}
-.wkh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}.wk-n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.wk-c{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
-.fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;grid-auto-flow:dense;margin-bottom:8px}
-@media(max-width:600px){.fxg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
-.fxc{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px 13px;position:relative}
-button.fxc{cursor:pointer}button.fxc:hover{border-color:var(--gold)}button.fxc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.fxc.open{border-color:var(--gold);background:var(--goldsoft);box-shadow:inset 0 0 0 1px var(--gold)}
-.fxc.past:not(.played){opacity:.55}.fxc.nx{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-.fc-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.fc-top b{color:var(--gold);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-.fc-tag,.fc-nx{align-self:flex-start;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:2px 8px;background:var(--gold);color:#0A1A2F}.fc-nx{background:var(--green);color:#fff}
-.fx-resbtn{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 14px;padding:12px 16px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink,#F4F6F8);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:left}.fx-resbtn em{font-style:normal;font-weight:600;font-size:13px;color:var(--mute,#A9B8CC)}.fx-resbtn svg{width:20px;height:20px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.fx-resbtn:hover,.fx-resbtn:focus-visible{border-color:var(--gold)}.fx-resbtn[aria-expanded=true]{border-color:var(--gold)}
-.fc-t{display:flex;align-items:center;gap:8px;min-width:0}.fc-t>i{width:5px;align-self:stretch;min-height:32px;border-radius:3px;flex:none}
-.fc-t>span{display:flex;flex-direction:column;min-width:0;font-weight:900;font-style:italic;text-transform:uppercase;font-size:18px;line-height:1.05}
-.fc-t small{font-size:10.5px;font-style:normal;font-weight:700;letter-spacing:.06em;color:var(--muted)}
-.fc-t em{margin-left:auto;font-style:normal;font-weight:900;font-size:16px;white-space:nowrap}.fc-t.lost>span,.fc-t.lost em{color:var(--muted)}.fc-t.me>span{color:var(--gold)}
-.fc-v{font-size:11px;color:var(--muted);padding-left:13px;line-height:1}
-.fc-ven{font-size:12.5px;color:var(--muted);line-height:1.3}
-.fc-res{font-size:13px;color:#4ADE80}
-.fc-go{margin-top:auto;padding-top:4px;font-size:12px;font-weight:800;color:var(--gold)}.fc-go::after{content:" →"}.fxc.open .fc-go::after{content:" ↑"}
-.fx-det{grid-column:1/-1;min-width:0}.fx-det>.msum,.fx-det>.h2h,.fx-det>div{margin-left:0;margin-right:0}
-@media(max-width:600px){.fxc{padding:10px;border-radius:14px}.fc-t>span{font-size:15.5px}.fc-t small{font-size:9.5px}.fc-t{flex-wrap:wrap;column-gap:8px}.fc-t>span{flex:1 1 0}.fc-t em{font-size:14px;flex-basis:100%;margin-left:13px}.fc-top{font-size:11.5px}.fc-ven{font-size:11.5px}}
-</style>
-<style>
-.lad-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
-.lad{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px;min-width:560px}
-.lad th{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px;white-space:nowrap}
-.lad th.n,.lad td.n{text-align:center}.lad th.c,.lad td.c{text-align:center;width:36px}
-.lad td{background:var(--panel2);padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
-.lad td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}.lad td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
-.lad tr.in td.pos{color:var(--gold);font-weight:900}.lad td.pos{font-weight:800;font-size:17px}
-.lad tr.cut td{border-bottom:2px dashed var(--gold)}
-.lad td.lclub a{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;min-width:130px}.lad td.lclub a:hover b{color:var(--gold)}
-.lad td.lclub i{width:6px;height:34px;border-radius:3px;flex:none}.lad td.lclub span{display:flex;flex-direction:column;line-height:1.1}
-.lad td.lclub b{font-weight:900;font-style:italic;text-transform:uppercase;font-size:17px}.lad td.lclub small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em}
-.lad td.pts b{font-size:18px;color:var(--gold)}.lad th.pts{color:var(--gold)}
-.lad td.nrr.up{color:#4ADE80}.lad td.nrr.dn{color:#F87171}
-.lad th.left{color:#4ADE80}.lad td.left b{display:inline-block;min-width:30px;padding:3px 8px;border-radius:999px;background:var(--goldsoft);color:var(--fg);font-size:15px}
-.lad td.form span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:11.5px;font-weight:900;margin-right:3px}
-.fm-W{background:var(--green);color:#fff}.fm-L{background:#7F1D1D;color:#fff}.fm-N{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
-.lad td.nxt small{color:var(--muted);margin-left:4px}
-.lad-key{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:8px 0 0}.lad-sw{width:26px;border-top:2px dashed var(--gold);flex:none}
-.show-sm{display:none}@media(max-width:600px){.show-sm{display:inline}.lad{font-size:13.5px;border-spacing:0 5px;min-width:0}.lad td{padding:8px 3px}.lad th{padding:4px 3px;font-size:10px;letter-spacing:.02em}.lad td.c,.lad th.c{width:22px}.lad td.left b{min-width:0;padding:2px 7px;font-size:13.5px}.lad td.pts b{font-size:16px}.lad td.lclub a{min-width:0;gap:7px}.lad td.lclub b{font-size:14.5px}.lad td.lclub small{display:none}.lad td.lclub i{height:26px;width:5px}.lad th.left{white-space:normal;line-height:1.1}.lad td.pos{font-size:15px}}
-</style>
-<style>
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.sel{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 36px 9px 14px;font:inherit;font-size:15px;min-height:42px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-.count{color:var(--muted);font-size:13px}
-.rh{font-size:16px;font-weight:700;margin:18px 0 8px;color:var(--gold)}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
-tbody tr:hover td{background:var(--goldsoft)}
-th.n,td.n{text-align:right}
-td.muted{color:var(--muted)}
-tr.past td{opacity:.5}
-tr.played td{opacity:1}
-tr.tst{cursor:pointer}tr.tst:hover td,tr.tst.open td{background:var(--panel2)}tr.tst .chev{float:right}
-.tdays{display:grid;gap:10px;margin:0 0 12px}.tday{margin:0 8px}.m-inn small{display:block}
-.fx-res{display:block;margin-top:4px;font-size:13px;color:var(--muted);white-space:normal}
-.fx-res b{color:var(--fg);font-weight:700}.fx-res .dot{width:8px;height:8px;margin-right:6px}
-.msum{margin:0 8px 10px;background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;white-space:normal}
-.msum .kick{font-size:12px}
-.m-pom{font-size:13px;color:var(--muted)}.m-pom b{color:var(--fg)}
-.m-sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
-.m-inn{display:flex;align-items:baseline;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.m-inn span{flex:1;font-weight:700;color:var(--muted)}.m-inn b{font-size:24px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}.m-inn small{color:var(--muted);font-size:12px;white-space:nowrap}
-.m-inn.win span{color:var(--fg)}.m-inn.win b{color:var(--gold)}
-.m-res{margin:0;font-size:15px}.m-txt{margin:0;font-size:14.5px;line-height:1.55;opacity:.92}
-.m-top{display:flex;flex-wrap:wrap;gap:6px}.m-top span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-@media(max-width:600px){.msum{margin:0 2px 10px;padding:10px}}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.badge{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:999px;padding:2px 8px;vertical-align:1px;white-space:nowrap}
-.vs{color:var(--muted);margin:0 6px}
-tr.fxr{cursor:pointer}tr.fxr:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-tr.fxr.open td{background:var(--goldsoft);border-bottom-color:transparent}
-.chev{display:inline-block;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 6px 3px 0;transition:transform .2s}
-tr.fxr.open .chev{transform:rotate(-135deg);margin-bottom:-2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-tr.h2h-row td{padding:0 0 12px;white-space:normal;background:var(--goldsoft)}
-tr.h2h-row:hover td{background:var(--goldsoft)}
-.h2h{margin:0 8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.h-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
-.h2h .kick{font-size:12px}
-.h-tally{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--muted)}.h-tally b{color:var(--fg);font-size:18px;font-weight:900;font-style:italic;margin-left:4px}
-.h-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.h-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;padding:8px 0;border-top:1px solid var(--line)}
-.h-d{font-weight:700;font-size:14px;white-space:nowrap}.h-d small{display:block;font-weight:600;font-size:12px;color:var(--gold)}
-.h-b{display:flex;flex-direction:column;gap:2px;min-width:0}
-.h-res{font-size:15px}.h-res b{font-weight:800}
-.h-sc{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.h-nr{font-size:15px;font-weight:700;color:var(--muted)}
-@media(max-width:600px){.h2h{margin:0 2px;padding:10px}.h-list li{grid-template-columns:1fr;gap:2px}.h-d small{display:inline;margin-left:8px}}
-.sel[hidden]{display:none}
-.isub{margin:-4px 0 8px;color:var(--muted);font-size:13px}
-.ibadge{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;vertical-align:1px;white-space:nowrap;border:1px solid var(--gold);color:var(--gold)}
-.ibadge.live{background:var(--green);border-color:var(--green);color:#fff}
-@media(max-width:600px){.itbl .fm{margin-left:0}}
-@media(max-width:600px){.ctrls .sel{flex:1 1 100%;font-size:16px}table{font-size:13px}th{font-size:10px;padding:6px 5px}td{padding:8px 5px;white-space:normal;line-height:1.3}td.n,td.dt{white-space:nowrap}.hide-sm{display:none}.badge{margin:3px 0 0;display:table}}
-</style>
-<section class="page" id="fixtures" hidden aria-labelledby="nav-fixtures">
- <div class="ptitle"><span class="kick">Fixtures</span><h2 id="fx-title">The regular season</h2><p id="fx-intro">All 40 regular-season games, 10 per club, week by week. Tap a game to see how the last five meetings between those clubs went, plus the result and a match summary once it has been played. Pick a club to see just its games.</p></div>
- <section class="panel">
-  <div class="rchips" id="comp-chips" role="group" aria-label="Show fixtures by competition"></div>
-  <h2 id="fx-h">Every game</h2>
-  <p class="sub" id="fx-sub">Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included.</p>
-  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><button type="button" class="fav fx-mine" id="fx-mine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
-  <div id="fx-body"></div>
- </section>
-</section>
-
-<style>
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.step{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.step .d{color:var(--gold);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
-.step b{font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
-.step .m{font-size:14px;font-weight:700}
-.step p{margin:0;color:var(--muted);font-size:14px}
-.step.final{border:2px solid rgba(245,184,0,.6);box-shadow:0 0 28px rgba(245,184,0,.15)}
-.hon{display:flex;flex-direction:column;gap:8px}
-.hrow{display:grid;grid-template-columns:minmax(0,190px) 54px minmax(0,1fr);gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.hname{display:flex;align-items:center;gap:10px;font-weight:900;font-style:italic;text-transform:uppercase;font-size:15px;line-height:1.15}
-.hname i{width:5px;height:24px;border-radius:3px;flex:none}
-.hnum{font-weight:900;font-style:italic;font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold);text-align:center}
-.hnum small{display:block;font-size:10px;font-style:normal;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.hseas{display:flex;flex-wrap:wrap;gap:6px}
-.hseas span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
-.hseas span b{color:var(--gold);font-weight:800;margin-right:4px}
-.hseas em{font-style:normal;color:var(--muted);font-size:13px}
-.hrow.zero{opacity:.7}
-.fin-tbl td.ch{font-weight:700}.fm{display:none}
-@media(max-width:600px){.fm{display:block;font-size:12px;color:var(--muted);margin-left:17px}}
-@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr) 50px;padding:10px 12px}.hseas{grid-column:1/-1}.hnum{font-size:26px}}
-.arrows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:820px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.path,.arrows{grid-template-columns:1fr}}
-</style>
-<section class="page" id="ladder" hidden aria-labelledby="nav-ladder">
- <div class="ptitle"><span class="kick">Ladder</span><h2>BBL|16 ladder</h2><p>Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
- <section class="panel" id="ladder-panel">
-  <h2>Standings</h2>
-  <p class="sub" id="lad-sub"></p>
-  <div class="lad-wrap"><table class="lad" id="lad-tbl">
-   <caption class="sr">BBL|16 ladder</caption>
-   <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="No result">NR</th><th scope="col" class="n pts">Pts</th><th scope="col" class="n" title="Net run rate">NRR</th><th scope="col" class="n left" title="Regular-season games left"><span class="hide-sm">Games left</span><span class="show-sm">Left</span></th><th scope="col" class="hide-sm">Form</th><th scope="col" class="hide-sm">Next game</th></tr></thead>
-   <tbody id="lad-body"></tbody>
-  </table></div>
-  <p class="lad-key"><span class="lad-sw"></span>Top four make the finals: 1st v 2nd in the Qualifier, 3rd v 4th in the Knockout. Tap a club for its page.</p>
-  <div class="sacts lad-acts"><button type="button" class="ig-btn" data-igl="post">Post graphic</button><button type="button" class="ig-btn" data-igl="story">Story graphic</button></div>
-  <div class="ig-panel" id="lad-ig" hidden></div>
- </section>
- <p class="foot">Net run rate: runs scored per over minus runs conceded per over. A team bowled out counts its full 20 overs. No-result games are left out of NRR. The ladder updates as results are added.</p>
-</section>
-
-<section class="page" id="finals" hidden aria-labelledby="nav-finals">
- <div class="ptitle"><span class="kick">Finals</span><h2>Four teams, one trophy</h2><p>How the BBL|16 finals work, and every champion since the league began. The top four after 17 January play off. Finishing first or second buys a second chance. Venues depend on ladder positions and the final has a reserve day.</p></div>
- <section class="panel">
-  <h2>Path to the final</h2>
-  <p class="sub">Venues to be confirmed.</p>
-  <div class="path">
-   <div class="step"><span class="d">Tue 19 Jan</span><b>Qualifier</b><span class="m">1st v 2nd</span><p>The winner goes straight to the final and the loser gets another shot.</p></div>
-   <div class="step"><span class="d">Wed 20 Jan</span><b>Knockout</b><span class="m">3rd v 4th</span><p>Win or your summer is over.</p></div>
-   <div class="step"><span class="d">Sat 23 Jan</span><b>Challenger</b><span class="m">Qualifier loser v Knockout winner</span><p>For the last spot in the final.</p></div>
-   <div class="step final"><span class="d">Tue 26 Jan</span><b>The Final</b><span class="m">Qualifier winner v Challenger winner</span><p>Australia Day public holiday.</p></div>
-  </div>
- </section>
- <div class="tiles">
-  <div class="tile"><div class="lbl">Defending champs</div><div class="big">Scorchers</div><div class="note">Chasing a seventh title</div></div>
-  <div class="tile"><div class="lbl">Last game of the regular season</div><div class="big">Sun 17 Jan</div><div class="note">Heat v Thunder, the Gabba</div></div>
-  <div class="tile"><div class="lbl">Finals games</div><div class="big">4</div><div class="note">Over eight days</div></div>
-  <div class="tile"><div class="lbl">Season length</div><div class="big">44 games</div><div class="note">40 regular, 4 finals</div></div>
- </div>
-
- <section class="panel" id="history">
-  <h2>History: every champion</h2>
-  <p class="sub">Titles won by each club across the first 15 seasons, BBL|01 (2011–12) to BBL|15 (2025–26).</p>
-  <div class="hon" id="honours"></div>
-  <h3 class="rh">Every final</h3>
-  <div class="wrap"><table class="fin-tbl"><thead><tr><th>Season</th><th>Champion</th><th>Beat in the final</th><th class="hide-sm">Margin</th><th class="hide-sm">Venue</th></tr></thead><tbody id="finals-list"></tbody></table></div>
- </section>
-</section>
-
-<style>
-.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
-.story{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.story .meta{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.story .meta span{padding:3px 9px;border-radius:999px;background:var(--gold);color:var(--bg);font-weight:800}
-.story b{font-size:17px;line-height:1.3}
-.story p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
-.foot{color:var(--muted);font-size:13px;margin:0}
-</style>
-<style>
-.news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:120px}
-.story2{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.smeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-.src{padding:3px 9px;border-radius:999px;font-weight:800;letter-spacing:.06em}
-.src.ca{background:var(--gold);color:var(--bg)}.src.ot{border:1px solid var(--gold);color:var(--gold)}
-.chips2{display:flex;gap:6px;flex-wrap:wrap}
-.chip2{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px 3px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);text-transform:none;letter-spacing:0;color:var(--fg)}
-.chip2 i{width:8px;height:8px;border-radius:50%}
-.lg{padding:3px 9px;border-radius:999px;font-weight:800;letter-spacing:.06em;background:var(--green);color:#fff}
-.sm>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.sm>summary::-webkit-details-marker{display:none}
-.sm>summary .hd{font-weight:700;font-size:16px;line-height:1.35}
-.sm>summary:hover .hd{color:var(--gold)}
-.sm>summary::after{content:"";flex:none;width:8px;height:8px;margin:7px 4px 0 0;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
-.sm[open]>summary::after{transform:rotate(-135deg);margin-top:10px}
-.sbody{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.sbody p{margin:0;font-size:14.5px;line-height:1.55;opacity:.92}
-.slink{align-self:flex-start;display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:800;text-decoration:none}
-.slink:hover{background:var(--gold);color:var(--bg)}
-.nmore{font-weight:700;margin-top:12px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold)}
-.nempty{color:var(--muted)}
-.ig-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.ig-btn:hover{border-color:var(--gold);color:var(--gold)}
-.sacts{display:flex;gap:8px;flex-wrap:wrap}
-.ig-panel{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.ig-img{width:min(100%,300px);border-radius:14px;border:1px solid var(--line)}
-.ig-actions{display:flex;gap:8px}
-.ig-save,.ig-close{padding:8px 16px;min-height:40px;border-radius:999px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.ig-save{background:var(--green);color:#fff;border:1px solid var(--green)}
-.ig-close{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.ig-note{margin:0;font-size:12.5px;color:var(--muted)}
-.fxt-tbl td.hide-sm{white-space:normal;min-width:150px}
-.ig-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;width:100%}
-.ig-left{display:flex;flex-direction:column;gap:10px;flex:0 1 300px}
-.ig-cap{flex:1 1 260px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.ig-cap-l{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.ig-cap-t{width:100%;box-sizing:border-box;min-height:260px;resize:vertical;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;line-height:1.5}
-.ig-cap-t:focus{outline:2px solid var(--gold);outline-offset:1px}
-@media(max-width:600px){.sm>summary .hd{font-size:17px}.sbody p{font-size:15.5px}.nmore{width:100%}}
-</style>
-<section class="page" id="news" hidden aria-labelledby="nav-news">
- <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first. Each story is tagged with its competition. Tap a headline for a short summary and a link to the full story.</p></div>
- <section class="panel">
-  <h2>Stories</h2>
-  <p class="sub">Checked every hour. Summaries are written by Claude from each article's opening; follow the link for the full story.</p>
-  <div class="ctrls"><select class="sel" id="news-league" aria-label="Filter news by competition"></select><select class="sel" id="news-club" aria-label="Filter news by club"></select><span class="count" id="news-count"></span></div>
-  <ul class="news" id="news-list"><li class="nempty">Loading stories…</li></ul>
-  <button type="button" class="nmore" id="news-more" hidden>Show more stories</button>
- </section>
-</section>
-
-<section class="page" id="signings" hidden aria-labelledby="nav-signings">
- <div class="ptitle"><span class="kick">Signings</span><h2>Who's in, who's out</h2><p>Every player movement for BBL|16, club by club. This is the first season since BBL|11 without an overseas draft: clubs signed imports directly, with up to three on each primary list and no minimum.</p></div>
- <section class="panel">
-  <h2>Headline signings</h2>
-  <p class="sub">The biggest names on the move this off-season.</p>
-  <div class="sg-hl" id="sg-hl"></div>
- </section>
- <section class="panel">
-  <h2>Ins and outs</h2>
-  <p class="sub" id="sg-sub">"Until" is the last season of each new contract. Overseas players are marked OS.</p>
-  <div class="ctrls"><label class="sr" for="sg-club">Club</label><select class="sel" id="sg-club"></select></div>
-  <div class="rchips" id="sg-chips" role="group" aria-label="Show signings by type"></div>
-  <p class="sub" id="sg-count"></p>
-  <div class="sg-list" id="sg-list"></div>
- </section>
- <p class="foot">Player movements from club announcements and cricket.com.au's BBL|16 squad tracker, checked 14 December 2026. Clubs can still sign replacement players during the season. CricketInsider.au is an unofficial fan guide: check the official BBL app or cricket.com.au before buying tickets, as times and squads can change.</p>
-</section>
-
-
-</main>
-
-<style>
-.nav{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*clamp(14px,3vw,32px)) 0;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(10,26,47,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
-.nb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;min-height:44px;border:none;border-radius:14px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none}
-.nb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nb[aria-current=page]{color:var(--gold);background:var(--goldsoft)}
-@media(min-width:1024px){.app>*{order:2}.app>.bar{order:0}.app>.nav{order:1;position:sticky;top:12px;bottom:auto;z-index:20;margin:0 auto;width:100%;box-sizing:border-box;display:flex;flex-wrap:nowrap;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(16,36,63,.96);box-shadow:0 8px 24px rgba(0,0,0,.35)}.nb{flex:1 1 0;flex-direction:row;justify-content:center;min-width:0;min-height:0;gap:8px;padding:10px 8px;border-radius:999px;font-size:14px;letter-spacing:.02em;white-space:nowrap}.nb svg{width:18px;height:18px}.nb:hover{color:var(--fg);background:rgba(255,255,255,.05)}.nb[aria-current=page]:hover{color:var(--gold);background:var(--goldsoft)}.page{scroll-margin-top:96px}}
-@media(max-width:600px){.nav{margin:auto -12px 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.nb{font-size:10px;padding:5px 1px;gap:3px;letter-spacing:0}.nb svg{width:21px;height:21px}}
-</style>
-<nav class="nav" aria-label="Pages">
- <a class="nb" id="nav-home" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Upcoming</span></a>
- <a class="nb" id="nav-clubs" href="#clubs"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.4 7.8-8 9-4.6-1.2-8-4.6-8-9V6z"/></svg><span>Clubs</span></a>
- <a class="nb" id="nav-fixtures" href="#fixtures"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Fixtures</span></a>
- <a class="nb" id="nav-ladder" href="#ladder"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"/></svg><span>Ladder</span></a>
- <a class="nb" id="nav-finals" href="#finals"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Finals</span></a>
- <a class="nb" id="nav-news" href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span>News</span></a>
- <a class="nb" id="nav-signings" href="#signings"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10.5-4M16 14v6M13 17h6"/></svg><span>Signings</span></a>
-</nav>
-</div>
-
-<script>
 {
 const T={
  SCO:{n:"Perth Scorchers",s:"Scorchers",c:"#F26522",home:"Optus Stadium",coach:"Adam Voges",cap:"Ashton Turner",odds:"$4.50",ins:"Zak Crawley, Aneurin Donald, Calvin Harrison, Will Malajczuk, Albert Esterhuysen",outs:"Finn Allen (Stars), Nick Hobson (Hurricanes), Corey Rocchiccioli (Sixers), Matthew Kelly (retired)"},
@@ -611,7 +82,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
  document.getElementById("cal-grid").addEventListener("click",e=>{const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
 }
 /* open one BBL game in Fixtures, from anywhere on the page */
-window.openGame=m=>{club="ALL";comp="BBL";sel.value="ALL";stF="ALL";for(const c of stc.children)c.setAttribute("aria-pressed",c.dataset.s==="ALL");try{localStorage.setItem("bbl16club","ALL");localStorage.setItem("bbl16comp","BBL")}catch(e){}openRow=m;drawFx();location.hash="fixtures";
+window.openGame=m=>{club="ALL";comp="BBL";sel.value="ALL";stF="ALL";for(const c of stc.children)c.setAttribute("aria-pressed",c.dataset.s==="ALL");try{localStorage.setItem("bbl16club","ALL");localStorage.setItem("bbl16comp","BBL")}catch(e){}openRow=m;drawFx();ciGo("fixtures");
  setTimeout(()=>{const t=document.querySelector(`.fxc[data-m="${m}"]`);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true})}},80)};
 const fxCard=f=>`<button type="button" class="fx" data-m="${f[0]}" aria-label="Match ${f[0]}: ${T[f[2]].n} v ${T[f[3]].n}, ${lday(f)} ${f[5]}. Open in Fixtures"><span class="fxk">Match ${f[0]}${f[6]?" · "+esc(f[6]):""}</span><span class="fxd">${lday(f)} · ${f[5]}</span>
  <div class="fxt"><i style="background:${T[f[2]].c}"></i>${T[f[2]].s}</div><div class="fxt"><i style="background:${T[f[3]].c}"></i>${T[f[3]].s}</div><span class="fxv">${V[f[4]]}</span><span class="fxgo">Match details →</span></button>`;
@@ -719,7 +190,7 @@ const INTL=[
 const COMPS=[["BBL","BBL|16"],["TEST","Tests"],["WB","ODIs & T20Is"]];
 const FXT={
  BBL:["The regular season","All 40 regular-season games, 10 per club, week by week. Tap a game to see how the last five meetings between those clubs went, plus the result and a match summary once it has been played. Pick a club to see just its games.","Every game","Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included."],
- TEST:["Australia's Test year","Every men's Test of 2026–27: Bangladesh in the Top End, New Zealand at home over summer, the Border-Gavaskar Trophy in India and the 150th anniversary Test at the MCG.","Every Test","Start times in Sydney time, including the Tests in India. Tap a finished Test for its result and a day-by-day summary, with Instagram graphics and captions for each day."],
+ TEST:["Australia's Test year","Every men's Test of 2026–27: Bangladesh in the Top End, New Zealand at home over summer, the Border-Gavaskar Trophy in India and the 150th anniversary Test at the MCG.","Every Test","Start times in Sydney time, including the Tests in India. Tap a finished Test for its result and a day-by-day summary."],
  WB:["White-ball internationals","Australia's men's ODIs and T20Is for 2026–27. The England series in November and December is the only white-ball cricket in the published home schedule.","Every game","Start times in Sydney time. Played games are greyed out."]
 };
 let comp="BBL";try{const v=localStorage.getItem("bbl16comp");if(COMPS.some(c=>c[0]===v))comp=v}catch(e){}
@@ -752,7 +223,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  if((d.top||[]).length)L.push(`🔥 ${d.top.join(" · ")}`);
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
-fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
+ciData("tests",j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()},()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -760,7 +231,7 @@ const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box
  const cur=list.filter(x=>(x.td&&x.td.live)||(x.st<=now&&x.en>=now)),nxt=list.filter(x=>x.st>now&&!cur.includes(x)).sort((a,b)=>a.st-b.st)[0],
   done=list.filter(x=>x.en<now&&x.td&&!x.td.live&&!cur.includes(x)).sort((a,b)=>b.en-a.en)[0],show=[...(cur.length?cur:done?[done]:[]),...(nxt?[nxt]:[])];
  if(!show.length){box.hidden=true;return}box.hidden=false;
- box.innerHTML=`<h2>Tests</h2><p class="sub">Australia's men's Tests. Tap a Test for its day-by-day summary, with a post and story graphic for each day.</p><div class="fxg">`+show.map(({s,m,st,en,td})=>{
+ box.innerHTML=`<h2>Tests</h2><p class="sub">Australia's men's Tests. Tap a Test for its day-by-day summary.</p><div class="fxg">`+show.map(({s,m,st,en,td})=>{
   const k=s.s+"|"+m[0],op=!!td&&homeTest===k,live=td?!!td.live:(st<=now&&en>=now);
   const teams=s.c.map(c=>{const sc=td&&((td.final||[]).find(i=>i[0]===c)||[])[1];return `<span class="fc-t${td&&td.winner?(td.winner===c?" won":" lost"):""}"><i style="background:${CTRY[c][1]}"></i><span><small>&nbsp;</small>${cName(c)}</span>${sc?`<em>${esc(sc)}</em>`:""}</span>`}).join('<span class="fc-v">v</span>');
   const inner=`<span class="fc-top"><b>${esc(s.s.replace(/^Australia v /,"v "))} · ${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>`;
@@ -806,7 +277,7 @@ const sumHtml=r=>{const safeU=/^https?:\/\//.test(r.url||"")?r.url:"";
  ${r.summary?`<p class="m-txt">${esc(r.summary)}</p>`:""}
  ${(r.top||[]).length?`<div class="m-top">${r.top.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
  <div class="sacts">${safeU?`<a class="slink" href="${esc(safeU)}" target="_blank" rel="noopener">Full report${r.source?" on "+esc(r.source):""}</a>`:""}<button type="button" class="ig-btn" data-igm="${r.m}" data-fmt="post">Post graphic</button><button type="button" class="ig-btn" data-igm="${r.m}" data-fmt="story">Story graphic</button></div><div class="ig-panel" hidden></div></div>`};
-fetch("results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{RES={};for(const r of (j.results||[]))if(r&&r.m)RES[r.m]=r;drawFx();if(window.drawLadder)window.drawLadder();if(window.drawCal)window.drawCal();if(window.drawTeam)window.drawTeam()}).catch(()=>{});
+ciData("results",j=>{RES={};for(const r of (j.results||[]))if(r&&r.m)RES[r.m]=r;drawFx();if(window.drawLadder)window.drawLadder();if(window.drawCal)window.drawCal();if(window.drawTeam)window.drawTeam()},()=>{});
 const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textContent=t[0];document.getElementById("fx-intro").textContent=t[1];document.getElementById("fx-h").textContent=t[2];document.getElementById("fx-sub").textContent=t[3];
  for(const c of cchips.children)c.setAttribute("aria-pressed",c.dataset.c===comp);
  sel.hidden=comp!=="BBL";stc.style.display=comp!=="BBL"?"none":"";if(comp!=="BBL"){drawIntl();return}
@@ -844,7 +315,7 @@ document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.targe
 const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx();const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc.tst");if(tr)toggleTest(tr)});
 /* open one Test in Fixtures (Tests view), from the calendar */
-window.openTestFx=k=>{comp="TEST";try{localStorage.setItem("bbl16comp","TEST")}catch(e){}openTest=TST[k]?k:null;drawFx();location.hash="fixtures";
+window.openTestFx=k=>{comp="TEST";try{localStorage.setItem("bbl16comp","TEST")}catch(e){}openTest=TST[k]?k:null;drawFx();ciGo("fixtures");
  setTimeout(()=>{const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true})}},80)};
 const igtClick=e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
  const s=INTL.find(x=>t.key.startsWith(x.s+"|")),m=s&&s.m.find(x=>s.s+"|"+x[0]===t.key),d=t.days.find(x=>x.d===+b.dataset.day);if(!s||!m||!d)return;
@@ -863,7 +334,7 @@ const pick=k=>{club=k;comp="BBL";try{localStorage.setItem("bbl16comp","BBL")}cat
 sel.addEventListener("change",()=>pick(sel.value));
 const fxMine=document.getElementById("fx-mine");
 window.drawFxMine=()=>{fxMine.setAttribute("aria-pressed",!!MYTEAM&&club===MYTEAM);fxMine.title=MYTEAM?"Show the "+T[MYTEAM].s+"'s games":"Pick your team on the Clubs page";fxMine.querySelector("span").textContent=MYTEAM?"My team · "+T[MYTEAM].s:"My team"};
-fxMine.addEventListener("click",()=>{if(!MYTEAM){location.hash="clubs";return}pick(club===MYTEAM?"ALL":MYTEAM);window.drawFxMine()});
+fxMine.addEventListener("click",()=>{if(!MYTEAM){ciGo("clubs");return}pick(club===MYTEAM?"ALL":MYTEAM);window.drawFxMine()});
 sel.addEventListener("change",()=>window.drawFxMine());
 window.drawFxMine();
 
@@ -922,10 +393,10 @@ const FINALS=[
  sel2.addEventListener("change",()=>{shown=15;draw()});
  selL.addEventListener("change",()=>{shown=15;draw()});
  more.addEventListener("click",()=>{shown+=15;draw()});
- fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ ciData("news",j=>{
   stories=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   if(j.updated){const d=new Date(j.updated);document.getElementById("upd-at").textContent=d.toLocaleString("en-AU",{timeZone:"Australia/Sydney",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
-  fillL();draw()}).catch(()=>{list.innerHTML=`<li class="nempty">News couldn't load right now. Try again shortly.</li>`});
+  fillL();draw()},()=>{list.innerHTML=`<li class="nempty">News couldn't load right now. Try again shortly.</li>`});
 }
 
 /* signings: ins [name, from, last contract season, overseas?, note]; outs [name, to, note] */
@@ -1007,8 +478,8 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   drawNews();drawMoves()};
  grid.addEventListener("click",e=>{const b=e.target.closest(".tbtn");if(!b)return;TEAM=b.dataset.tk;tnAll=false;try{localStorage.setItem("bbl16team",TEAM)}catch(e){}drawClubs()});
  document.getElementById("tn-more").addEventListener("click",()=>{tnAll=!tnAll;drawNews()});
- document.getElementById("team-games").addEventListener("click",e=>{const b=e.target.closest(".tg-row");if(!b)return;pick(TEAM);openRow=+b.dataset.m;drawFx();location.hash="fixtures"});
- fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{tnews=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));drawNews()}).catch(()=>{document.getElementById("tn-list").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});
+ document.getElementById("team-games").addEventListener("click",e=>{const b=e.target.closest(".tg-row");if(!b)return;pick(TEAM);openRow=+b.dataset.m;drawFx();ciGo("fixtures")});
+ ciData("news",j=>{tnews=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));drawNews()},()=>{document.getElementById("tn-list").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});
  drawClubs();
 }
 
@@ -1052,11 +523,11 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 window.drawCal();
 /* pages */
 const PAGES=["home","clubs","fixtures","ladder","finals","news","signings"];
-addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0)});
-const route=()=>{let p=location.hash.slice(1);if(!PAGES.includes(p))p="home";
+addEventListener("load",()=>{if(PAGES.includes(ciGet()))setTimeout(()=>scrollTo(0,0),0)});
+const route=()=>{let p=ciGet();if(!PAGES.includes(p))p="home";
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(id===p)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
  try{window.scrollTo(0,0)}catch(e){}};
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route);window.ciRoute=route;route();
 
 /* reset: clear saved club, filters and open panels, back to Upcoming */
 document.getElementById("reset-btn").addEventListener("click",()=>{
@@ -1066,11 +537,12 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
  openRow=null;club="ALL";comp="BBL";sel.value="ALL";drawFx();
  const nl=document.getElementById("news-league"),nc=document.getElementById("news-club");nl.value="";nc.value="";nc.dispatchEvent(new Event("change"));
  for(const d of document.querySelectorAll("details[open]"))d.open=false;
- if(location.hash&&location.hash!=="#home")location.hash="home";else route();
+ ciGo("home");route();
 });
 }
-</script>
-<script>
+
+;
+
 // ---------- Instagram story graphic (1080 x 1920) for a news story ----------
 // window.igStory(cfg, story, panel) draws a 1080x1920 story image into `panel` with a Save button.
 // cfg: { first, second, pill, tagline, kicker, handle, glyph: 'podium'|'stumps', font, fileBase }
@@ -1259,8 +731,9 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     });
   };
 })();
-</script>
-<script>
+
+;
+
 // ---------- Instagram post (1080 x 1350) and story (1080 x 1920) graphics ----------
 // window.igMake(kind, fmt, d, panel): kind 'result' | 'news'; fmt 'post' | 'story'. Draws into `panel` with a Save button.
 (function () {
@@ -1430,9 +903,5 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
         save.disabled = false; }, 'image/png'); });
   };
 })();
-</script>
-</body>
-</html>
 
-
-</body></html>
+})();

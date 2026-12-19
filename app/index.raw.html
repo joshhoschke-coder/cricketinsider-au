@@ -815,13 +815,14 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
  const ofx=openRow&&F.find(f=>f[0]===openRow);if(ofx&&isDone(ofx))window.fxShowRes=true;
  const doneN=all.filter(isDone).length,hideRes=stF==="ALL"&&!window.fxShowRes&&doneN>0;
  const rows=all.filter(f=>stF==="ALL"?(!hideRes||!isDone(f)):(stF==="NEXT"?!isDone(f):isDone(f)));
+ if(stF==="DONE")rows.reverse(); /* Results: most recent game first */
  const nextM=(F.find(f=>!isDone(f))||[])[0];
  const wk=f=>{const[d,m]=f[1].split("/").map(Number),dt=new Date(Date.UTC(m===12?2026:2027,m-1,d));const mon=new Date(dt);mon.setUTCDate(dt.getUTCDate()-((dt.getUTCDay()+6)%7));return mon.getTime()};
  const W0=wk(F[0]);
  const groups=[];for(const f of rows){const k=wk(f);let g=groups[groups.length-1];if(!g||g.k!==k){g={k,fs:[]};groups.push(g)}g.fs.push(f)}
  const dl=f=>{const[d,m]=f[1].split("/").map(Number);return `${d} ${m===12?"Dec":"Jan"}`};
  let html=stF==="ALL"&&doneN?`<button type="button" class="fx-resbtn" id="fx-resbtn" aria-expanded="${!hideRes}"><span>${hideRes?"View results":"Hide results"}</span><em>${doneN} ${doneN===1?"game":"games"} played</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${hideRes?"M6 9l6 6 6-6":"M6 15l6-6 6 6"}"/></svg></button>`:"";
- for(const g of groups){const a=g.fs[0],b=g.fs[g.fs.length-1],wn=Math.round((g.k-W0)/6048e5)+1;
+ for(const g of groups){const rv=stF==="DONE",a=rv?g.fs[g.fs.length-1]:g.fs[0],b=rv?g.fs[0]:g.fs[g.fs.length-1],wn=Math.round((g.k-W0)/6048e5)+1;
   html+=`<h3 class="rh wkh"><span class="wk-n">Week ${wn}</span>${dl(a)}${a!==b&&dl(a)!==dl(b)?" – "+dl(b):""}<span class="wk-c">${g.fs.length} ${g.fs.length===1?"game":"games"}</span></h3><div class="fxg">`;
   for(const f of g.fs){const isOpen=openRow===f[0],rs=RES[f[0]],w=rs&&rs.winner,past=ko(f)<now&&!rs,nx=f[0]===nextM;
    const team=k=>{const t=T[k];return `<span class="fc-t${w?(w===k?" won":" lost"):""}${club===k?" me":""}"><i style="background:${t.c}"></i><span><small>${t.n.slice(0,t.n.length-t.s.length).trim()}</small>${t.s}</span>${rs?`<em>${esc(((rs.inn||[]).find(x=>x[0]===k)||[,""])[1])}</em>`:""}</span>`};

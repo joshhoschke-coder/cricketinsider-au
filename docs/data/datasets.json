@@ -3,11 +3,11 @@
   "news": {
    "file": "news.json",
    "format": "json",
-   "blob": "f90b24eac1dc939fd936041529b07699",
+   "blob": "9a7a5d635336d66785aa7409b9d0b1dd",
    "title": "Cricket news",
    "updated": {
-    "at": "2026-12-19T10:30:00Z",
-    "by": "Claude"
+    "at": "2026-12-19T11:08:09Z",
+    "by": "Scheduled task"
    }
   },
   "results": {
@@ -32,7 +32,7 @@
   }
  },
  "files": {
-  "app.js": "85e6d13bee5f397b",
+  "app.js": "e7542f605e82705d",
   "fonts.css": "a947f764943934c8",
   "index.html": "277f23dbe3c0db45",
   "style.css": "608edb39d475a1c4"

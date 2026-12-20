@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-20T03:07:45Z",
+ "updated": "2026-12-20T05:12:53Z",
  "stories": [
+  {
+   "id": "o4",
+   "headline": "Hurricanes cop double injury blow in loss to Heat",
+   "url": "https://aapnews.aap.com.au/news/hurricanes-cop-double-injury-blow-in-loss-to-heat",
+   "source": "AAP",
+   "date": "2026-12-20",
+   "date_exact": "no",
+   "teams": [
+    "Hurricanes",
+    "Heat"
+   ],
+   "summary": "Hobart opened their season with a last-over defeat to Brisbane and lost two key players along the way. Mitch Owen retired hurt after jarring his lower leg hitting a six, and Riley Meredith hurt his right arm warming up and could not bowl.",
+   "league": "BBL"
+  },
   {
    "id": "c83",
    "headline": "Meredith, Owen face surgery in bleak outlook for Hurricanes",
@@ -801,17 +815,6 @@
     "Renegades"
    ],
    "summary": "The Scorchers and Renegades have arrived in Chennai for Saturday's historic season opener, keen to win over Indian fans while both clubs are caught up in privatisation talks. Renegades coach Luke Ronchi called the game an exciting prospect.",
-   "league": "BBL"
-  },
-  {
-   "id": "c39",
-   "headline": "All you need to know for the BBL|16 season",
-   "url": "https://www.cricket.com.au/news/4621378/all-you-need-to-know-for-the-bbl16-season-big-bash-2026-27-guide-broadcast-fixtures-schedule-tickets-squads-team-news-tipping-gaming",
-   "source": "cricket.com.au",
-   "date": "2026-12-10",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "A season guide covering BBL|16, which opens in Chennai on 12 December, the league's first game abroad, before the Australian leg begins at the Gabba three days later. Every major city hosts a game before Christmas.",
    "league": "BBL"
   }
  ]

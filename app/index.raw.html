@@ -255,7 +255,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .more:hover{background:var(--goldsoft)}
 </style>
 <section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
- <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each club's upcoming games, latest news, signings and full squad in one place.</p></div>
+ <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each BBL club's games, results and full squad, with every Sheffield Shield state further down.</p></div>
  <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
  <div class="tbanner" id="team-banner"></div>
  <section class="panel" id="team-games">
@@ -264,7 +264,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
   <ul class="tgames" id="tg-next"></ul>
   <div id="tg-res-wrap" hidden><h3 class="tsub">Results so far</h3><ul class="tgames" id="tg-res"></ul></div>
  </section>
- <div class="tfeed">
+ <div class="tfeed" hidden>
   <section class="panel" id="team-news">
    <h2>News</h2>
    <p class="sub">Stories that mention this club, newest first.</p>
@@ -284,7 +284,23 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
   <div class="rchips" id="role-chips" role="group" aria-label="Show players by role"></div>
   <div id="club-list"></div>
  </section>
+ <div class="sh-clubs" id="sh-clubs">
+  <div class="ptitle"><span class="kick">Sheffield Shield</span><div class="pt-row"><h2>Pick a state</h2><div class="fav-row"><button type="button" class="fav" id="shfav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="shfav-lbl">Make this my team</span></button></div></div><p>Each state's 2026-27 Shield games, results and ladder spot. The Shield returns on 8 February.</p></div>
+  <div class="tgrid tgrid6" id="sh-grid" role="group" aria-label="Choose a state"></div>
+  <div class="tbanner" id="sh-banner"></div>
+  <section class="panel" id="sh-team-games">
+   <h2>Games</h2>
+   <p class="sub">Start times in Sydney time (AEDT). Tap a game to open it in Fixtures.</p>
+   <ul class="tgames" id="shg-next"></ul>
+   <div id="shg-res-wrap" hidden><h3 class="tsub">Results so far</h3><ul class="tgames" id="shg-res"></ul></div>
+  </section>
+ </div>
 </section>
+<style>
+.sh-clubs{margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.tgrid.tgrid6{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.tg-out.d{background:rgba(169,184,204,.18);color:var(--fg)}
+</style>
 
 <style>
 .sg-hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -762,7 +778,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* Sheffield Shield 2026-27: fixtures, results and ladder from shield.json (cricket.com.au) */
 const SST={NSW:["New South Wales","#6CACE4"],VIC:["Victoria","#2F6BD8"],QLD:["Queensland","#A8233F"],SA:["South Australia","#E03A3E"],WA:["Western Australia","#F2C230"],TAS:["Tasmania","#1F9A62"]};
 let SHD={m:[],lad:[],url:""},openSh=null,shF="ALL",MYSH=null;try{MYSH=localStorage.getItem("ci_myshield")}catch(e){}
-const setMySh=k=>{MYSH=k||null;try{if(MYSH)localStorage.setItem("ci_myshield",MYSH);else localStorage.removeItem("ci_myshield")}catch(e){}};
+const setMySh=k=>{MYSH=k||null;try{if(MYSH)localStorage.setItem("ci_myshield",MYSH);else localStorage.removeItem("ci_myshield")}catch(e){}if(window.drawShClubs)setTimeout(window.drawShClubs,0)};
 if(MYSH&&!({NSW:1,VIC:1,QLD:1,SA:1,WA:1,TAS:1})[MYSH])MYSH=null;
 const sName=k=>(SST[k]||["TBC"])[0],sCol=k=>(SST[k]||["","#5E6B7D"])[1];
 const sDay=iso=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return iso.slice(0,10)}};
@@ -955,7 +971,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
 fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
-fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawStart)window.drawStart()}).catch(()=>{});
+fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawShClubs)window.drawShClubs();if(window.drawStart)window.drawStart()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -1241,6 +1257,28 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  drawClubs();
 }
 
+/* Clubs page: Sheffield Shield state section */
+{const grid=document.getElementById("sh-grid"),ORD=Object.keys(SST).sort((a,b)=>sName(a).localeCompare(sName(b)));
+ let ST=MYSH||"NSW";try{const v=localStorage.getItem("ci_shteam");if(SST[v])ST=v}catch(e){}if(MYSH)ST=MYSH;
+ grid.innerHTML=ORD.map(k=>`<button type="button" class="tbtn" data-st="${k}" style="--c:${sCol(k)}" aria-pressed="false"><i></i><span><small>${k}</small>${sName(k)}</span></button>`).join("");
+ const fav=document.getElementById("shfav-btn"),pts=n=>(Math.round(n*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
+ const row=(x,res)=>{const home=x.h===ST,opp=home?x.a:x.h;let out="";
+  if(res){const r=!x.win?"d":x.win===ST?"w":"l";out=`<span class="tg-out ${r}">${r.toUpperCase()}</span><span class="tg-sc">${esc(x.res)}${x.inn.length?` · ${esc(sScore(x,ST))} v ${esc(sScore(x,opp))}`:""}</span>`}
+  return `<li><button type="button" class="tg-row" data-shg="${x.id}"><span class="tg-d"><b>${dLab(isoDay(sDay(x.st)))}</b><small>${stT(x.st)}</small></span>
+   <span class="tg-v"><span class="tg-ha">${home?"v":"@"}</span><i class="dot" style="background:${sCol(opp)}"></i><b>${sName(opp)}</b><small>Round ${x.r} · ${esc(x.ven)}</small></span>${out}</button></li>`};
+ window.drawShClubs=()=>{for(const b of grid.children)b.setAttribute("aria-pressed",b.dataset.st===ST);
+  const on=MYSH===ST;fav.setAttribute("aria-pressed",on);document.getElementById("shfav-lbl").textContent=on?"My team":"Make this my team";
+  const lad=SHD.lad||[],pi=lad.findIndex(r=>r.t===ST),L=lad[pi];
+  const mine=SHD.m.filter(x=>x.h===ST||x.a===ST),done=mine.filter(x=>x.done),next=mine.filter(x=>!x.done),nx=next[0];
+  document.getElementById("sh-banner").innerHTML=`<div class="tb-in" style="--c:${sCol(ST)}"><div class="tb-name"><div><span class="kick">Sheffield Shield</span><h2>${sName(ST)}</h2></div></div>
+   <div class="tb-meta">${L?`<span>Ladder <b>${pi+1}${["st","nd","rd"][pi]||"th"} of 6</b></span><span>Points <b>${pts(L.pts)}</b></span><span>Record <b>${L.w}–${L.l}–${L.d}</b> <small>W–L–D</small></span><span>Bonus points <b>${pts(L.bat)} bat · ${pts(L.bowl)} bowl</b></span>${L.ded?`<span>Deducted <b>${L.ded}</b></span>`:""}`:"<span>Loading the ladder…</span>"}</div>
+   ${nx?`<div class="tb-next"><span class="kick">Next game · Round ${nx.r}</span><b>${dLab(isoDay(sDay(nx.st)))} · ${stT(nx.st)}</b> ${nx.h===ST?"v":"@"} <i class="dot" style="background:${sCol(nx.h===ST?nx.a:nx.h)}"></i>${sName(nx.h===ST?nx.a:nx.h)} <small>${esc(nx.ven)}</small></div>`:""}</div>`;
+  document.getElementById("shg-next").innerHTML=SHD.m.length?(next.length?next.map(x=>row(x,false)).join(""):'<li class="nempty">No regular-season games left.</li>'):'<li class="nempty">Loading…</li>';
+  document.getElementById("shg-res-wrap").hidden=!done.length;document.getElementById("shg-res").innerHTML=done.slice().reverse().map(x=>row(x,true)).join("")};
+ grid.addEventListener("click",e=>{const b=e.target.closest(".tbtn[data-st]");if(!b)return;ST=b.dataset.st;try{localStorage.setItem("ci_shteam",ST)}catch(e){}window.drawShClubs()});
+ fav.addEventListener("click",()=>{setMySh(MYSH===ST?null:ST);window.drawShClubs();if(window.drawShLadder)window.drawShLadder();if(window.drawStart)window.drawStart();if(window.drawShMine)window.drawShMine()});
+ document.getElementById("sh-team-games").addEventListener("click",e=>{const b=e.target.closest(".tg-row[data-shg]");if(b)window.openShieldFx(b.dataset.shg)});
+ window.drawShClubs();}
 /* Sheffield Shield ladder from shield.json */
 window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
  const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});

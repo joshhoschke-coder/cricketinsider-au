@@ -197,7 +197,8 @@ body { top: 0 !important; }
 .st-grid .fx.nxt{border-color:rgba(245,184,0,.6)}
 .st-grid .fxc{cursor:pointer}
 .st-none{margin:0;color:var(--muted);font-size:14px}
-.st-team{border-left:6px solid var(--tc,var(--gold))}
+.st-part{border-left:4px solid var(--tc,var(--gold));padding-left:12px}.st-part+.st-part{margin-top:14px}
+.st-team .st-pick6{grid-template-columns:repeat(3,1fr)}
 .st-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .st-top i{width:14px;height:14px;border-radius:50%;background:var(--tc);flex:none}
 .st-top b{font-size:clamp(22px,4.5vw,28px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
@@ -411,6 +412,8 @@ button.cg:hover{border-color:var(--gold)}
 .cg-v{font-size:11px;color:var(--muted);padding-left:14px;line-height:1}
 .cg-ven{font-size:11.5px;color:var(--muted);line-height:1.25}.cg-res{font-size:11.5px;font-weight:800;color:#4ADE80}
 .cg.fin{border-color:var(--gold);cursor:default}.cg.scg{border-color:rgba(108,172,228,.35);background:linear-gradient(180deg,rgba(108,172,228,.08),transparent 60%),var(--panel)}.cg.scg .cg-top b{color:#BFD9F2}
+.fxg.shg{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.shc .fc-t>span{font-size:15px;line-height:1.15;min-width:0}.shc .fc-t em{white-space:nowrap;flex:none}
 .lad td.lclub span.shs{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:130px}.lad td.lclub .shs>span{display:flex;flex-direction:column;line-height:1.1}
 .lad-tog{margin:-8px 0 0}
 .cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
@@ -537,7 +540,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="rchips" id="comp-chips" role="group" aria-label="Show fixtures by competition"></div>
   <h2 id="fx-h">Every game</h2>
   <p class="sub" id="fx-sub">Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included.</p>
-  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><button type="button" class="fav fx-mine" id="fx-mine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
+  <div class="fx-bar"><select class="sel" id="team-sel" aria-label="Club"></select><button type="button" class="fav fx-mine" id="fx-mine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><select class="sel" id="sh-sel" aria-label="State" hidden></select><button type="button" class="fav fx-mine" id="sh-mine" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span>My team</span></button><div class="rchips fx-st" id="st-chips" role="group" aria-label="Show games by status"></div><span class="count" id="fx-count"></span></div>
   <div id="fx-body"></div>
  </section>
 </section>
@@ -704,8 +707,9 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </section>
 
 
-<section class="panel fbk" id="feedback" aria-labelledby="fb-h">
- <h2 id="fb-h">Spotted a mistake?</h2>
+<p class="fb-link"><button type="button" id="fb-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Spotted a mistake? Let me know</button></p>
+<dialog class="pp fbk" id="feedback" aria-labelledby="fb-h"><div class="pp-box">
+ <div class="pp-head"><div><h2 id="fb-h">Spotted a mistake?</h2></div><button type="button" class="pp-x" id="fb-x" aria-label="Close">×</button></div>
  <p class="sub">If a score, time, squad or anything else looks wrong, or something isn't working, let me know and I'll fix it.</p>
  <form id="fb-form" novalidate>
   <label class="fb-l" for="fb-msg">What's wrong?</label>
@@ -716,9 +720,12 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   </div>
   <div class="fb-acts"><button type="submit" class="fb-send">Send</button><span class="fb-note" id="fb-note" role="status">Opens your email app with the message ready to send to <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.</span></div>
  </form>
-</section>
+</div></dialog>
 <style>
-.fbk{margin-top:8px}
+.fb-link{margin:4px 0 0;text-align:center}
+.fb-link button{display:inline-flex;align-items:center;gap:7px;background:none;border:none;padding:8px 10px;color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(169,184,204,.4)}
+.fb-link button:hover{color:var(--gold)}.fb-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.fbk.pp{--tc:var(--gold)}.fbk .pp-head h2{font-size:clamp(20px,4.5vw,24px);text-transform:none;font-style:normal}
 .fbk form{display:flex;flex-direction:column;gap:10px}
 .fb-l{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.fb-l small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:600}
 .fbk textarea,.fbk input,.fbk select{width:100%;font:inherit;font-size:15px;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
@@ -732,7 +739,11 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 .fb-note.err{color:#F87171}.fb-note.ok{color:#4ADE80}
 </style>
 <script>
-{const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
+{const dlg=document.getElementById("feedback"),open=document.getElementById("fb-open"),close=()=>{if(dlg.open)dlg.close()};
+ open.addEventListener("click",()=>{if(!dlg.open){dlg.showModal();setTimeout(()=>document.getElementById("fb-msg").focus(),40)}});
+ document.getElementById("fb-x").addEventListener("click",close);dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
+ dlg.addEventListener("close",()=>open.focus());
+ const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
  const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",finals:"Finals",news:"News",signings:"Signings"};
  const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
  f.addEventListener("submit",e=>{e.preventDefault();const t=msg.value.trim();
@@ -829,7 +840,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* season calendar: every game by day, months Dec 2026 and Jan 2027 */
 /* Sheffield Shield 2026-27: fixtures, results and ladder from shield.json (cricket.com.au) */
 const SST={NSW:["New South Wales","#6CACE4"],VIC:["Victoria","#2F6BD8"],QLD:["Queensland","#A8233F"],SA:["South Australia","#E03A3E"],WA:["Western Australia","#F2C230"],TAS:["Tasmania","#1F9A62"]};
-let SHD={m:[],lad:[],url:""},openSh=null;
+let SHD={m:[],lad:[],url:""},openSh=null,shF="ALL",MYSH=null;try{MYSH=localStorage.getItem("ci_myshield")}catch(e){}
+const setMySh=k=>{MYSH=k||null;try{if(MYSH)localStorage.setItem("ci_myshield",MYSH);else localStorage.removeItem("ci_myshield")}catch(e){}};
+if(MYSH&&!({NSW:1,VIC:1,QLD:1,SA:1,WA:1,TAS:1})[MYSH])MYSH=null;
 const sName=k=>(SST[k]||["TBC"])[0],sCol=k=>(SST[k]||["","#5E6B7D"])[1];
 const sDay=iso=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return iso.slice(0,10)}};
 const sScore=(x,k)=>x.inn.filter(i=>i[0]===k).map(i=>i[1]).join(" & ");
@@ -1021,7 +1034,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
 fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
-fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder()}).catch(()=>{});
+fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawStart)window.drawStart()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -1037,20 +1050,20 @@ const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box
   return `<div class="fxc">${inner}${live?'<span class="ibadge live">On now</span>':'<span class="badge">Next Test</span>'}</div>`}).join("")+"</div>"};
 document.getElementById("home-tests").addEventListener("click",e=>{const b=e.target.closest(".fxc.tst[data-htk]");if(!b)return;const k=b.dataset.htk;homeTest=homeTest===k?null:k;drawHomeTests();const t=[...document.querySelectorAll("#home-tests .fxc[data-htk]")].find(x=>x.dataset.htk===k);if(t)t.focus({preventScroll:true})});
 drawHomeTests();
-const drawShield=()=>{const now=Date.now();let html="",left=0;const ms=SHD.m;
- if(!ms.length){document.getElementById("fx-body").innerHTML='<p class="nempty">Loading the Shield fixtures…</p>';document.getElementById("fx-count").textContent="";return}
+const drawShield=()=>{const now=Date.now();let html="",left=0;const ms=SHD.m.filter(x=>shF==="ALL"||x.h===shF||x.a===shF);if(window.drawShMine)window.drawShMine();
+ if(!SHD.m.length){document.getElementById("fx-body").innerHTML='<p class="nempty">Loading the Shield fixtures…</p>';document.getElementById("fx-count").textContent="";return}
  const nextR=(ms.find(x=>!x.done)||{}).r,rounds=[];for(const x of ms){let g=rounds[rounds.length-1];if(!g||g.r!==x.r){g={r:x.r,xs:[]};rounds.push(g)}g.xs.push(x)}
  for(const g of rounds){const a=sDay(g.xs[0].st),b=g.xs.reduce((m,x)=>x.en>m?x.en:m,"");
-  html+=`<h3 class="rh wkh"><span class="wk-n">${g.r==="Final"?"Final":"Round "+g.r}</span>${dLab(isoDay(a))} – ${dLab(isoDay(b))}<span class="wk-c">${g.r===nextR?"Next up":g.xs.every(x=>x.done)?"Played":""}</span></h3><div class="fxg">`;
+  html+=`<h3 class="rh wkh"><span class="wk-n">${g.r==="Final"?"Final":"Round "+g.r}</span>${dLab(isoDay(a))} – ${dLab(isoDay(b))}<span class="wk-c">${g.r===nextR?"Next up":g.xs.every(x=>x.done)?"Played":""}</span></h3><div class="fxg shg">`;
   for(const x of g.xs){if(!x.done)left++;const live=sLive(x),op=openSh===x.id;
-   const tm=k=>`<span class="fc-t${x.win?(x.win===k?" won":" lost"):""}"><i style="background:${sCol(k)}"></i><span><small>${k?"&nbsp;":""}</small>${k?sName(k):"To be decided"}</span>${sScore(x,k)?`<em>${esc(sScore(x,k))}</em>`:""}</span>`;
+   const tm=k=>`<span class="fc-t${x.win?(x.win===k?" won":" lost"):""}${k&&k===MYSH?" me":""}"><i style="background:${sCol(k)}"></i><span><small>${k?(k===MYSH?"My team":"&nbsp;"):""}</small>${k?sName(k):"To be decided"}</span>${sScore(x,k)?`<em>${esc(sScore(x,k))}</em>`:""}</span>`;
    html+=`<div class="fxc shc${x.done?" played":""}${op?" open":""}" id="sh-${x.id}"><span class="fc-top"><b>${x.r==="Final"?"Final":"Round "+x.r}</b><span>${dLab(isoDay(sDay(x.st)))} – ${dLab(isoDay(x.en))}${x.h?" · "+stT(x.st):""}</span></span>
     ${live?'<span class="ibadge live">On now</span>':""}${tm(x.h)}<span class="fc-v">v</span>${tm(x.a)}<span class="fc-ven">${x.ven?esc(x.ven):"Venue to be confirmed: the top team hosts"}</span>
     ${x.done&&x.res?`<span class="fc-res"><b>${esc(x.res)}</b></span>`:""}</div>`}
   html+="</div>"}
  if(SHD.url&&/^https:\/\//.test(SHD.url))html+=`<p class="foot">Scores and results from <a href="${esc(SHD.url)}" target="_blank" rel="noopener">cricket.com.au</a>.</p>`;
  document.getElementById("fx-body").innerHTML=html;
- document.getElementById("fx-count").textContent=`${ms.length} games · ${left?left+" still to come":"all played"}`;
+ document.getElementById("fx-count").textContent=`${ms.length} games${shF!=="ALL"?" · "+sName(shF):""} · ${left?left+" still to come":"all played"}`;
  if(openSh!=null){const el=document.getElementById("sh-"+openSh);if(el)setTimeout(()=>el.scrollIntoView({block:"center",behavior:"smooth"}),80)}};
 window.openShieldFx=id=>{comp="SHD";openSh=+id;try{localStorage.setItem("bbl16comp","SHD")}catch(e){}drawFx();location.hash="fixtures"};
 const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let n=0,left=0,html="";
@@ -1094,7 +1107,7 @@ const sumHtml=r=>{const safeU=/^https?:\/\//.test(r.url||"")?r.url:"";
 fetch("results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{RES={};for(const r of (j.results||[]))if(r&&r.m)RES[r.m]=r;drawFx();if(window.drawLadder)window.drawLadder();if(window.drawCal)window.drawCal();if(window.drawTeam)window.drawTeam()}).catch(()=>{});
 const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textContent=t[0];document.getElementById("fx-intro").textContent=t[1];document.getElementById("fx-h").textContent=t[2];document.getElementById("fx-sub").textContent=t[3];
  for(const c of cchips.children)c.setAttribute("aria-pressed",c.dataset.c===comp);
- sel.hidden=comp!=="BBL";stc.style.display=comp!=="BBL"?"none":"";if(comp==="SHD"){drawShield();return}if(comp!=="BBL"){drawIntl();return}
+ sel.hidden=comp!=="BBL";document.getElementById("fx-mine").hidden=comp!=="BBL";document.getElementById("sh-sel").hidden=comp!=="SHD";document.getElementById("sh-mine").hidden=comp!=="SHD";stc.style.display=comp!=="BBL"?"none":"";if(comp==="SHD"){drawShield();return}if(comp!=="BBL"){drawIntl();return}
  const now=Date.now();const all=F.filter(f=>club==="ALL"||f[2]===club||f[3]===club);
  const isDone=f=>!!RES[f[0]]||ko(f)<now;
  const ofx=openRow&&F.find(f=>f[0]===openRow);if(ofx&&isDone(ofx))window.fxShowRes=true;
@@ -1152,6 +1165,15 @@ window.drawFxMine=()=>{fxMine.setAttribute("aria-pressed",!!MYTEAM&&club===MYTEA
 fxMine.addEventListener("click",()=>{if(!MYTEAM){location.hash="clubs";return}pick(club===MYTEAM?"ALL":MYTEAM);window.drawFxMine()});
 sel.addEventListener("change",()=>window.drawFxMine());
 window.drawFxMine();
+ /* Shield: state filter and my Shield team */
+ const shSel=document.getElementById("sh-sel"),shMine=document.getElementById("sh-mine");
+ shSel.innerHTML=`<option value="ALL">All states</option>`+Object.keys(SST).sort((a,b)=>sName(a).localeCompare(sName(b))).map(k=>`<option value="${k}">${sName(k)}</option>`).join("");
+ window.drawShMine=()=>{shSel.value=shF;const on=shF!=="ALL"?shF===MYSH:false;shMine.setAttribute("aria-pressed",on);
+  shMine.querySelector("span").textContent=shF!=="ALL"?(on?"My team · "+shF:"Make "+shF+" my team"):(MYSH?"My team · "+MYSH:"My team");
+  shMine.title=shF!=="ALL"?(on?"Remove "+sName(shF)+" as your Shield team":"Make "+sName(shF)+" your Shield team"):(MYSH?"Show "+sName(MYSH)+"'s games":"Pick a state first, then tap here to make it your team")};
+ shSel.addEventListener("change",()=>{shF=shSel.value;openSh=null;drawFx()});
+ shMine.addEventListener("click",()=>{if(shF!=="ALL"){setMySh(MYSH===shF?null:shF)}else if(MYSH){shF=MYSH}else{shSel.focus();return}
+  drawFx();if(window.drawShLadder)window.drawShLadder();if(window.drawStart)window.drawStart()});
 
 drawFx();
 
@@ -1301,7 +1323,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 /* Sheffield Shield ladder from shield.json */
 window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
  const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
- b.innerHTML=L.map((x,i)=>`<tr class="${i===1?"cut":""}${i<2?" in":""}"><td class="c pos">${i+1}</td><td class="lclub"><span class="shs"><i style="background:${sCol(x.t)}"></i><span><b>${esc(x.t)}</b><small>${esc(sName(x.t))}</small></span></span></td><td class="n">${x.m}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.d}</td><td class="n hide-sm">${n1(x.bat)}</td><td class="n hide-sm">${n1(x.bowl)}</td><td class="n hide-sm">${x.ded?x.ded:"–"}</td><td class="n pts"><b>${n1(x.pts)}</b></td></tr>`).join("");
+ b.innerHTML=L.map((x,i)=>`<tr class="${i===1?"cut":""}${i<2?" in":""}${x.t===MYSH?" is-mine":""}"><td class="c pos">${i+1}</td><td class="lclub"><span class="shs"><i style="background:${sCol(x.t)}"></i><span><b>${esc(x.t)}</b><small>${esc(sName(x.t))}</small></span></span></td><td class="n">${x.m}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.d}</td><td class="n hide-sm">${n1(x.bat)}</td><td class="n hide-sm">${n1(x.bowl)}</td><td class="n hide-sm">${x.ded?x.ded:"–"}</td><td class="n pts"><b>${n1(x.pts)}</b></td></tr>`).join("");
  const done=SHD.m.filter(x=>x.done).length,rd=(SHD.m.filter(x=>x.done).pop()||{}).r;document.getElementById("shd-lad-sub").textContent=`After round ${rd||0} (${done} of 30 games). The official standings from cricket.com.au: six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.`};
 /* ladder page toggle: BBL|16 or Sheffield Shield */
 {const LT={BBL:["BBL|16 ladder","Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals."],
@@ -1310,7 +1332,7 @@ window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)r
  const setLt=v=>{lt=v;try{localStorage.setItem("ci_ladder",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.lt===v);
   document.getElementById("lad-title").textContent=LT[v][0];document.getElementById("lad-intro").textContent=LT[v][1];
   document.getElementById("ladder-panel").hidden=v!=="BBL";document.getElementById("lad-foot").hidden=v!=="BBL";document.getElementById("shd-lad-panel").hidden=v!=="SHD"};
- tog.addEventListener("click",e=>{const b=e.target.closest("button[data-lt]");if(b)setLt(b.dataset.lt)});setLt(lt);}
+ tog.addEventListener("click",e=>{const b=e.target.closest("button[data-lt]");if(b)setLt(b.dataset.lt)});setLt(lt);window.setLadderTab=setLt;}
 /* ladder: worked out from F and RES */
 {const parse=(sc,ov)=>{const[r,w]=String(sc).split("/");const runs=parseInt(r,10)||0,wk=w===undefined?10:parseInt(w,10);let o=String(ov||"20").split(".");let balls=(+o[0]||0)*6+(+o[1]||0);if(wk>=10)balls=120;return{runs,balls}};
  window.drawLadder=()=>{const now=Date.now(),L={};for(const k in T)L[k]={k,p:0,w:0,l:0,nr:0,rf:0,bf:0,ra:0,ba:0,form:[],left:0,next:null};
@@ -1372,17 +1394,17 @@ window.drawCal();
  const drawStart=window.drawStart=()=>{const now=Date.now();
   /* next 7 days */
   if(window.weekCal){const w=window.weekCal();document.getElementById("st-cal").innerHTML=w.html+(w.any?"":'<p class="st-none">No games in the next 7 days.</p>')}
-  /* my team */
-  const box=document.getElementById("st-team"),k=MYTEAM;
-  if(!k){box.style.removeProperty("--tc");const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
-   box.innerHTML=`<h2>My team</h2><p class="sub">Pick your BBL club to see its ladder spot, form, next game and news here every time you visit, on this device.</p><div class="st-pick">${ORD.map(c=>`<button type="button" class="tbtn" data-mytk="${c}" style="--c:${T[c].c}"><i></i><span><small>${T[c].n.slice(0,T[c].n.length-T[c].s.length).trim()}</small>${T[c].s}</span></button>`).join("")}</div>`;}
-  else{const t=T[k];box.style.setProperty("--tc",t.c);
+  /* my teams: BBL|16 club and Sheffield Shield state */
+  const box=document.getElementById("st-team"),k=MYTEAM;let bbl="",shd="";
+  if(!k){const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
+   bbl=`<div class="st-top"><i></i><div><small>BBL|16</small><b>Pick your club</b></div></div><div class="st-pick">${ORD.map(c=>`<button type="button" class="tbtn" data-mytk="${c}" style="--c:${T[c].c}"><i></i><span><small>${T[c].n.slice(0,T[c].n.length-T[c].s.length).trim()}</small>${T[c].s}</span></button>`).join("")}</div>`;}
+  else{const t=T[k];
    const L=window.LAD&&window.LAD.rows||[],pi=L.findIndex(r=>r.k===k),row=L[pi]||{w:0,l:0,nr:0,pts:0,p:0,form:[]};
    const mine=F.filter(f=>f[2]===k||f[3]===k),nx=mine.find(f=>ko(f)>now&&!RES[f[0]]),last=mine.filter(f=>RES[f[0]]).pop();
    const opp=f=>f[2]===k?f[3]:f[2];
    const fm=(row.form||[]).slice(-5);
    const lr=last&&RES[last[0]],lw=lr&&lr.winner===k;
-   box.innerHTML=`<div class="st-top"><i></i><div><small>My team</small><b>${t.n}</b></div><a class="st-more" href="#clubs" id="st-club">Club page →</a></div>
+   bbl=`<div class="st-top"><i></i><div><small>BBL|16</small><b>${t.n}</b></div><a class="st-more" href="#clubs" id="st-club">Club page →</a></div>
     <div class="st-stats">
      <div class="st-stat"><span class="l">Ladder</span><b>${row.p?ord(pi+1):"–"}</b><span>${row.p?(pi<4?"In the top four":"Outside the top four"):"No games yet"}</span></div>
      <div class="st-stat"><span class="l">Record</span><b>${row.w}–${row.l}${row.nr?"–"+row.nr:""}</b><span>${row.pts} ${row.pts===1?"point":"points"}</span></div>
@@ -1392,7 +1414,25 @@ window.drawCal();
      ${nx?`<button type="button" class="st-box" data-m="${nx[0]}"><span class="l">Next game · Match ${nx[0]}</span><b>${nx[2]===k?"v":"@"} ${T[opp(nx)].n}</b><span>${lday(nx)}, ${nx[5]} AEDT · ${V[nx[4]]}</span></button>`:`<div class="st-box"><span class="l">Next game</span><b>No more regular-season games</b></div>`}
      ${last?`<button type="button" class="st-box" data-m="${last[0]}"><span class="l">Last result · Match ${last[0]}</span><b>${lr.winner?(lw?"Won":"Lost"):"No result"} ${last[2]===k?"v":"@"} ${T[opp(last)].s}</b><span>${lr.winner&&T[lr.winner]?`${T[lr.winner].s} won by ${esc(lr.margin)}`:esc(lr.margin||"No result")}</span></button>`:`<div class="st-box"><span class="l">Last result</span><b>Yet to play</b></div>`}
     </div>
-    <p class="st-meta"><span>Captain <b>${esc(t.cap||"–")}</b></span><span>Coach <b>${esc(t.coach||"–")}</b></span><span>Home <b>${esc(t.home||"–")}</b></span><button type="button" class="nmore" id="st-change" style="margin:0 0 0 auto">Change team</button></p>`;}
+    <p class="st-meta"><span>Captain <b>${esc(t.cap||"–")}</b></span><span>Coach <b>${esc(t.coach||"–")}</b></span><span>Home <b>${esc(t.home||"–")}</b></span><button type="button" class="nmore" id="st-change" style="margin:0 0 0 auto">Change club</button></p>`;}
+  const sk=MYSH;
+  if(!sk){shd=`<div class="st-top"><i></i><div><small>Sheffield Shield</small><b>Pick your state</b></div></div><div class="st-pick st-pick6">${Object.keys(SST).sort((a,b)=>sName(a).localeCompare(sName(b))).map(c=>`<button type="button" class="tbtn" data-myst="${c}" style="--c:${sCol(c)}"><i></i><span><small>${c}</small>${sName(c)}</span></button>`).join("")}</div>`;}
+  else{const lad=SHD.lad||[],pi=lad.findIndex(r=>r.t===sk),row=lad[pi];
+   const mine=SHD.m.filter(x=>x.h===sk||x.a===sk),nx=mine.find(x=>!x.done),last=mine.filter(x=>x.done).pop();
+   const op=x=>x.h===sk?x.a:x.h,pts=n=>(Math.round(n*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
+   const lres=x=>!x.win?"Drew":x.win===sk?"Won":"Lost";
+   shd=`<div class="st-top"><i></i><div><small>Sheffield Shield</small><b>${sName(sk)}</b></div><a class="st-more" href="#ladder" id="st-shlad">Shield ladder →</a></div>
+    <div class="st-stats">
+     <div class="st-stat"><span class="l">Ladder</span><b>${row?ord(pi+1):"–"}</b><span>${row?(pi<2?"In the top two":"Outside the top two"):"Loading…"}</span></div>
+     <div class="st-stat"><span class="l">Record</span><b>${row?`${row.w}–${row.l}–${row.d}`:"–"}</b><span>Won, lost, drawn</span></div>
+     <div class="st-stat"><span class="l">Points</span><b>${row?pts(row.pts):"–"}</b><span>${row?`${row.m} ${row.m===1?"game":"games"}`:""}</span></div>
+    </div>
+    <div class="st-cols">
+     ${nx?`<button type="button" class="st-box" data-shg="${nx.id}"><span class="l">Next game · ${nx.r==="Final"?"Final":"Round "+nx.r}</span><b>${nx.h===sk?"v":"@"} ${sName(op(nx))}</b><span>${dLab(isoDay(sDay(nx.st)))}, ${stT(nx.st)} · ${esc(nx.ven)}</span></button>`:`<div class="st-box"><span class="l">Next game</span><b>${SHD.m.length?"Season done":"Loading…"}</b></div>`}
+     ${last?`<button type="button" class="st-box" data-shg="${last.id}"><span class="l">Last result · Round ${last.r}</span><b>${lres(last)} ${last.h===sk?"v":"@"} ${sName(op(last))}</b><span>${esc(last.res)}</span></button>`:`<div class="st-box"><span class="l">Last result</span><b>Yet to play</b></div>`}
+    </div>
+    <p class="st-meta"><span>The Shield returns on <b>8 February</b></span><button type="button" class="nmore" id="st-shchange" style="margin:0 0 0 auto">Change state</button></p>`;}
+  box.innerHTML=`<h2>My Teams</h2><p class="sub">Your BBL|16 club and Sheffield Shield state, saved on this device.</p><div class="st-part" style="--tc:${k?T[k].c:"var(--gold)"}">${bbl}</div><div class="st-part" style="--tc:${sk?sCol(sk):"var(--gold)"}">${shd}</div>`;
   /* ins and outs */
   const mv=document.getElementById("st-moves");
   if(k&&SG[k]){const c=SG[k],KEY={};for(const x in T)KEY[T[x].n]=x;const fr=f=>{const x=KEY[f];return x?T[x].s:esc(f)};
@@ -1417,6 +1457,10 @@ window.drawCal();
   const g=e.target.closest("[data-m]");if(g&&g.closest("#start")){window.openGame(+g.dataset.m);return}
   const p=e.target.closest("[data-mytk]");if(p){setMine(p.dataset.mytk);return}
   if(e.target.closest("#st-change")){setMine(null);return}
+  const ps=e.target.closest("[data-myst]");if(ps){setMySh(ps.dataset.myst);drawStart();if(window.drawShLadder)window.drawShLadder();return}
+  if(e.target.closest("#st-shchange")){setMySh(null);drawStart();if(window.drawShLadder)window.drawShLadder();return}
+  const sg=e.target.closest("[data-shg]");if(sg){window.openShieldFx(sg.dataset.shg);return}
+  if(e.target.closest("#st-shlad")){if(window.setLadderTab)window.setLadderTab("SHD");return}
   const mvb=e.target.closest("[data-mvt]");if(mvb){TEAM=mvb.dataset.mvt;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();location.hash="clubs";return}
   if(e.target.closest("#st-mv-club")){TEAM=MYTEAM;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();return}
   if(e.target.closest("#st-club")){TEAM=MYTEAM;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam()}});

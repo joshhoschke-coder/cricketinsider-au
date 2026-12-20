@@ -412,7 +412,7 @@ button.cg:hover{border-color:var(--gold)}
 .cg-ven{font-size:11.5px;color:var(--muted);line-height:1.25}.cg-res{font-size:11.5px;font-weight:800;color:#4ADE80}
 .cg.fin{border-color:var(--gold);cursor:default}.cg.scg{border-color:rgba(108,172,228,.35);background:linear-gradient(180deg,rgba(108,172,228,.08),transparent 60%),var(--panel)}.cg.scg .cg-top b{color:#BFD9F2}
 .lad td.lclub span.shs{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:130px}.lad td.lclub .shs>span{display:flex;flex-direction:column;line-height:1.1}
-#shd-lad-panel{margin-top:24px}
+.lad-tog{margin:-8px 0 0}
 .cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
 @media(max-width:760px){
  .cal-head{display:none}.cal{grid-template-columns:1fr;gap:6px}.cd.pad{display:none}
@@ -569,7 +569,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 @media(max-width:480px){.path,.arrows{grid-template-columns:1fr}}
 </style>
 <section class="page" id="ladder" hidden aria-labelledby="nav-ladder">
- <div class="ptitle"><span class="kick">Ladder</span><h2>BBL|16 ladder</h2><p>Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
+ <div class="ptitle"><span class="kick">Ladder</span><h2 id="lad-title">BBL|16 ladder</h2><p id="lad-intro">Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
+ <div class="rchips lad-tog" id="lad-tog" role="group" aria-label="Choose a ladder"><button type="button" class="rchip" data-lt="BBL" aria-pressed="true">BBL|16</button><button type="button" class="rchip" data-lt="SHD" aria-pressed="false">Sheffield Shield</button></div>
  <section class="panel" id="ladder-panel">
   <h2>Standings</h2>
   <p class="sub" id="lad-sub"></p>
@@ -582,8 +583,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="sacts lad-acts"><button type="button" class="ig-btn" data-igl="post">Post graphic</button><button type="button" class="ig-btn" data-igl="story">Story graphic</button></div>
   <div class="ig-panel" id="lad-ig" hidden></div>
  </section>
- <p class="foot">Net run rate: runs scored per over minus runs conceded per over. A team bowled out counts its full 20 overs. No-result games are left out of NRR. The ladder updates as results are added.</p>
- <section class="panel" id="shd-lad-panel">
+ <p class="foot" id="lad-foot">Net run rate: runs scored per over minus runs conceded per over. A team bowled out counts its full 20 overs. No-result games are left out of NRR. The ladder updates as results are added.</p>
+ <section class="panel" id="shd-lad-panel" hidden>
   <h2>Sheffield Shield ladder</h2>
   <p class="sub" id="shd-lad-sub">The official standings from cricket.com.au. Six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.</p>
   <div class="lad-wrap"><table class="lad shlad">
@@ -1262,6 +1263,14 @@ window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)r
  const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
  b.innerHTML=L.map((x,i)=>`<tr class="${i===1?"cut":""}${i<2?" in":""}"><td class="c pos">${i+1}</td><td class="lclub"><span class="shs"><i style="background:${sCol(x.t)}"></i><span><b>${esc(x.t)}</b><small>${esc(sName(x.t))}</small></span></span></td><td class="n">${x.m}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.d}</td><td class="n hide-sm">${n1(x.bat)}</td><td class="n hide-sm">${n1(x.bowl)}</td><td class="n hide-sm">${x.ded?x.ded:"–"}</td><td class="n pts"><b>${n1(x.pts)}</b></td></tr>`).join("");
  const done=SHD.m.filter(x=>x.done).length,rd=(SHD.m.filter(x=>x.done).pop()||{}).r;document.getElementById("shd-lad-sub").textContent=`After round ${rd||0} (${done} of 30 games). The official standings from cricket.com.au: six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.`};
+/* ladder page toggle: BBL|16 or Sheffield Shield */
+{const LT={BBL:["BBL|16 ladder","Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals."],
+  SHD:["Sheffield Shield ladder","Where every state stands in the 2026-27 Shield, from the official cricket.com.au standings. The top two meet in the five-day final from 25 March."]};
+ const tog=document.getElementById("lad-tog");let lt="BBL";try{const v=localStorage.getItem("ci_ladder");if(LT[v])lt=v}catch(e){}
+ const setLt=v=>{lt=v;try{localStorage.setItem("ci_ladder",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.lt===v);
+  document.getElementById("lad-title").textContent=LT[v][0];document.getElementById("lad-intro").textContent=LT[v][1];
+  document.getElementById("ladder-panel").hidden=v!=="BBL";document.getElementById("lad-foot").hidden=v!=="BBL";document.getElementById("shd-lad-panel").hidden=v!=="SHD"};
+ tog.addEventListener("click",e=>{const b=e.target.closest("button[data-lt]");if(b)setLt(b.dataset.lt)});setLt(lt);}
 /* ladder: worked out from F and RES */
 {const parse=(sc,ov)=>{const[r,w]=String(sc).split("/");const runs=parseInt(r,10)||0,wk=w===undefined?10:parseInt(w,10);let o=String(ov||"20").split(".");let balls=(+o[0]||0)*6+(+o[1]||0);if(wk>=10)balls=120;return{runs,balls}};
  window.drawLadder=()=>{const now=Date.now(),L={};for(const k in T)L[k]={k,p:0,w:0,l:0,nr:0,rf:0,bf:0,ra:0,ba:0,form:[],left:0,next:null};

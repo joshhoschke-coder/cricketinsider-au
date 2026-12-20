@@ -734,7 +734,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
    <div><label class="fb-l" for="fb-page">Which page?</label><select id="fb-page" class="sel"><option>Home</option><option>Upcoming</option><option>Clubs</option><option>Fixtures</option><option>Ladder</option><option>News</option><option>Signings</option><option>Somewhere else</option></select></div>
    <div><label class="fb-l" for="fb-from">Your email <small>(optional, for a reply)</small></label><input id="fb-from" type="email" class="sel" maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
   </div>
-  <div class="fb-acts"><button type="submit" class="fb-send">Send</button><span class="fb-note" id="fb-note" role="status">Opens your email app with the message ready to send to <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.</span></div>
+  <input type="text" id="fb-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="fb-hp">
+  <div class="fb-acts"><button type="submit" class="fb-send" id="fb-send">Send</button><span class="fb-note" id="fb-note" role="status">Sent straight to CricketInsider.au. Nothing else about you is collected.</span></div>
  </form>
 </div></dialog>
 <style>
@@ -753,6 +754,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 .fb-send:hover{filter:brightness(1.08)}
 .fb-note{font-size:13px;color:var(--muted);flex:1;min-width:200px}.fb-note a{color:var(--gold)}
 .fb-note.err{color:#F87171}.fb-note.ok{color:#4ADE80}
+.fb-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.fb-send[disabled]{opacity:.6;cursor:wait}
 </style>
 <script>
 {const dlg=document.getElementById("feedback"),open=document.getElementById("fb-open"),close=()=>{if(dlg.open)dlg.close()};
@@ -762,12 +765,16 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
  const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",news:"News",signings:"Signings"};
  const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
- f.addEventListener("submit",e=>{e.preventDefault();const t=msg.value.trim();
-  if(!t){note.className="fb-note err";note.textContent="Write what's wrong first.";msg.focus();return}
-  const body=`${t}\n\nPage: ${pg.value}${from.value.trim()?`\nReply to: ${from.value.trim()}`:""}\nSent from: ${location.hostname||"CricketInsider.au guide"}`;
-  const url=`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: issue on the "+pg.value+" page")}&body=${encodeURIComponent(body)}`;
-  window.location.href=url;
-  note.className="fb-note ok";note.innerHTML='Thanks! Your email app should open with the message ready. If it didn\'t, email <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.'});
+ const send=document.getElementById("fb-send"),hp=document.getElementById("fb-hp");
+ const mailto=(t)=>`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: issue on the "+pg.value+" page")}&body=${encodeURIComponent(t+"\n\nPage: "+pg.value)}`;
+ f.addEventListener("submit",async e=>{e.preventDefault();const t=msg.value.trim();
+  if(t.length<3){note.className="fb-note err";note.textContent="Write what's wrong first.";msg.focus();return}
+  send.disabled=true;note.className="fb-note";note.textContent="Sending…";
+  try{const r=await fetch("https://cricketinsider-feedback.insiderau.workers.dev/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t,page:pg.value,email:from.value.trim(),website:hp.value,site:location.hostname||"guide"})});
+   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"failed");
+   note.className="fb-note ok";note.textContent="Thanks! Your message has been sent. I'll look into it.";msg.value="";from.value="";setTimeout(()=>{if(dlg.open)dlg.close();note.className="fb-note";note.textContent="Sent straight to CricketInsider.au. Nothing else about you is collected."},2500)}
+  catch(err){note.className="fb-note err";note.innerHTML=`Couldn't send right now. <a href="${mailto(t)}">Email it instead</a>.`}
+  finally{send.disabled=false}});
 }
 </script>
 

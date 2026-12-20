@@ -1520,6 +1520,8 @@ addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeou
 const route=()=>{let p=location.hash.slice(1),sg=p==="signings";if(sg)p="news";if(!PAGES.includes(p))p="start";
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(id===p)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
  try{if(sg)setTimeout(()=>{const el=document.getElementById("signings");if(el)el.scrollIntoView()},30);else window.scrollTo(0,0)}catch(e){}};
+/* always open on Home: a fresh visit or reload starts there, whatever tab was open last */
+try{if(location.hash&&location.hash!=="#start")history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 window.addEventListener("hashchange",route);route();
 
 /* reset: clear saved club, filters and open panels, back to Upcoming */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CricketInsider.au · BBL|16 fixtures, ladder, squads &amp; news</title>
+<title>CricketInsider.au · BBL, Tests &amp; Sheffield Shield</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -29,10 +29,10 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 .kick{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(12px,2.6vw,15px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<meta name="description" content="CricketInsider.au: the BBL|16 fixtures, ladder, results, club squads, signings, news and finals history, plus Australia's Test summer.">
+<meta name="description" content="CricketInsider.au: BBL, Tests and Sheffield Shield fixtures, ladders, results, club squads, signings and news.">
 <meta name="theme-color" content="#0A1A2F">
 <meta property="og:title" content="CricketInsider.au">
-<meta property="og:description" content="Big Bash BBL|16 fixtures, ladder, results, squads, signings and news.">
+<meta property="og:description" content="BBL, Tests and Sheffield Shield fixtures, ladders, results, squads, signings and news.">
 <meta property="og:url" content="https://cricketinsider.au/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
@@ -160,7 +160,7 @@ body { top: 0 !important; }
 </style>
 <main>
 <section class="page" id="start" aria-labelledby="nav-start">
- <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">This week's BBL|16 games and Tests, your team and the latest news, all in one place.</p></div>
+ <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">This week's BBL games and Tests, your team and the latest news, all in one place.</p></div>
  <div class="st-duo st-toprow">
   <div class="next st-next" id="st-next">
    <div class="cdtop"><span class="kick" id="st-nx-k">Next game</span><span class="cdwhen" id="st-nx-when">—</span></div>
@@ -176,7 +176,7 @@ body { top: 0 !important; }
  </div>
  <section class="panel" id="st-week">
   <div class="st-h"><h2>Next 7 days</h2><a class="st-more" href="#fixtures">All fixtures →</a></div>
-  <p class="sub">Every BBL|16 game, Australia men's Test day and Sheffield Shield day this week, in Sydney time (AEDT). Tap one to open it in Fixtures.</p>
+  <p class="sub">Every BBL game, Australia men's Test day and Sheffield Shield day this week, in Sydney time (AEDT). Tap one to open it in Fixtures.</p>
   <div class="cal st-cal" id="st-cal"></div>
  </section>
  <div class="st-duo">
@@ -288,7 +288,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
  <section class="panel" id="home-tests" hidden></section>
  <section class="panel" id="calendar">
   <h2>Season calendar</h2>
-  <p class="sub">Every BBL|16 game, Australia men's Test day and Sheffield Shield day, week by week in Sydney time (AEDT). It opens on the week of the next match. Tap one to open it in Fixtures.</p>
+  <p class="sub">Every BBL game, Australia men's Test day and Sheffield Shield day, week by week in Sydney time (AEDT). It opens on the week of the next match. Tap one to open it in Fixtures.</p>
   <div class="rchips" id="cal-tabs" role="group" aria-label="Show competitions"></div>
   <div class="cal-nav"><button type="button" class="cal-arw" id="cal-prev" aria-label="Previous week">‹</button><b id="cal-wk" aria-live="polite"></b><button type="button" class="cal-arw" id="cal-next" aria-label="Next week">›</button><button type="button" class="nmore cal-now" id="cal-now">Next match</button></div>
   <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
@@ -328,7 +328,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .more:hover{background:var(--goldsoft)}
 </style>
 <section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
- <div class="rchips clubs-tog" id="clubs-tog" role="group" aria-label="Choose a competition"><button type="button" class="rchip" data-ct="BBL" aria-pressed="true">BBL|16</button><button type="button" class="rchip" data-ct="SHD" aria-pressed="false">Sheffield Shield</button></div>
+ <div class="rchips clubs-tog" id="clubs-tog" role="group" aria-label="Choose a competition"><button type="button" class="rchip" data-ct="BBL" aria-pressed="true">BBL</button><button type="button" class="rchip" data-ct="SHD" aria-pressed="false">Sheffield Shield</button></div>
  <div class="bbl-clubs" id="bbl-clubs">
  <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each BBL club's games, results and full squad. Switch to Sheffield Shield above for the six states.</p></div>
  <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
@@ -349,7 +349,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
   </section>
   <section class="panel" id="team-moves">
    <h2>Signings</h2>
-   <p class="sub">Who came in and who left for BBL|16. "Until" is the last season of the contract.</p>
+   <p class="sub">Who came in and who left for BBL. "Until" is the last season of the contract.</p>
    <div id="tm-body"></div>
   </section>
  </div>
@@ -604,13 +604,13 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 @media(max-width:480px){.path,.arrows{grid-template-columns:1fr}}
 </style>
 <section class="page" id="ladder" hidden aria-labelledby="nav-ladder">
- <div class="ptitle"><span class="kick">Ladder</span><h2 id="lad-title">BBL|16 ladder</h2><p id="lad-intro">Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
- <div class="rchips lad-tog" id="lad-tog" role="group" aria-label="Choose a ladder"><button type="button" class="rchip" data-lt="BBL" aria-pressed="true">BBL|16</button><button type="button" class="rchip" data-lt="SHD" aria-pressed="false">Sheffield Shield</button></div>
+ <div class="ptitle"><span class="kick">Ladder</span><h2 id="lad-title">BBL ladder</h2><p id="lad-intro">Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals.</p></div>
+ <div class="rchips lad-tog" id="lad-tog" role="group" aria-label="Choose a ladder"><button type="button" class="rchip" data-lt="BBL" aria-pressed="true">BBL</button><button type="button" class="rchip" data-lt="SHD" aria-pressed="false">Sheffield Shield</button></div>
  <section class="panel" id="ladder-panel">
   <h2>Standings</h2>
   <p class="sub" id="lad-sub"></p>
   <div class="lad-wrap"><table class="lad" id="lad-tbl">
-   <caption class="sr">BBL|16 ladder</caption>
+   <caption class="sr">BBL ladder</caption>
    <thead><tr><th scope="col" class="c">#</th><th scope="col">Club</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="No result">NR</th><th scope="col" class="n pts">Pts</th><th scope="col" class="n" title="Net run rate">NRR</th><th scope="col" class="n left" title="Regular-season games left"><span class="hide-sm">Games left</span><span class="show-sm">Left</span></th><th scope="col" class="hide-sm">Form</th><th scope="col" class="hide-sm">Next game</th></tr></thead>
    <tbody id="lad-body"></tbody>
   </table></div>
@@ -632,7 +632,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </section>
 
 <section class="page-gone" id="finals" hidden aria-hidden="true">
- <div class="ptitle"><span class="kick">Finals</span><h2>Four teams, one trophy</h2><p>How the BBL|16 finals work, and every champion since the league began. The top four after 17 January play off. Finishing first or second buys a second chance. Venues depend on ladder positions and the final has a reserve day.</p></div>
+ <div class="ptitle"><span class="kick">Finals</span><h2>Four teams, one trophy</h2><p>How the BBL finals work, and every champion since the league began. The top four after 17 January play off. Finishing first or second buys a second chance. Venues depend on ladder positions and the final has a reserve day.</p></div>
  <section class="panel">
   <h2>Path to the final</h2>
   <p class="sub">Venues to be confirmed.</p>
@@ -710,7 +710,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 @media(max-width:600px){.sm>summary .hd{font-size:17px}.sbody p{font-size:15.5px}.nmore{width:100%}}
 </style>
 <section class="page" id="news" hidden aria-labelledby="nav-news">
- <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first, with every BBL|16 signing further down. <a href="#signings" class="st-more" id="to-sg">Jump to signings ↓</a></p></div>
+ <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first, with every BBL signing further down. <a href="#signings" class="st-more" id="to-sg">Jump to signings ↓</a></p></div>
  <section class="panel">
   <h2>Stories</h2>
   <p class="sub">Checked every hour. Summaries are written by Claude from each article's opening; follow the link for the full story.</p>
@@ -719,7 +719,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <button type="button" class="nmore" id="news-more" hidden>Show more stories</button>
  </section>
  <div id="signings" class="sg-in-news">
- <div class="ptitle"><span class="kick">Signings</span><h2>Who's in, who's out</h2><p>Every player movement for BBL|16, club by club. This is the first season since BBL|11 without an overseas draft: clubs signed imports directly, with up to three on each primary list and no minimum.</p></div>
+ <div class="ptitle"><span class="kick">Signings</span><h2>Who's in, who's out</h2><p>Every player movement for BBL, club by club. This is the first season since BBL|11 without an overseas draft: clubs signed imports directly, with up to three on each primary list and no minimum.</p></div>
  <section class="panel">
   <h2>Headline signings</h2>
   <p class="sub">The biggest names on the move this off-season.</p>
@@ -733,7 +733,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <p class="sub" id="sg-count"></p>
   <div class="sg-list" id="sg-list"></div>
  </section>
- <p class="foot">Player movements from club announcements and cricket.com.au's BBL|16 squad tracker, checked 14 December 2026. Clubs can still sign replacement players during the season. CricketInsider.au is an unofficial fan guide: check the official BBL app or cricket.com.au before buying tickets, as times and squads can change.</p>
+ <p class="foot">Player movements from club announcements and cricket.com.au's BBL squad tracker, checked 14 December 2026. Clubs can still sign replacement players during the season. CricketInsider.au is an unofficial fan guide: check the official BBL app or cricket.com.au before buying tickets, as times and squads can change.</p>
  </div>
 </section>
 <style>.sg-in-news{display:flex;flex-direction:column;gap:24px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}</style>
@@ -875,6 +875,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* home */
 /* season calendar: every game by day, months Dec 2026 and Jan 2027 */
+window.sznOf=v=>{const m=/^BBL\|(\d+)$/.exec(v||"");if(!m)return v;const y=2010+(+m[1]);return `${y}-${String(y+1).slice(2)}`};
 /* Sheffield Shield 2026-27: fixtures, results and ladder from shield.json (cricket.com.au) */
 const SST={NSW:["New South Wales","#6CACE4"],VIC:["Victoria","#2F6BD8"],QLD:["Queensland","#A8233F"],SA:["South Australia","#E03A3E"],WA:["Western Australia","#F2C230"],TAS:["Tasmania","#1F9A62"]};
 let SHD={m:[],lad:[],url:""},openSh=null,shF="ALL",MYSH=null;try{MYSH=localStorage.getItem("ci_myshield")}catch(e){}
@@ -898,7 +899,7 @@ const shCg=({x,n})=>{const last=x.done&&(sDay(x.st)===x.en||n===Math.round((Date
  /* week view: Monday of each week, from the Shield's first round to its final */
  const W0=Date.parse("2026-10-05T00:00:00Z"),W1=Date.parse("2027-03-29T00:00:00Z");
  const monOf=k=>{const t=Date.parse(k+"T00:00:00Z"),d=new Date(t).getUTCDay();return t-((d+6)%7)*864e5};
- const CF=[["ALL","All"],["BBL","BBL|16"],["TEST","Tests"],["SHD","Sheffield Shield"]];
+ const CF=[["ALL","All"],["BBL","BBL"],["TEST","Tests"],["SHD","Sheffield Shield"]];
  let calF="ALL";try{const v=localStorage.getItem("ci_calf");if(CF.some(c=>c[0]===v))calF=v}catch(e){}
  const tdaysAll=()=>{const o={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
    while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(o[k]||(o[k]=[])).push({s,m:mt,n});t+=864e5;n++}}return o};
@@ -1048,7 +1049,7 @@ const INTL=[
  {s:"Australia v England",k:"TEST",c:["AUS","ENG"],tag:"150th anniversary Test · March 2027",m:[
   ["150th anniversary Test","2027-03-11T14:00+11:00","2027-03-15","MCG, Melbourne","Day-night"]]}
 ];
-const COMPS=[["BBL","BBL|16"],["TEST","Tests"],["WB","ODIs & T20Is"],["SHD","Sheffield Shield"]];
+const COMPS=[["BBL","BBL"],["TEST","Tests"],["WB","ODIs & T20Is"],["SHD","Sheffield Shield"]];
 const FXT={
  BBL:["The regular season","All 40 regular-season games, 10 per club, week by week. Tap a game to see how the last five meetings between those clubs went, plus the result and a match summary once it has been played. Pick a club to see just its games.","Every game","Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included."],
  TEST:["Australia's Test year","Every men's Test of 2026–27: Bangladesh in the Top End, New Zealand at home over summer, the Border-Gavaskar Trophy in India and the 150th anniversary Test at the MCG.","Every Test","Start times in Sydney time, including the Tests in India. Tap a finished Test for its result and a day-by-day summary."],
@@ -1333,7 +1334,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const draw=()=>{const ks=csel.value==="ALL"?ORDER:[csel.value];let ni=0,no=0;
   document.getElementById("sg-list").innerHTML=ks.map(k=>{const c=SG[k],ins=c.ins.filter(keepIn),outs=ty==="NEW"?[]:c.outs.filter(keepOut);ni+=ins.length;no+=outs.length;
    return `<div class="sg-club"><h3><span class="dot" style="background:${T[k].c}"></span>${T[k].n}<small>${c.ins.filter(i=>i[3]).length} of 3 overseas spots</small></h3><div class="sg-cols">
-   <div class="sg-col in"><h4>In · ${ins.length}</h4><ul>${ins.length?ins.map(i=>`<li><b>${esc(i[0])}</b>${i[3]?'<span class="sg-t os">OS</span>':""}<span class="sg-t">Until ${esc(i[2])}</span><br><span class="fr">From ${fr(i[1])}</span>${i[4]?`<span class="nt">${esc(i[4])}</span>`:""}</li>`).join(""):'<li class="none">None for this filter.</li>'}</ul></div>
+   <div class="sg-col in"><h4>In · ${ins.length}</h4><ul>${ins.length?ins.map(i=>`<li><b>${esc(i[0])}</b>${i[3]?'<span class="sg-t os">OS</span>':""}<span class="sg-t">Until ${esc(window.sznOf?window.sznOf(i[2]):i[2])}</span><br><span class="fr">From ${fr(i[1])}</span>${i[4]?`<span class="nt">${esc(i[4])}</span>`:""}</li>`).join(""):'<li class="none">None for this filter.</li>'}</ul></div>
    <div class="sg-col out"><h4>Out · ${outs.length}</h4><ul>${outs.length?outs.map(o=>`<li><b>${esc(o[0])}</b>${o[1]?`<br><span class="fr">${o[1]==="Retired"?"Retired":"To "+fr(o[1])}</span>`:""}</li>`).join(""):`<li class="none">${ty==="NEW"?"Departures are hidden for this filter.":"None for this filter."}</li>`}</ul></div></div></div>`}).join("");
   document.getElementById("sg-count").textContent=`${ni} ${ni===1?"player":"players"} in · ${no} out`};
  csel.addEventListener("change",draw);
@@ -1363,7 +1364,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const drawMoves=()=>{const c=SG[TEAM],B=document.getElementById("tm-body");if(!c){B.innerHTML='<p class="none">No moves recorded.</p>';return}
   const KEY={};for(const k in T)KEY[T[k].n]=k;const fr=f=>{const k=KEY[f];return k?`<i class="dot" style="background:${T[k].c}"></i>${esc(T[k].s)}`:esc(f)};
   B.innerHTML=`<p class="sub">${c.ins.filter(i=>i[3]).length} of 3 overseas spots filled · ${c.ins.length} in · ${c.outs.length} out</p><div class="sg-cols tm-cols">
-   <div class="sg-col in"><h4>In · ${c.ins.length}</h4><ul>${c.ins.map(i=>`<li><b>${esc(i[0])}</b>${i[3]?'<span class="sg-t os">OS</span>':""}<span class="sg-t">Until ${esc(i[2])}</span><br><span class="fr">From ${fr(i[1])}</span>${i[4]?`<span class="nt">${esc(i[4])}</span>`:""}</li>`).join("")}</ul></div>
+   <div class="sg-col in"><h4>In · ${c.ins.length}</h4><ul>${c.ins.map(i=>`<li><b>${esc(i[0])}</b>${i[3]?'<span class="sg-t os">OS</span>':""}<span class="sg-t">Until ${esc(window.sznOf?window.sznOf(i[2]):i[2])}</span><br><span class="fr">From ${fr(i[1])}</span>${i[4]?`<span class="nt">${esc(i[4])}</span>`:""}</li>`).join("")}</ul></div>
    <div class="sg-col out"><h4>Out · ${c.outs.length}</h4><ul>${c.outs.map(o=>`<li><b>${esc(o[0])}</b>${o[1]?`<br><span class="fr">${o[1]==="Retired"?"Retired":"To "+fr(o[1])}</span>`:""}</li>`).join("")||'<li class="none">None.</li>'}</ul></div></div>`};
  window.drawTeam=()=>{const k=TEAM,t=T[k],sq=SQ[k],now=Date.now();
   for(const b of grid.children)b.setAttribute("aria-pressed",b.dataset.tk===k);
@@ -1371,7 +1372,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   const cnt=r=>sq.filter(p=>p[1]===r).length,os=sq.filter(p=>(p[2]||"").includes("o")).length;
   const w=done.filter(f=>RES[f[0]].winner===k).length,l=done.filter(f=>RES[f[0]].winner&&RES[f[0]].winner!==k).length;
   const opp=f=>f[2]===k?f[3]:f[2];
-  document.getElementById("team-banner").innerHTML=`<div class="tb-in" style="--c:${t.c}"><div class="tb-name"><div><span class="kick">BBL|16</span><h2>${t.n}</h2></div></div>
+  document.getElementById("team-banner").innerHTML=`<div class="tb-in" style="--c:${t.c}"><div class="tb-name"><div><span class="kick">BBL</span><h2>${t.n}</h2></div></div>
    <div class="tb-meta"><span>Coach <b>${esc(t.coach)}</b></span><span>Captain <b>${esc(t.cap||"not named yet")}</b></span><span>Home <b>${esc(t.home)}</b></span>${done.length?`<span>Record <b>${w}–${l}</b></span>`:""}</div>
    <div class="mix"><span><b>${sq.length}</b> players</span><span><b>${cnt("BAT")}</b> bat</span><span><b>${cnt("WK")}</b> keep</span><span><b>${cnt("AR")}</b> all-round</span><span><b>${cnt("BWL")}</b> bowl</span><span><b>${os}</b> overseas</span></div>
    ${nx?`<div class="tb-next"><span class="kick">Next game</span><b>${lday(nx)} · ${nx[5]}</b> ${nx[2]===k?"v":"@"} <i class="dot" style="background:${T[opp(nx)].c}"></i>${T[opp(nx)].n} <small>${V[nx[4]]}</small></div>`:""}</div>`;
@@ -1418,7 +1419,7 @@ window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)r
  b.innerHTML=L.map((x,i)=>`<tr class="${i===1?"cut":""}${i<2?" in":""}${x.t===MYSH?" is-mine":""}"><td class="c pos">${i+1}</td><td class="lclub"><span class="shs"><i style="background:${sCol(x.t)}"></i><span><b>${esc(x.t)}</b><small>${esc(sName(x.t))}</small></span></span></td><td class="n">${x.m}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.d}</td><td class="n hide-sm">${n1(x.bat)}</td><td class="n hide-sm">${n1(x.bowl)}</td><td class="n hide-sm">${x.ded?x.ded:"–"}</td><td class="n pts"><b>${n1(x.pts)}</b></td></tr>`).join("");
  const done=SHD.m.filter(x=>x.done).length,rd=(SHD.m.filter(x=>x.done).pop()||{}).r;document.getElementById("shd-lad-sub").textContent=`After round ${rd||0} (${done} of 30 games). The official standings from cricket.com.au: six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.`};
 /* ladder page toggle: BBL|16 or Sheffield Shield */
-{const LT={BBL:["BBL|16 ladder","Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals."],
+{const LT={BBL:["BBL ladder","Where every club stands, worked out from each result. Two points for a win and one for a no result. Teams level on points are split by wins, then net run rate. The top four make the finals."],
   SHD:["Sheffield Shield ladder","Where every state stands in the 2026-27 Shield, from the official cricket.com.au standings. The top two meet in the five-day final from 25 March."]};
  const tog=document.getElementById("lad-tog");let lt="BBL";try{const v=localStorage.getItem("ci_ladder");if(LT[v])lt=v}catch(e){}
  const setLt=v=>{lt=v;try{localStorage.setItem("ci_ladder",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.lt===v);
@@ -1489,14 +1490,14 @@ window.drawCal();
   /* my teams: BBL|16 club and Sheffield Shield state */
   const box=document.getElementById("st-team"),k=MYTEAM;let bbl="",shd="";
   if(!k){const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
-   bbl=`<div class="st-top"><i></i><div><small>BBL|16</small><b>Pick your club</b></div></div><div class="st-pick">${ORD.map(c=>`<button type="button" class="tbtn" data-mytk="${c}" style="--c:${T[c].c}"><i></i><span><small>${T[c].n.slice(0,T[c].n.length-T[c].s.length).trim()}</small>${T[c].s}</span></button>`).join("")}</div>`;}
+   bbl=`<div class="st-top"><i></i><div><small>BBL</small><b>Pick your club</b></div></div><div class="st-pick">${ORD.map(c=>`<button type="button" class="tbtn" data-mytk="${c}" style="--c:${T[c].c}"><i></i><span><small>${T[c].n.slice(0,T[c].n.length-T[c].s.length).trim()}</small>${T[c].s}</span></button>`).join("")}</div>`;}
   else{const t=T[k];
    const L=window.LAD&&window.LAD.rows||[],pi=L.findIndex(r=>r.k===k),row=L[pi]||{w:0,l:0,nr:0,pts:0,p:0,form:[]};
    const mine=F.filter(f=>f[2]===k||f[3]===k),nx=mine.find(f=>ko(f)>now&&!RES[f[0]]),last=mine.filter(f=>RES[f[0]]).pop();
    const opp=f=>f[2]===k?f[3]:f[2];
    const fm=(row.form||[]).slice(-5);
    const lr=last&&RES[last[0]],lw=lr&&lr.winner===k;
-   bbl=`<div class="st-top"><i></i><div><small>BBL|16</small><b>${t.n}</b></div><a class="st-more" href="#clubs" id="st-club">Club page →</a></div>
+   bbl=`<div class="st-top"><i></i><div><small>BBL</small><b>${t.n}</b></div><a class="st-more" href="#clubs" id="st-club">Club page →</a></div>
     <div class="st-stats">
      <div class="st-stat"><span class="l">Ladder</span><b>${row.p?ord(pi+1):"–"}</b><span>${row.p?(pi<4?"In the top four":"Outside the top four"):"No games yet"}</span></div>
      <div class="st-stat"><span class="l">Record</span><b>${row.w}–${row.l}${row.nr?"–"+row.nr:""}</b><span>${row.pts} ${row.pts===1?"point":"points"}</span></div>

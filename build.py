@@ -35,10 +35,10 @@ def main():
     for a, b in SITE_TEXT:
         page = page.replace(a, b)
     page = re.sub(r'<meta name="claude[^"]*"[^>]*>\s*', '', page)
-    head = f'''<meta name="description" content="CricketInsider.au: the BBL|16 fixtures, ladder, results, club squads, signings, news and finals history, plus Australia's Test summer.">
+    head = f'''<meta name="description" content="CricketInsider.au: BBL, Tests and Sheffield Shield fixtures, ladders, results, club squads, signings and news.">
 <meta name="theme-color" content="#0A1A2F">
 <meta property="og:title" content="CricketInsider.au">
-<meta property="og:description" content="Big Bash BBL|16 fixtures, ladder, results, squads, signings and news.">
+<meta property="og:description" content="BBL, Tests and Sheffield Shield fixtures, ladders, results, squads, signings and news.">
 <meta property="og:url" content="https://cricketinsider.au/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
@@ -46,7 +46,7 @@ def main():
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
 '''
-    page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL|16 fixtures, ladder, squads &amp; news</title>', page, count=1, flags=re.S)
+    page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL, Tests &amp; Sheffield Shield</title>', page, count=1, flags=re.S)
     page = page.replace('</head>', head + '</head>', 1)
     foot = ('<footer class="site-foot">CricketInsider.au is an independent fan site and isn\'t affiliated with Cricket Australia, '
             'the BBL or its clubs. Follow <a href="https://www.instagram.com/cricketinsider.au/">@cricketinsider.au</a>.</footer>\n')

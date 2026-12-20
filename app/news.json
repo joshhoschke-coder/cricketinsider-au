@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-20T11:19:48Z",
+ "updated": "2026-12-20T13:13:25Z",
  "stories": [
+  {
+   "id": "c93",
+   "headline": "Morris record haul sets stage for massive Perth win",
+   "url": "https://www.cricket.com.au/news/4626464/perth-scorchers-v-hobart-hurricanes-match-report-big-bash-league-bbl16-team-news-highlights-scores-marsh-mcdermott-turner-morris-chaudhary-david-connolly",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "no",
+   "teams": [
+    "Scorchers",
+    "Hurricanes"
+   ],
+   "summary": "Lance Morris produced record figures of 5/11 to dismiss the Hurricanes for 130 at Optus Stadium. The Scorchers then cruised home by six wickets with 36 balls to spare for their second win of the season.",
+   "league": "BBL"
+  },
+  {
+   "id": "e7",
+   "headline": "BBL - Morris' five-for guides Scorchers to thumping win over Hurricanes",
+   "url": "https://www.cricinfo.com/ci/content/story/1567814.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-21",
+   "date_exact": "no",
+   "teams": [
+    "Scorchers",
+    "Hurricanes"
+   ],
+   "summary": "The express quick ripped through Hobart's batting with five wickets as the injury-hit Hurricanes folded for 130 in Perth. The defending champions knocked off the target with six overs to spare.",
+   "league": "BBL"
+  },
+  {
+   "id": "s4",
+   "headline": "Lance Morris sends message to selectors with best-ever figures as Perth scorch Hobart in BBL",
+   "url": "https://www.codesports.com.au/cricket/lance-morris-sends-message-to-selectors-with-best-ever-figures-as-perth-scorch-hobart-in-bbl/news-story/6954ba5daf0ec90e17f1b44ac64762d3",
+   "source": "CODE Sports",
+   "date": "2026-12-21",
+   "date_exact": "no",
+   "teams": [
+    "Scorchers",
+    "Hurricanes"
+   ],
+   "summary": "Lance Morris put his hand up for higher honours with the best figures of his career as the Scorchers beat the Hurricanes in Perth. His spell left Hobart well short of a competitive total and set up a comfortable chase.",
+   "league": "BBL"
+  },
   {
    "id": "c92",
    "headline": "Melbourne Stars v Brisbane Heat: match preview",
@@ -775,46 +817,6 @@
     "Stars"
    ],
    "summary": "Melbourne Stars captain Marcus Stoinis hurt his left hamstring while bowling for Dubai Capitals in the ILT20 and will return to Melbourne for scans to find out how serious it is ahead of BBL|16.",
-   "league": "BBL"
-  },
-  {
-   "id": "c42",
-   "headline": "'Take it in the right humour': Ashes foe up for BBL fun",
-   "url": "https://www.cricket.com.au/news/4621892/take-it-in-the-right-humour-ashes-foe-up-for-bbl-fun",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Scorchers"
-   ],
-   "summary": "Jonny Bairstow has joined his new Renegades teammates in Chennai and says he is ready for Ashes-themed banter from Big Bash crowds as he prepares to debut against the Scorchers in the first BBL match played overseas.",
-   "league": "BBL"
-  },
-  {
-   "id": "c36",
-   "headline": "Edwards replaces club great as Sydney Sixers captain",
-   "url": "https://www.cricket.com.au/news/4621281/jack-edwards-named-sydney-sixers-captain-signs-contract-extension-2029-bbl16-latest-news-moises-henriques",
-   "source": "cricket.com.au",
-   "date": "2026-12-10",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers"
-   ],
-   "summary": "Allrounder Jack Edwards takes over the Sixers captaincy ahead of BBL|16 and has signed a new deal keeping him at the club until at least 2029, after 63 games since his BBL|09 debut.",
-   "league": "BBL"
-  },
-  {
-   "id": "c37",
-   "headline": "Firepower key for 'Gades in BBL|16 after off-season like no other",
-   "url": "https://www.cricket.com.au/news/4621453/melbourne-renegades-bbl16-big-bash-league-season-preview-last-dance-chennai-sutherland-ronchi-bairstow-fraser-mcgurk-peake",
-   "source": "cricket.com.au",
-   "date": "2026-12-10",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades"
-   ],
-   "summary": "With a sale of the club looming, Will Sutherland's Renegades are taking cues from their WBBL side's strong season as they chase a deep BBL|16 run. New coach Luke Ronchi says the men's list gives the club plenty to be excited about.",
    "league": "BBL"
   },
   {

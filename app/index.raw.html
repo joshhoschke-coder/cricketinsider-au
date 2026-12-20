@@ -111,7 +111,7 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
  </div>
  <section class="panel" id="st-week">
   <div class="st-h"><h2>Next 7 days</h2><a class="st-more" href="#fixtures">All fixtures →</a></div>
-  <p class="sub">Every BBL|16 game and Australia men's Test day this week, in Sydney time (AEDT). Tap a game or Test to open it in Fixtures.</p>
+  <p class="sub">Every BBL|16 game, Australia men's Test day and Sheffield Shield day this week, in Sydney time (AEDT). Tap one to open it in Fixtures.</p>
   <div class="cal st-cal" id="st-cal"></div>
  </section>
  <div class="st-duo">
@@ -345,7 +345,10 @@ button.cg:hover{border-color:var(--gold)}
 .cg-t{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;line-height:1.2;overflow-wrap:anywhere}.cg-t i{width:8px;height:8px;border-radius:50%;flex:none}.cg-t.lost{color:var(--muted);font-weight:600}
 .cg-v{font-size:11px;color:var(--muted);padding-left:14px;line-height:1}
 .cg-ven{font-size:11.5px;color:var(--muted);line-height:1.25}.cg-res{font-size:11.5px;font-weight:800;color:#4ADE80}
-.cg.fin{border-color:var(--gold);cursor:default}.cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
+.cg.fin{border-color:var(--gold);cursor:default}.cg.scg{border-color:rgba(108,172,228,.35);background:linear-gradient(180deg,rgba(108,172,228,.08),transparent 60%),var(--panel)}.cg.scg .cg-top b{color:#BFD9F2}
+.lad td.lclub span.shs{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:130px}.lad td.lclub .shs>span{display:flex;flex-direction:column;line-height:1.1}
+#shd-lad-panel{margin-top:24px}
+.cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
 @media(max-width:760px){
  .cal-head{display:none}.cal{grid-template-columns:1fr;gap:6px}.cd.pad{display:none}
  .cd{min-height:0;flex-direction:row;align-items:flex-start;gap:10px;padding:8px 10px}.cd.off{padding:6px 10px}
@@ -515,6 +518,16 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="ig-panel" id="lad-ig" hidden></div>
  </section>
  <p class="foot">Net run rate: runs scored per over minus runs conceded per over. A team bowled out counts its full 20 overs. No-result games are left out of NRR. The ladder updates as results are added.</p>
+ <section class="panel" id="shd-lad-panel">
+  <h2>Sheffield Shield ladder</h2>
+  <p class="sub" id="shd-lad-sub">The official standings from cricket.com.au. Six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.</p>
+  <div class="lad-wrap"><table class="lad shlad">
+   <caption class="sr">Sheffield Shield 2026-27 ladder</caption>
+   <thead><tr><th scope="col" class="c">#</th><th scope="col">State</th><th scope="col" class="n" title="Played">P</th><th scope="col" class="n" title="Won">W</th><th scope="col" class="n" title="Lost">L</th><th scope="col" class="n" title="Drawn">D</th><th scope="col" class="n hide-sm" title="Batting bonus points">Bat</th><th scope="col" class="n hide-sm" title="Bowling bonus points">Bowl</th><th scope="col" class="n hide-sm" title="Points deducted">Ded</th><th scope="col" class="n pts">Pts</th></tr></thead>
+   <tbody id="shd-lad-body"><tr><td colspan="10" class="nempty">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="lad-key"><span class="lad-sw"></span>Top two play the five-day final from 25 March, hosted by the team on top.</p>
+ </section>
 </section>
 
 <section class="page" id="finals" hidden aria-labelledby="nav-finals">
@@ -694,13 +707,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* home */
 /* season calendar: every game by day, months Dec 2026 and Jan 2027 */
+/* Sheffield Shield 2026-27: fixtures, results and ladder from shield.json (cricket.com.au) */
+const SST={NSW:["New South Wales","#6CACE4"],VIC:["Victoria","#2F6BD8"],QLD:["Queensland","#A8233F"],SA:["South Australia","#E03A3E"],WA:["Western Australia","#F2C230"],TAS:["Tasmania","#1F9A62"]};
+let SHD={m:[],lad:[],url:""},openSh=null;
+const sName=k=>(SST[k]||["TBC"])[0],sCol=k=>(SST[k]||["","#5E6B7D"])[1];
+const sDay=iso=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return iso.slice(0,10)}};
+const sScore=(x,k)=>x.inn.filter(i=>i[0]===k).map(i=>i[1]).join(" & ");
+const sLive=x=>{const n=Date.now();return !x.done&&Date.parse(x.st)<=n&&n<=Date.parse(x.en+"T23:59:59+11:00")};
+/* each Shield match day, keyed by Sydney date */
+const shDays=()=>{const o={};for(const x of SHD.m){const a=sDay(x.st);let t=Date.parse(a+"T00:00:00Z"),n=1;while(n<=x.days){const k=new Date(t).toISOString().slice(0,10);if(k>x.en)break;(o[k]||(o[k]=[])).push({x,n});t+=864e5;n++}}return o};
+const shCg=({x,n})=>{const last=x.done&&(sDay(x.st)===x.en||n===Math.round((Date.parse(x.en)-Date.parse(sDay(x.st)))/864e5)+1);
+ const tm=k=>`<span class="cg-t${x.win?(x.win===k?" won":" lost"):""}"><i style="background:${sCol(k)}"></i>${k||"TBC"}</span>`;
+ return `<button type="button" class="cg scg" data-sh="${x.id}" aria-label="Sheffield Shield ${x.r==="Final"?"final":"round "+x.r}, ${sName(x.h)} v ${sName(x.a)}, day ${n}. Open in Fixtures"><span class="cg-top"><b>Shield · Day ${n}</b>${n===1&&x.h?`<em>${stT(x.st)}</em>`:""}</span>${tm(x.h)}<span class="cg-v">v</span>${tm(x.a)}<span class="cg-ven">${x.r==="Final"?"Final":"Round "+x.r}${x.ven?" · "+esc(x.ven):""}</span>${last&&x.res?`<span class="cg-res">${esc(x.res)}</span>`:""}</button>`};
 {const FIN=[["2027-01-19","The Qualifier","1st v 2nd"],["2027-01-20","The Knockout","3rd v 4th"],["2027-01-23","The Challenger","Qualifier loser v Knockout winner"],["2027-01-26","The Final","Qualifier winner v Challenger winner"]];
- const MONTHS=[[2026,11,"December"],[2027,0,"January"]];
+ const MONTHS=[[2026,9,"October"],[2026,10,"November"],[2026,11,"December"],[2027,0,"January"],[2027,1,"February"],[2027,2,"March"]];
  const key=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
  const byDay={};for(const f of F){const[d,m]=f[1].split("/").map(Number),y=m===12?2026:2027;(byDay[key(y,m-1,d)]||(byDay[key(y,m-1,d)]=[])).push(f)}
  const fin={};for(const x of FIN)fin[x[0]]=x;
  const todayK=(()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return p}catch(e){return ""}})();
- let mi=todayK.startsWith("2027-")?1:0;
+ let mi=Math.max(0,MONTHS.findIndex(x=>todayK.startsWith(`${x[0]}-${String(x[1]+1).padStart(2,"0")}`)));if(!todayK||mi<0)mi=2;
  const tabs=document.getElementById("cal-tabs");
  const gameHtml=f=>{const r=RES[f[0]];const w=r&&r.winner;
   const team=k=>`<span class="cg-t${w?(w===k?" won":" lost"):""}"><i style="background:${T[k].c}"></i>${T[k].s}</span>`;
@@ -710,26 +735,27 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
  window.drawCal=()=>{const[y,m,name]=MONTHS[mi];
   const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
    while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(tdays[k]||(tdays[k]=[])).push({s,m:mt,n});t+=864e5;n++}}
+  const SHDAY=shDays();
   tabs.innerHTML=MONTHS.map((x,i)=>`<button type="button" class="rchip" data-i="${i}" aria-pressed="${i===mi}">${x[2]} ${x[0]}</button>`).join("");
   const first=new Date(Date.UTC(y,m,1)),lead=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
   let html="";for(let i=0;i<lead;i++)html+=`<div class="cd pad" aria-hidden="true"></div>`;
   for(let d=1;d<=days;d++){const k=key(y,m,d),gs=byDay[k]||[],fx=fin[k],dow=DAYS[new Date(Date.UTC(y,m,d)).getUTCDay()];
-   const ts=tdays[k]||[],on=gs.length||fx||ts.length;
-   html+=`<div class="cd${on?" on":" off"}${k<"2026-12-12"||k>"2027-01-26"?" out":""}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${name.slice(0,3)}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
-    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
+   const ts=tdays[k]||[],sh=SHDAY[k]||[],on=gs.length||fx||ts.length||sh.length;
+   html+=`<div class="cd${on?" on":" off"}${!on&&(k<"2026-12-12"||k>"2027-01-26")?" out":""}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${name.slice(0,3)}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
+    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${sh.map(shCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
   document.getElementById("cal-grid").innerHTML=html};
  /* Home: the next 7 days from today (Sydney), every BBL game, Test day and final */
  window.weekCal=()=>{const tK=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return todayK}})();
   const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
    while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(tdays[k]||(tdays[k]=[])).push({s,m:mt,n});t+=864e5;n++}}
-  const t0=Date.parse(tK+"T00:00:00Z");let html="",any=0;
-  for(let i=0;i<7;i++){const dt=new Date(t0+i*864e5),k=dt.toISOString().slice(0,10),d=dt.getUTCDate(),gs=byDay[k]||[],fx=fin[k],ts=tdays[k]||[],on=gs.length||fx||ts.length;if(on)any++;
+  const t0=Date.parse(tK+"T00:00:00Z"),SHDAY=shDays();let html="",any=0;
+  for(let i=0;i<7;i++){const dt=new Date(t0+i*864e5),k=dt.toISOString().slice(0,10),d=dt.getUTCDate(),gs=byDay[k]||[],fx=fin[k],ts=tdays[k]||[],sh=SHDAY[k]||[],on=gs.length||fx||ts.length||sh.length;if(on)any++;
    const lab=i===0?"Today":i===1?"Tomorrow":DAYS[dt.getUTCDay()];
    html+=`<div class="cd${on?" on":" off"}${i===0?" today":""}"><div class="cd-n"><span class="st-dw">${lab}</span><b>${d} ${MON[dt.getUTCMonth()]}</b></div>
-    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span></div>`:""}${on?"":'<span class="st-free">No games</span>'}</div></div>`}
+    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${sh.map(shCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span></div>`:""}${on?"":'<span class="st-free">No games</span>'}</div></div>`}
   return {html,any}};
  tabs.addEventListener("click",e=>{const b=e.target.closest(".rchip");if(!b)return;mi=+b.dataset.i;window.drawCal()});
- document.getElementById("cal-grid").addEventListener("click",e=>{const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
+ document.getElementById("cal-grid").addEventListener("click",e=>{const sb=e.target.closest(".cg.scg[data-sh]");if(sb){window.openShieldFx(sb.dataset.sh);return}const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
 }
 /* open one BBL game in Fixtures, from anywhere on the page */
 window.openGame=m=>{club="ALL";comp="BBL";sel.value="ALL";stF="ALL";for(const c of stc.children)c.setAttribute("aria-pressed",c.dataset.s==="ALL");try{localStorage.setItem("bbl16club","ALL");localStorage.setItem("bbl16comp","BBL")}catch(e){}openRow=m;drawFx();location.hash="fixtures";
@@ -837,10 +863,11 @@ const INTL=[
  {s:"Australia v England",k:"TEST",c:["AUS","ENG"],tag:"150th anniversary Test · March 2027",m:[
   ["150th anniversary Test","2027-03-11T14:00+11:00","2027-03-15","MCG, Melbourne","Day-night"]]}
 ];
-const COMPS=[["BBL","BBL|16"],["TEST","Tests"],["WB","ODIs & T20Is"]];
+const COMPS=[["BBL","BBL|16"],["TEST","Tests"],["WB","ODIs & T20Is"],["SHD","Sheffield Shield"]];
 const FXT={
  BBL:["The regular season","All 40 regular-season games, 10 per club, week by week. Tap a game to see how the last five meetings between those clubs went, plus the result and a match summary once it has been played. Pick a club to see just its games.","Every game","Sydney time (AEDT), Perth games included. Past meetings cover BBL|12 to BBL|15, finals included."],
  TEST:["Australia's Test year","Every men's Test of 2026–27: Bangladesh in the Top End, New Zealand at home over summer, the Border-Gavaskar Trophy in India and the 150th anniversary Test at the MCG.","Every Test","Start times in Sydney time, including the Tests in India. Tap a finished Test for its result and a day-by-day summary, with Instagram graphics and captions for each day."],
+ SHD:["Sheffield Shield 2026-27","The men's first-class competition: ten rounds of four-day games from October to March, then a five-day final between the top two from 25 March. The Shield breaks over the summer of BBL and Tests and returns on 8 February.","Every game","Start times in Sydney time (AEDT), with each state's local start. Scores and results from cricket.com.au."],
  WB:["White-ball internationals","Australia's men's ODIs and T20Is for 2026–27. The England series in November and December is the only white-ball cricket in the published home schedule.","Every game","Start times in Sydney time. Played games are greyed out."]
 };
 let comp="BBL";try{const v=localStorage.getItem("bbl16comp");if(COMPS.some(c=>c[0]===v))comp=v}catch(e){}
@@ -874,6 +901,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
 fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
+fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -889,6 +917,22 @@ const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box
   return `<div class="fxc">${inner}${live?'<span class="ibadge live">On now</span>':'<span class="badge">Next Test</span>'}</div>`}).join("")+"</div>"};
 document.getElementById("home-tests").addEventListener("click",e=>{const b=e.target.closest(".fxc.tst[data-htk]");if(!b)return;const k=b.dataset.htk;homeTest=homeTest===k?null:k;drawHomeTests();const t=[...document.querySelectorAll("#home-tests .fxc[data-htk]")].find(x=>x.dataset.htk===k);if(t)t.focus({preventScroll:true})});
 drawHomeTests();
+const drawShield=()=>{const now=Date.now();let html="",left=0;const ms=SHD.m;
+ if(!ms.length){document.getElementById("fx-body").innerHTML='<p class="nempty">Loading the Shield fixtures…</p>';document.getElementById("fx-count").textContent="";return}
+ const nextR=(ms.find(x=>!x.done)||{}).r,rounds=[];for(const x of ms){let g=rounds[rounds.length-1];if(!g||g.r!==x.r){g={r:x.r,xs:[]};rounds.push(g)}g.xs.push(x)}
+ for(const g of rounds){const a=sDay(g.xs[0].st),b=g.xs.reduce((m,x)=>x.en>m?x.en:m,"");
+  html+=`<h3 class="rh wkh"><span class="wk-n">${g.r==="Final"?"Final":"Round "+g.r}</span>${dLab(isoDay(a))} – ${dLab(isoDay(b))}<span class="wk-c">${g.r===nextR?"Next up":g.xs.every(x=>x.done)?"Played":""}</span></h3><div class="fxg">`;
+  for(const x of g.xs){if(!x.done)left++;const live=sLive(x),op=openSh===x.id;
+   const tm=k=>`<span class="fc-t${x.win?(x.win===k?" won":" lost"):""}"><i style="background:${sCol(k)}"></i><span><small>${k?"&nbsp;":""}</small>${k?sName(k):"To be decided"}</span>${sScore(x,k)?`<em>${esc(sScore(x,k))}</em>`:""}</span>`;
+   html+=`<div class="fxc shc${x.done?" played":""}${op?" open":""}" id="sh-${x.id}"><span class="fc-top"><b>${x.r==="Final"?"Final":"Round "+x.r}</b><span>${dLab(isoDay(sDay(x.st)))} – ${dLab(isoDay(x.en))}${x.h?" · "+stT(x.st):""}</span></span>
+    ${live?'<span class="ibadge live">On now</span>':""}${tm(x.h)}<span class="fc-v">v</span>${tm(x.a)}<span class="fc-ven">${x.ven?esc(x.ven):"Venue to be confirmed: the top team hosts"}</span>
+    ${x.done&&x.res?`<span class="fc-res"><b>${esc(x.res)}</b></span>`:""}</div>`}
+  html+="</div>"}
+ if(SHD.url&&/^https:\/\//.test(SHD.url))html+=`<p class="foot">Scores and results from <a href="${esc(SHD.url)}" target="_blank" rel="noopener">cricket.com.au</a>.</p>`;
+ document.getElementById("fx-body").innerHTML=html;
+ document.getElementById("fx-count").textContent=`${ms.length} games · ${left?left+" still to come":"all played"}`;
+ if(openSh!=null){const el=document.getElementById("sh-"+openSh);if(el)setTimeout(()=>el.scrollIntoView({block:"center",behavior:"smooth"}),80)}};
+window.openShieldFx=id=>{comp="SHD";openSh=+id;try{localStorage.setItem("bbl16comp","SHD")}catch(e){}drawFx();location.hash="fixtures"};
 const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let n=0,left=0,html="";
  for(const s of ss){
   html+=`<h3 class="rh">${s.c.map(k=>`<span class="dot" style="background:${CTRY[k][1]}"></span>`).join("")}${esc(s.s)}</h3><p class="isub">${esc(s.tag)}</p><div class="fxg">`;
@@ -930,7 +974,7 @@ const sumHtml=r=>{const safeU=/^https?:\/\//.test(r.url||"")?r.url:"";
 fetch("results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{RES={};for(const r of (j.results||[]))if(r&&r.m)RES[r.m]=r;drawFx();if(window.drawLadder)window.drawLadder();if(window.drawCal)window.drawCal();if(window.drawTeam)window.drawTeam()}).catch(()=>{});
 const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textContent=t[0];document.getElementById("fx-intro").textContent=t[1];document.getElementById("fx-h").textContent=t[2];document.getElementById("fx-sub").textContent=t[3];
  for(const c of cchips.children)c.setAttribute("aria-pressed",c.dataset.c===comp);
- sel.hidden=comp!=="BBL";stc.style.display=comp!=="BBL"?"none":"";if(comp!=="BBL"){drawIntl();return}
+ sel.hidden=comp!=="BBL";stc.style.display=comp!=="BBL"?"none":"";if(comp==="SHD"){drawShield();return}if(comp!=="BBL"){drawIntl();return}
  const now=Date.now();const all=F.filter(f=>club==="ALL"||f[2]===club||f[3]===club);
  const isDone=f=>!!RES[f[0]]||ko(f)<now;
  const ofx=openRow&&F.find(f=>f[0]===openRow);if(ofx&&isDone(ofx))window.fxShowRes=true;
@@ -1134,6 +1178,11 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  drawClubs();
 }
 
+/* Sheffield Shield ladder from shield.json */
+window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
+ const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
+ b.innerHTML=L.map((x,i)=>`<tr class="${i===1?"cut":""}${i<2?" in":""}"><td class="c pos">${i+1}</td><td class="lclub"><span class="shs"><i style="background:${sCol(x.t)}"></i><span><b>${esc(x.t)}</b><small>${esc(sName(x.t))}</small></span></span></td><td class="n">${x.m}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.d}</td><td class="n hide-sm">${n1(x.bat)}</td><td class="n hide-sm">${n1(x.bowl)}</td><td class="n hide-sm">${x.ded?x.ded:"–"}</td><td class="n pts"><b>${n1(x.pts)}</b></td></tr>`).join("");
+ const done=SHD.m.filter(x=>x.done).length,rd=(SHD.m.filter(x=>x.done).pop()||{}).r;document.getElementById("shd-lad-sub").textContent=`After round ${rd||0} (${done} of 30 games). The official standings from cricket.com.au: six points for a win, one for a draw, plus batting and bowling bonus points from the first 100 overs of each first innings. The top two meet in the final.`};
 /* ladder: worked out from F and RES */
 {const parse=(sc,ov)=>{const[r,w]=String(sc).split("/");const runs=parseInt(r,10)||0,wk=w===undefined?10:parseInt(w,10);let o=String(ov||"20").split(".");let balls=(+o[0]||0)*6+(+o[1]||0);if(wk>=10)balls=120;return{runs,balls}};
  window.drawLadder=()=>{const now=Date.now(),L={};for(const k in T)L[k]={k,p:0,w:0,l:0,nr:0,rf:0,bf:0,ra:0,ba:0,form:[],left:0,next:null};
@@ -1235,6 +1284,7 @@ window.drawCal();
  const setMine=k=>{MYTEAM=k;if(k)TEAM=k;try{if(k)localStorage.setItem("bbl16myteam",k);else localStorage.removeItem("bbl16myteam")}catch(e){}
   try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();if(window.drawLadder)window.drawLadder();drawStart()};
  document.getElementById("start").addEventListener("click",e=>{
+  const sb=e.target.closest(".cg.scg[data-sh]");if(sb){window.openShieldFx(sb.dataset.sh);return}
   const t=e.target.closest(".cg.tcg[data-tk]");if(t){window.openTestFx(t.dataset.tk);return}
   const g=e.target.closest("[data-m]");if(g&&g.closest("#start")){window.openGame(+g.dataset.m);return}
   const p=e.target.closest("[data-mytk]");if(p){setMine(p.dataset.mytk);return}

@@ -1,0 +1,807 @@
+{
+ "updated": "2026-12-20T09:45:00Z",
+ "source": "cricket.com.au",
+ "url": "https://www.cricket.com.au/matches/series/CA:4689/sheffield-shield-2026-27",
+ "matches": [
+  {
+   "id": 40666,
+   "r": "1",
+   "st": "2026-10-06T23:30:00Z",
+   "en": "2026-10-10",
+   "days": 4,
+   "h": "VIC",
+   "a": "SA",
+   "ven": "Junction Oval, Melbourne",
+   "done": true,
+   "res": "South Australia won by an innings and 40 runs",
+   "win": "SA",
+   "inn": [
+    [
+     "VIC",
+     "244"
+    ],
+    [
+     "SA",
+     "508"
+    ],
+    [
+     "VIC",
+     "224"
+    ]
+   ]
+  },
+  {
+   "id": 40668,
+   "r": "1",
+   "st": "2026-10-07T23:30:00Z",
+   "en": "2026-10-11",
+   "days": 4,
+   "h": "NSW",
+   "a": "TAS",
+   "ven": "Cricket Central, Sydney",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "TAS",
+     "245"
+    ],
+    [
+     "NSW",
+     "500/9d"
+    ],
+    [
+     "TAS",
+     "402/5"
+    ]
+   ]
+  },
+  {
+   "id": 40670,
+   "r": "1",
+   "st": "2026-10-08T02:30:00Z",
+   "en": "2026-10-11",
+   "days": 4,
+   "h": "WA",
+   "a": "QLD",
+   "ven": "WACA Ground, Perth",
+   "done": true,
+   "res": "Western Australia won by 2 wickets",
+   "win": "WA",
+   "inn": [
+    [
+     "QLD",
+     "307"
+    ],
+    [
+     "WA",
+     "175"
+    ],
+    [
+     "QLD",
+     "68"
+    ],
+    [
+     "WA",
+     "201/8"
+    ]
+   ]
+  },
+  {
+   "id": 40674,
+   "r": "2",
+   "st": "2026-10-18T23:30:00Z",
+   "en": "2026-10-22",
+   "days": 4,
+   "h": "TAS",
+   "a": "VIC",
+   "ven": "Bellerive Oval, Hobart",
+   "done": true,
+   "res": "Tasmania won by 4 runs",
+   "win": "TAS",
+   "inn": [
+    [
+     "TAS",
+     "241"
+    ],
+    [
+     "VIC",
+     "207"
+    ],
+    [
+     "TAS",
+     "236"
+    ],
+    [
+     "VIC",
+     "266"
+    ]
+   ]
+  },
+  {
+   "id": 40676,
+   "r": "2",
+   "st": "2026-10-19T00:00:00Z",
+   "en": "2026-10-21",
+   "days": 4,
+   "h": "SA",
+   "a": "QLD",
+   "ven": "Adelaide Oval, Adelaide",
+   "done": true,
+   "res": "Queensland won by 6 wickets",
+   "win": "QLD",
+   "inn": [
+    [
+     "SA",
+     "203"
+    ],
+    [
+     "QLD",
+     "238"
+    ],
+    [
+     "SA",
+     "145"
+    ],
+    [
+     "QLD",
+     "114/4"
+    ]
+   ]
+  },
+  {
+   "id": 40678,
+   "r": "2",
+   "st": "2026-10-19T02:30:00Z",
+   "en": "2026-10-22",
+   "days": 4,
+   "h": "WA",
+   "a": "NSW",
+   "ven": "WACA Ground, Perth",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "NSW",
+     "440/6d"
+    ],
+    [
+     "WA",
+     "339"
+    ],
+    [
+     "NSW",
+     "262/5d"
+    ],
+    [
+     "WA",
+     "244/9"
+    ]
+   ]
+  },
+  {
+   "id": 40680,
+   "r": "3",
+   "st": "2026-10-28T00:00:00Z",
+   "en": "2026-10-31",
+   "days": 4,
+   "h": "SA",
+   "a": "WA",
+   "ven": "Adelaide Oval, Adelaide",
+   "done": true,
+   "res": "Western Australia won by 105 runs",
+   "win": "WA",
+   "inn": [
+    [
+     "WA",
+     "406/5d"
+    ],
+    [
+     "SA",
+     "154"
+    ],
+    [
+     "WA",
+     "169"
+    ],
+    [
+     "SA",
+     "316"
+    ]
+   ]
+  },
+  {
+   "id": 40682,
+   "r": "3",
+   "st": "2026-10-29T23:30:00Z",
+   "en": "2026-11-01",
+   "days": 4,
+   "h": "TAS",
+   "a": "NSW",
+   "ven": "Bellerive Oval, Hobart",
+   "done": true,
+   "res": "Tasmania won by an innings and 81 runs",
+   "win": "TAS",
+   "inn": [
+    [
+     "TAS",
+     "427"
+    ],
+    [
+     "NSW",
+     "202"
+    ],
+    [
+     "NSW",
+     "144"
+    ]
+   ]
+  },
+  {
+   "id": 40684,
+   "r": "3",
+   "st": "2026-10-31T00:00:00Z",
+   "en": "2026-11-03",
+   "days": 4,
+   "h": "QLD",
+   "a": "VIC",
+   "ven": "The Gabba, Brisbane",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "VIC",
+     "307"
+    ],
+    [
+     "QLD",
+     "280"
+    ],
+    [
+     "VIC",
+     "173"
+    ],
+    [
+     "QLD",
+     "75/3"
+    ]
+   ]
+  },
+  {
+   "id": 40686,
+   "r": "4",
+   "st": "2026-11-10T23:30:00Z",
+   "en": "2026-11-14",
+   "days": 4,
+   "h": "NSW",
+   "a": "SA",
+   "ven": "Cricket Central, Sydney",
+   "done": true,
+   "res": "New South Wales won by 98 runs",
+   "win": "NSW",
+   "inn": [
+    [
+     "NSW",
+     "204"
+    ],
+    [
+     "SA",
+     "325"
+    ],
+    [
+     "NSW",
+     "410"
+    ],
+    [
+     "SA",
+     "191"
+    ]
+   ]
+  },
+  {
+   "id": 40689,
+   "r": "4",
+   "st": "2026-11-10T23:30:00Z",
+   "en": "2026-11-14",
+   "days": 4,
+   "h": "VIC",
+   "a": "WA",
+   "ven": "MCG, Melbourne",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "VIC",
+     "402/5d"
+    ],
+    [
+     "WA",
+     "424"
+    ],
+    [
+     "VIC",
+     "109/1d"
+    ]
+   ]
+  },
+  {
+   "id": 40690,
+   "r": "4",
+   "st": "2026-11-11T00:00:00Z",
+   "en": "2026-11-13",
+   "days": 4,
+   "h": "QLD",
+   "a": "TAS",
+   "ven": "The Gabba, Brisbane",
+   "done": true,
+   "res": "Queensland won by 10 wickets",
+   "win": "QLD",
+   "inn": [
+    [
+     "QLD",
+     "348"
+    ],
+    [
+     "TAS",
+     "133"
+    ],
+    [
+     "TAS",
+     "233"
+    ],
+    [
+     "QLD",
+     "19/0"
+    ]
+   ]
+  },
+  {
+   "id": 40691,
+   "r": "5",
+   "st": "2026-11-21T23:30:00Z",
+   "en": "2026-11-25",
+   "days": 4,
+   "h": "NSW",
+   "a": "QLD",
+   "ven": "SCG, Sydney",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "QLD",
+     "278"
+    ],
+    [
+     "NSW",
+     "303"
+    ],
+    [
+     "QLD",
+     "311/6d"
+    ],
+    [
+     "NSW",
+     "152/8"
+    ]
+   ]
+  },
+  {
+   "id": 40692,
+   "r": "5",
+   "st": "2026-11-23T02:30:00Z",
+   "en": "2026-11-26",
+   "days": 4,
+   "h": "WA",
+   "a": "TAS",
+   "ven": "Perth Stadium, Perth",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "TAS",
+     "342"
+    ],
+    [
+     "WA",
+     "439"
+    ],
+    [
+     "TAS",
+     "238"
+    ],
+    [
+     "WA",
+     "137/6"
+    ]
+   ]
+  },
+  {
+   "id": 40693,
+   "r": "5",
+   "st": "2026-11-24T00:00:00Z",
+   "en": "2026-11-27",
+   "days": 4,
+   "h": "SA",
+   "a": "VIC",
+   "ven": "Adelaide Oval, Adelaide",
+   "done": true,
+   "res": "Match drawn",
+   "win": "",
+   "inn": [
+    [
+     "SA",
+     "287"
+    ],
+    [
+     "VIC",
+     "417"
+    ],
+    [
+     "SA",
+     "277"
+    ],
+    [
+     "VIC",
+     "102/7"
+    ]
+   ]
+  },
+  {
+   "id": 40696,
+   "r": "6",
+   "st": "2026-12-02T23:30:00Z",
+   "en": "2026-12-06",
+   "days": 4,
+   "h": "NSW",
+   "a": "WA",
+   "ven": "SCG, Sydney",
+   "done": true,
+   "res": "Western Australia won by 9 wickets",
+   "win": "WA",
+   "inn": [
+    [
+     "NSW",
+     "405"
+    ],
+    [
+     "WA",
+     "451"
+    ],
+    [
+     "NSW",
+     "136"
+    ],
+    [
+     "WA",
+     "91/1"
+    ]
+   ]
+  },
+  {
+   "id": 40698,
+   "r": "6",
+   "st": "2026-12-02T23:30:00Z",
+   "en": "2026-12-05",
+   "days": 4,
+   "h": "VIC",
+   "a": "QLD",
+   "ven": "MCG, Melbourne",
+   "done": true,
+   "res": "Victoria won by an innings and 118 runs",
+   "win": "VIC",
+   "inn": [
+    [
+     "VIC",
+     "379"
+    ],
+    [
+     "QLD",
+     "135"
+    ],
+    [
+     "QLD",
+     "126"
+    ]
+   ]
+  },
+  {
+   "id": 40700,
+   "r": "6",
+   "st": "2026-12-03T00:00:00Z",
+   "en": "2026-12-06",
+   "days": 4,
+   "h": "SA",
+   "a": "TAS",
+   "ven": "Adelaide Oval, Adelaide",
+   "done": true,
+   "res": "South Australia won by 139 runs",
+   "win": "SA",
+   "inn": [
+    [
+     "SA",
+     "277"
+    ],
+    [
+     "TAS",
+     "221"
+    ],
+    [
+     "SA",
+     "256"
+    ],
+    [
+     "TAS",
+     "173"
+    ]
+   ]
+  },
+  {
+   "id": 40702,
+   "r": "7",
+   "st": "2027-02-08T03:30:00Z",
+   "en": "2027-02-11",
+   "days": 4,
+   "h": "VIC",
+   "a": "TAS",
+   "ven": "MCG, Melbourne",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40706,
+   "r": "7",
+   "st": "2027-02-08T03:30:00Z",
+   "en": "2027-02-11",
+   "days": 4,
+   "h": "SA",
+   "a": "NSW",
+   "ven": "Adelaide Oval, Adelaide",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40704,
+   "r": "7",
+   "st": "2027-02-08T04:00:00Z",
+   "en": "2027-02-11",
+   "days": 4,
+   "h": "QLD",
+   "a": "WA",
+   "ven": "The Gabba, Brisbane",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40707,
+   "r": "8",
+   "st": "2027-02-19T23:30:00Z",
+   "en": "2027-02-23",
+   "days": 4,
+   "h": "NSW",
+   "a": "VIC",
+   "ven": "SCG, Sydney",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40708,
+   "r": "8",
+   "st": "2027-02-19T23:30:00Z",
+   "en": "2027-02-23",
+   "days": 4,
+   "h": "TAS",
+   "a": "QLD",
+   "ven": "Bellerive Oval, Hobart",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40709,
+   "r": "8",
+   "st": "2027-02-20T02:30:00Z",
+   "en": "2027-02-23",
+   "days": 4,
+   "h": "WA",
+   "a": "SA",
+   "ven": "WACA Ground, Perth",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40710,
+   "r": "9",
+   "st": "2027-03-01T23:30:00Z",
+   "en": "2027-03-05",
+   "days": 4,
+   "h": "TAS",
+   "a": "SA",
+   "ven": "Bellerive Oval, Hobart",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40711,
+   "r": "9",
+   "st": "2027-03-02T00:00:00Z",
+   "en": "2027-03-05",
+   "days": 4,
+   "h": "QLD",
+   "a": "NSW",
+   "ven": "Allan Border Field, Brisbane",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40712,
+   "r": "9",
+   "st": "2027-03-02T02:30:00Z",
+   "en": "2027-03-05",
+   "days": 4,
+   "h": "WA",
+   "a": "VIC",
+   "ven": "WACA Ground, Perth",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40713,
+   "r": "10",
+   "st": "2027-03-13T23:30:00Z",
+   "en": "2027-03-17",
+   "days": 4,
+   "h": "TAS",
+   "a": "WA",
+   "ven": "Bellerive Oval, Hobart",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40714,
+   "r": "10",
+   "st": "2027-03-13T23:30:00Z",
+   "en": "2027-03-17",
+   "days": 4,
+   "h": "VIC",
+   "a": "NSW",
+   "ven": "Junction Oval, Melbourne",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40715,
+   "r": "10",
+   "st": "2027-03-14T00:00:00Z",
+   "en": "2027-03-17",
+   "days": 4,
+   "h": "QLD",
+   "a": "SA",
+   "ven": "Allan Border Field, Brisbane",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  },
+  {
+   "id": 40716,
+   "r": "Final",
+   "st": "2027-03-25T00:00:00Z",
+   "en": "2027-03-29",
+   "days": 5,
+   "h": "",
+   "a": "",
+   "ven": "",
+   "done": false,
+   "res": "",
+   "win": "",
+   "inn": []
+  }
+ ],
+ "ladder": [
+  {
+   "t": "WA",
+   "m": 6,
+   "w": 3,
+   "l": 0,
+   "tie": 0,
+   "d": 3,
+   "nr": 0,
+   "ded": 0,
+   "bat": 4.95,
+   "bowl": 4.4,
+   "pts": 30.35
+  },
+  {
+   "t": "TAS",
+   "m": 6,
+   "w": 2,
+   "l": 2,
+   "tie": 0,
+   "d": 2,
+   "nr": 0,
+   "ded": 0,
+   "bat": 3.38,
+   "bowl": 5.1,
+   "pts": 22.48
+  },
+  {
+   "t": "SA",
+   "m": 6,
+   "w": 2,
+   "l": 3,
+   "tie": 0,
+   "d": 1,
+   "nr": 0,
+   "ded": 0,
+   "bat": 4.31,
+   "bowl": 4.8,
+   "pts": 22.11
+  },
+  {
+   "t": "QLD",
+   "m": 6,
+   "w": 2,
+   "l": 2,
+   "tie": 0,
+   "d": 2,
+   "nr": 0,
+   "ded": -1,
+   "bat": 3.69,
+   "bowl": 5.2,
+   "pts": 21.89
+  },
+  {
+   "t": "NSW",
+   "m": 6,
+   "w": 1,
+   "l": 2,
+   "tie": 0,
+   "d": 3,
+   "nr": 0,
+   "ded": 0,
+   "bat": 7.72,
+   "bowl": 4.8,
+   "pts": 21.52
+  },
+  {
+   "t": "VIC",
+   "m": 6,
+   "w": 1,
+   "l": 2,
+   "tie": 0,
+   "d": 3,
+   "nr": 0,
+   "ded": 0,
+   "bat": 4.06,
+   "bowl": 4.9,
+   "pts": 17.96
+  }
+ ]
+}

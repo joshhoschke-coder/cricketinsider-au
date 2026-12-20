@@ -166,11 +166,13 @@ body { top: 0 !important; }
   <p class="sub">Australia's men's Tests: the one on now and the next two. Tap a Test for its day-by-day summary.</p>
   <div class="st-grid" id="st-tlist"></div>
  </section>
+ <div class="st-duo">
  <section class="panel st-team" id="st-team"></section>
- <section class="panel" id="st-news">
+ <section class="panel st-newsp" id="st-news">
   <div class="st-h"><h2 id="st-news-h">Latest news</h2><a class="st-more" href="#news">All news →</a></div>
   <ul class="tnews" id="st-nlist"><li class="nempty">Loading stories…</li></ul>
  </section>
+ </div>
 </section>
 
 <style>
@@ -200,6 +202,21 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .st-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:12px 0 0}.st-meta b{color:var(--fg);font-weight:700}
 .st-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .st-grid .fxc .badge,.st-grid .fxc .ibadge{align-self:flex-start;margin-left:0}
+.st-duo{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:900px){.st-duo{grid-template-columns:1fr 1fr}}
+.st-duo .panel{padding:clamp(12px,2vw,16px)}
+.st-duo h2{font-size:18px}
+.st-team .st-top{margin-bottom:8px;gap:8px}.st-team .st-top b{font-size:clamp(17px,3.4vw,20px)}.st-team .st-top small{font-size:10.5px}
+.st-team .st-stats{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.st-team .st-stat{padding:6px 8px;border-radius:10px;gap:2px}.st-team .st-stat b{font-size:16px}.st-team .st-stat span{font-size:11.5px}.st-team .st-stat .l{font-size:10px}
+.st-team .st-form{min-height:22px;gap:3px}
+.st-team .st-cols{grid-template-columns:1fr 1fr;gap:6px}
+.st-team .st-box{padding:7px 10px;border-radius:10px;gap:2px}.st-team .st-box b{font-size:14px}.st-team .st-box span{font-size:12px}.st-team .st-box .l{font-size:10px}
+.st-team .st-meta{font-size:12px;gap:4px 12px;margin-top:8px;align-items:center}.st-team .st-meta .nmore{min-height:32px;padding:5px 12px;font-size:12.5px}
+.st-team .sub{font-size:13px;margin-bottom:8px}
+.st-team .st-pick{grid-template-columns:repeat(4,1fr);gap:6px}.st-team .st-pick .tbtn{min-height:40px;padding:6px 8px;border-radius:10px;gap:6px}.st-team .st-pick .tbtn span{font-size:13px}.st-team .st-pick .tbtn small{font-size:9px}
+@media(max-width:600px){.st-team .st-pick{grid-template-columns:repeat(2,1fr)}}
+.st-newsp .tnews{gap:6px}.st-newsp .tn-item{padding:7px 10px;border-radius:10px}.st-newsp .tn-h{font-size:13.5px}.st-newsp .smeta{font-size:10px}
 </style>
 
 <section class="page" id="home" hidden aria-labelledby="nav-home">
@@ -1223,7 +1240,7 @@ window.drawCal();
   if(!sLoaded)return;
   let rows=k?SNEWS.filter(st=>(st.teams||[]).includes(T[k].s)):[];
   if(k&&rows.length){nh.textContent=T[k].s+" news";}else{nh.textContent="Latest news";rows=SNEWS.filter(st=>!st.league||st.league==="BBL"||st.league==="Test");}
-  nl.innerHTML=rows.length?rows.slice(0,5).map(newsLi).join(""):'<li class="nempty">No stories yet.</li>';
+  nl.innerHTML=rows.length?rows.slice(0,4).map(st=>newsLi({...st,summary:""})).join(""):'<li class="nempty">No stories yet.</li>';
   if(k&&!SNEWS.some(st=>(st.teams||[]).includes(T[k].s)))nl.insertAdjacentHTML("afterbegin",`<li class="nempty">No ${esc(T[k].s)} stories yet, so here's the latest.</li>`)};
  const setMine=k=>{MYTEAM=k;if(k)TEAM=k;try{if(k)localStorage.setItem("bbl16myteam",k);else localStorage.removeItem("bbl16myteam")}catch(e){}
   try{drawFav()}catch(e){}if(window.drawTeam)window.drawTeam();if(window.drawLadder)window.drawLadder();drawStart()};

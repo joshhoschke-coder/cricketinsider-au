@@ -90,16 +90,11 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 </style>
 <main>
 <section class="page" id="start" aria-labelledby="nav-start">
- <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">The next BBL|16 games, Australia's next Tests and your team, all in one place.</p></div>
- <section class="panel" id="st-bbl">
-  <div class="st-h"><h2>Next BBL games</h2><a class="st-more" href="#fixtures">All fixtures →</a></div>
-  <p class="sub">Sydney time (AEDT). Tap a game for its form and recent meetings.</p>
-  <div class="st-grid" id="st-games"></div>
- </section>
- <section class="panel" id="st-tests">
-  <div class="st-h"><h2>Tests</h2><a class="st-more" href="#fixtures" id="st-tests-all">All Tests →</a></div>
-  <p class="sub">Australia's men's Tests: the one on now and the next two. Tap a Test for its day-by-day summary.</p>
-  <div class="st-grid" id="st-tlist"></div>
+ <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">This week's BBL|16 games and Tests, your team and the latest news, all in one place.</p></div>
+ <section class="panel" id="st-week">
+  <div class="st-h"><h2>Next 7 days</h2><a class="st-more" href="#fixtures">All fixtures →</a></div>
+  <p class="sub">Every BBL|16 game and Australia men's Test day this week, in Sydney time (AEDT). Tap a game or Test to open it in Fixtures.</p>
+  <div class="cal st-cal" id="st-cal"></div>
  </section>
  <div class="st-duo">
  <section class="panel st-team" id="st-team"></section>
@@ -137,6 +132,10 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .st-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:12px 0 0}.st-meta b{color:var(--fg);font-weight:700}
 .st-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .st-grid .fxc .badge,.st-grid .fxc .ibadge{align-self:flex-start;margin-left:0}
+.st-cal .cd{min-height:120px}.st-cal .cd-n{flex-direction:column;align-items:flex-start;gap:0}
+.st-dw{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}.st-cal .cd-n b{font-size:14px}
+.st-free{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.st-cal .cd{min-height:0}.st-cal .cd.off{display:none}.st-cal .cd-n{flex-direction:column;align-items:flex-start;gap:2px}.st-cal .cd-n b{display:block!important;font-size:13px;white-space:nowrap}}
 .st-duo{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
 @media(min-width:900px){.st-duo{grid-template-columns:1fr 1fr}}
 .st-duo .panel{padding:clamp(12px,2vw,16px)}
@@ -673,6 +672,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
    html+=`<div class="cd${on?" on":" off"}${k<"2026-12-12"||k>"2027-01-26"?" out":""}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${name.slice(0,3)}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
     <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
   document.getElementById("cal-grid").innerHTML=html};
+ /* Home: the next 7 days from today (Sydney), every BBL game, Test day and final */
+ window.weekCal=()=>{const tK=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return todayK}})();
+  const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
+   while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(tdays[k]||(tdays[k]=[])).push({s,m:mt,n});t+=864e5;n++}}
+  const t0=Date.parse(tK+"T00:00:00Z");let html="",any=0;
+  for(let i=0;i<7;i++){const dt=new Date(t0+i*864e5),k=dt.toISOString().slice(0,10),d=dt.getUTCDate(),gs=byDay[k]||[],fx=fin[k],ts=tdays[k]||[],on=gs.length||fx||ts.length;if(on)any++;
+   const lab=i===0?"Today":i===1?"Tomorrow":DAYS[dt.getUTCDay()];
+   html+=`<div class="cd${on?" on":" off"}${i===0?" today":""}"><div class="cd-n"><span class="st-dw">${lab}</span><b>${d} ${MON[dt.getUTCMonth()]}</b></div>
+    <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span></div>`:""}${on?"":'<span class="st-free">No games</span>'}</div></div>`}
+  return {html,any}};
  tabs.addEventListener("click",e=>{const b=e.target.closest(".rchip");if(!b)return;mi=+b.dataset.i;window.drawCal()});
  document.getElementById("cal-grid").addEventListener("click",e=>{const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
 }
@@ -1129,12 +1138,8 @@ window.drawCal();
  const tCard=(x,lab)=>{const {s,m,k,td}=x;const teams=s.c.map(c=>{const sc=td&&((td.final||[]).find(i=>i[0]===c)||[])[1];return `<span class="fc-t"><i style="background:${CTRY[c][1]}"></i><span><small>&nbsp;</small>${cName(c)}</span>${sc?`<em>${esc(sc)}</em>`:""}</span>`}).join('<span class="fc-v">v</span>');
   return `<button type="button" class="fxc" data-stk="${esc(k)}" aria-label="${esc(s.s)}, ${esc(m[0])}. Open in Fixtures"><span class="fc-top"><b>${esc(s.s.replace(/^Australia v /,"v "))} · ${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>${lab}${td&&td.result?`<span class="fc-res"><b>${esc(td.result)}</b></span>`:""}<span class="fc-go">${td?"Day-by-day summary":"Test details"}</span></button>`};
  const drawStart=window.drawStart=()=>{const now=Date.now();
-  /* next 3 BBL games */
-  const up=F.filter(f=>ko(f)>now&&!RES[f[0]]).slice(0,3);
-  document.getElementById("st-games").innerHTML=up.length?up.map((f,i)=>fxCard(f).replace('class="fx"',`class="fx${i===0?" nxt":""}"`)).join(""):'<p class="st-none">The regular season is done. Finals run from 19 to 26 January.</p>';
-  /* Tests */
-  const {live,nxt}=testList();
-  document.getElementById("st-tlist").innerHTML=live.map(x=>tCard(x,'<span class="ibadge live">On now</span>')).concat(nxt.map((x,i)=>tCard(x,`<span class="badge">${i===0?"Next Test":"Coming up"}</span>`))).join("")||'<p class="st-none">No more Tests scheduled this summer.</p>';
+  /* next 7 days */
+  if(window.weekCal){const w=window.weekCal();document.getElementById("st-cal").innerHTML=w.html+(w.any?"":'<p class="st-none">No games in the next 7 days.</p>')}
   /* my team */
   const box=document.getElementById("st-team"),k=MYTEAM;
   if(!k){box.style.removeProperty("--tc");const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
@@ -1166,12 +1171,11 @@ window.drawCal();
  const setMine=k=>{MYTEAM=k;if(k)TEAM=k;try{if(k)localStorage.setItem("bbl16myteam",k);else localStorage.removeItem("bbl16myteam")}catch(e){}
   try{drawFav()}catch(e){}if(window.drawTeam)window.drawTeam();if(window.drawLadder)window.drawLadder();drawStart()};
  document.getElementById("start").addEventListener("click",e=>{
+  const t=e.target.closest(".cg.tcg[data-tk]");if(t){window.openTestFx(t.dataset.tk);return}
   const g=e.target.closest("[data-m]");if(g&&g.closest("#start")){window.openGame(+g.dataset.m);return}
-  const t=e.target.closest("[data-stk]");if(t){window.openTestFx(t.dataset.stk);return}
   const p=e.target.closest("[data-mytk]");if(p){setMine(p.dataset.mytk);return}
   if(e.target.closest("#st-change")){setMine(null);return}
   if(e.target.closest("#st-club")){TEAM=MYTEAM;try{drawFav()}catch(e){}if(window.drawTeam)window.drawTeam()}});
- document.getElementById("st-tests-all").addEventListener("click",e=>{const {live,nxt}=testList(),x=live[0]||nxt[0];if(x){e.preventDefault();window.openTestFx(x.k)}});
  document.getElementById("fav-btn").addEventListener("click",()=>drawStart());
  for(const fn of ["drawLadder","drawCal"]){const o=window[fn];if(typeof o==="function")window[fn]=function(){const r=o.apply(this,arguments);try{drawStart()}catch(e){}return r}}
  fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SNEWS=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));sLoaded=true;drawStart()}).catch(()=>{document.getElementById("st-nlist").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});

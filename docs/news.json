@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-20T09:08:06Z",
+ "updated": "2026-12-20T11:13:14Z",
  "stories": [
+  {
+   "id": "c92",
+   "headline": "Melbourne Stars v Brisbane Heat: match preview",
+   "url": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-20",
+   "date_exact": "no",
+   "teams": [
+    "Stars",
+    "Heat"
+   ],
+   "summary": "cricket.com.au's preview of Match 8, the Stars hosting the Heat at Junction Oval on 21 December, covering team news, the venue and how to watch.",
+   "league": "BBL"
+  },
   {
    "id": "o4",
    "headline": "Hurricanes cop double injury blow in loss to Heat",
@@ -801,20 +815,6 @@
     "Renegades"
    ],
    "summary": "With a sale of the club looming, Will Sutherland's Renegades are taking cues from their WBBL side's strong season as they chase a deep BBL|16 run. New coach Luke Ronchi says the men's list gives the club plenty to be excited about.",
-   "league": "BBL"
-  },
-  {
-   "id": "c38",
-   "headline": "'Exciting prospect': BBL embraces big India opportunity",
-   "url": "https://www.cricket.com.au/news/4621376/melbourne-renegades-perth-scorchers-chennai-game-bbl-16-privatisation-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-10",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Renegades"
-   ],
-   "summary": "The Scorchers and Renegades have arrived in Chennai for Saturday's historic season opener, keen to win over Indian fans while both clubs are caught up in privatisation talks. Renegades coach Luke Ronchi called the game an exciting prospect.",
    "league": "BBL"
   },
   {

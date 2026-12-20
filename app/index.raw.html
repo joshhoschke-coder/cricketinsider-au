@@ -21,7 +21,7 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,syst
 html{background:var(--bg)}body{background:transparent;position:relative}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 335 358%22%3E%3Cpath d=%22M222 0H266L30 325L0 304Z%22 fill=%22%23F5B800%22/%3E%3Cpath d=%22M290 0H335L75 358L46 338Z%22 fill=%22%2312804A%22/%3E%3C/svg%3E") no-repeat right 0 top 0/clamp(80px,11vw,150px) auto,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 580 740%22%3E%3Cpath d=%22M290 0L580 86V358C580 540 450 670 290 740C130 670 0 540 0 358V86Z%22 fill=%22%23FFFFFF%22 fill-opacity=%220.05%22/%3E%3C/svg%3E") no-repeat right -8vw center/min(760px,70vw) auto,radial-gradient(60vw 55vh at 92% 6%,rgba(245,184,0,.16) 0%,rgba(10,26,47,0) 100%),linear-gradient(180deg,rgba(18,128,74,0) 45%,rgba(18,128,74,.30) 100%),var(--bg)}
 @media(max-width:1023px){body::before{background-position:right 0 top 0,right -90px top 380px,0 0,0 0;background-size:clamp(80px,11vw,150px) auto,520px auto,auto,auto}}
-body::after{content:"";position:fixed;left:0;top:22vh;width:clamp(5px,.9vw,10px);height:56vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#F5B800 0 50%,#12804A 50% 100%)}
+body::after{content:"";position:fixed;left:0;top:22vh;width:clamp(5px,.9vw,10px);height:56vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--bar1,#F5B800) 0 50%,var(--bar2,#12804A) 50% 100%)}
 button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .app{max-width:1100px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;gap:24px;padding:clamp(14px,3vw,32px) clamp(14px,3vw,32px) 0}
 h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:center;gap:10px}
@@ -115,11 +115,17 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
   <div class="cal st-cal" id="st-cal"></div>
  </section>
  <div class="st-duo">
-  <section class="panel st-newsp" id="st-news">
-   <div class="st-h"><h2 id="st-news-h">Latest news</h2><a class="st-more" href="#news">All news →</a></div>
-   <ul class="tnews" id="st-nlist"><li class="nempty">Loading stories…</li></ul>
-  </section>
-  <section class="panel st-moves" id="st-moves"></section>
+  <div class="st-col">
+   <section class="panel st-newsp" id="st-news">
+    <div class="st-h"><h2 id="st-news-h">BBL news</h2><a class="st-more" href="#news">All news →</a></div>
+    <ul class="tnews" id="st-nlist"><li class="nempty">Loading stories…</li></ul>
+   </section>
+   <section class="panel st-newsp" id="st-shnews">
+    <div class="st-h"><h2 id="st-shnews-h">Shield news</h2><a class="st-more" href="#news">All news →</a></div>
+    <ul class="tnews" id="st-shlist"><li class="nempty">Loading stories…</li></ul>
+   </section>
+  </div>
+  <section class="panel st-team" id="st-shteam"></section>
  </div>
 </section>
 <dialog class="pp" id="player-pop" aria-labelledby="pp-name"><div class="pp-box" id="pp-box"></div></dialog>
@@ -183,6 +189,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .pp-tiles div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
 .pp-tiles b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.pp-tiles span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .pp-note{margin:0;color:var(--muted);font-size:14px}.pp-src{margin:0;font-size:11.5px;color:var(--muted)}
+.st-col{display:flex;flex-direction:column;gap:24px;min-width:0}
 .st-duo{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
 @media(min-width:900px){.st-duo{grid-template-columns:1fr 1fr}}
 .st-duo .panel{padding:clamp(12px,2vw,16px)}
@@ -1409,23 +1416,22 @@ window.drawCal();
      ${last?`<button type="button" class="st-box" data-shg="${last.id}"><span class="l">Last result · Round ${last.r}</span><b>${lres(last)} ${last.h===sk?"v":"@"} ${sName(op(last))}</b><span>${esc(last.res)}</span></button>`:`<div class="st-box"><span class="l">Last result</span><b>Yet to play</b></div>`}
     </div>
     <p class="st-meta"><span>The Shield returns on <b>8 February</b></span><button type="button" class="nmore" id="st-shchange" style="margin:0 0 0 auto">Change state</button></p>`;}
-  box.innerHTML=`<h2>My Teams</h2><p class="sub">Your BBL|16 club and Sheffield Shield state, saved on this device.</p><div class="st-part" style="--tc:${k?T[k].c:"var(--gold)"}">${bbl}</div><div class="st-part" style="--tc:${sk?sCol(sk):"var(--gold)"}">${shd}</div>`;
-  /* ins and outs */
-  const mv=document.getElementById("st-moves");
-  if(k&&SG[k]){const c=SG[k],KEY={};for(const x in T)KEY[T[x].n]=x;const fr=f=>{const x=KEY[f];return x?T[x].s:esc(f)};
-   mv.innerHTML=`<div class="st-h"><h2>${esc(T[k].s)} ins &amp; outs</h2><a class="st-more" href="#clubs" id="st-mv-club">Club page →</a></div><p class="sub">${c.ins.length} in · ${c.outs.length} out since BBL|15.</p>
-    <div class="sg-cols"><div class="in"><h4>In · ${c.ins.length}</h4><ul>${c.ins.map(i=>`<li><b>${esc(i[0])}</b>${i[3]?' <span class="tg os">OS</span>':""}<small>${i[1]==="New contract"?"New contract":"From "+fr(i[1])}</small></li>`).join("")||"<li>None</li>"}</ul></div>
-    <div class="out"><h4>Out · ${c.outs.length}</h4><ul>${c.outs.map(o=>`<li><b>${esc(o[0])}</b>${o[1]?`<small>${o[1]==="Retired"?"Retired":"To "+fr(o[1])}</small>`:""}</li>`).join("")||"<li>None</li>"}</ul></div></div>`}
-  else{const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
-   mv.innerHTML=`<div class="st-h"><h2>Ins &amp; outs</h2><a class="st-more" href="#signings">All signings →</a></div><p class="sub">Each club's player moves since BBL|15. Pick your team above to see its list here.</p>
-    <div class="st-mv-all">${ORD.filter(x=>SG[x]).map(x=>`<button type="button" data-mvt="${x}" style="--c:${T[x].c}"><b>${T[x].s}</b><span>${SG[x].ins.length} in · ${SG[x].outs.length} out</span></button>`).join("")}</div>`}
+  box.innerHTML=`<h2>My BBL team</h2><div class="st-part" style="--tc:${k?T[k].c:"var(--gold)"}">${bbl}</div>`;
+  {const r=document.documentElement.style;if(k)r.setProperty("--bar1",T[k].c);else r.removeProperty("--bar1");if(sk)r.setProperty("--bar2",sCol(sk));else r.removeProperty("--bar2")}
+  document.getElementById("st-shteam").innerHTML=`<h2>My Shield team</h2><div class="st-part" style="--tc:${sk?sCol(sk):"var(--gold)"}">${shd}</div>`;
   /* news */
   const nh=document.getElementById("st-news-h"),nl=document.getElementById("st-nlist");
   if(!sLoaded)return;
   let rows=k?SNEWS.filter(st=>(st.teams||[]).includes(T[k].s)):[];
-  if(k&&rows.length){nh.textContent=T[k].s+" news";}else{nh.textContent="Latest news";rows=SNEWS.filter(st=>!st.league||st.league==="BBL"||st.league==="Test");}
+  if(k&&rows.length){nh.textContent=T[k].s+" news";}else{nh.textContent="BBL news";rows=SNEWS.filter(st=>!st.league||st.league==="BBL"||st.league==="Test");}
   nl.innerHTML=rows.length?rows.slice(0,4).map(st=>newsLi({...st,summary:""})).join(""):'<li class="nempty">No stories yet.</li>';
-  if(k&&!SNEWS.some(st=>(st.teams||[]).includes(T[k].s)))nl.insertAdjacentHTML("afterbegin",`<li class="nempty">No ${esc(T[k].s)} stories yet, so here's the latest.</li>`)};
+  if(k&&!SNEWS.some(st=>(st.teams||[]).includes(T[k].s)))nl.insertAdjacentHTML("afterbegin",`<li class="nempty">No ${esc(T[k].s)} stories yet, so here's the latest.</li>`);
+  /* Shield news: your state's stories first */
+  const sh=SNEWS.filter(st=>st.league==="Shield"),shh=document.getElementById("st-shnews-h"),shl=document.getElementById("st-shlist"),sk2=MYSH;
+  const mineS=sk2?sh.filter(st=>(st.states||[]).includes(sk2)):[];
+  shh.textContent=sk2&&mineS.length?sName(sk2)+" Shield news":"Shield news";
+  const showS=(mineS.length?mineS:sh).slice(0,4);
+  shl.innerHTML=showS.length?showS.map(st=>newsLi({...st,summary:""})).join(""):'<li class="nempty">No Shield stories yet. The Shield returns on 8 February.</li>'};
  const setMine=k=>{MYTEAM=k;if(k)TEAM=k;try{if(k)localStorage.setItem("bbl16myteam",k);else localStorage.removeItem("bbl16myteam")}catch(e){}
   try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();if(window.drawLadder)window.drawLadder();drawStart()};
  document.getElementById("start").addEventListener("click",e=>{

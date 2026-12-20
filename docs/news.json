@@ -816,6 +816,115 @@
    ],
    "summary": "The Scorchers and Renegades have arrived in Chennai for Saturday's historic season opener, keen to win over Indian fans while both clubs are caught up in privatisation talks. Renegades coach Luke Ronchi called the game an exciting prospect.",
    "league": "BBL"
+  },
+  {
+   "id": "c85",
+   "headline": "Teen allrounder, unheralded quick guide WA to NSW thrashing",
+   "url": "https://www.cricket.com.au/news/4619576/will-malajczuk-westenr-australia-defeat-new-south-wales-nine-wickets-match-report-scg-sheffield-shield-round-six",
+   "source": "cricket.com.au",
+   "date": "2026-12-06",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Debutant off-spinner Will Malajczuk took 5/47 as Western Australia beat New South Wales by nine wickets at the SCG. The win sends WA into the BBL break on top of the Shield ladder.",
+   "league": "Shield",
+   "states": [
+    "WA",
+    "NSW"
+   ]
+  },
+  {
+   "id": "c86",
+   "headline": "South Australia's title defence alive after win against Tasmania",
+   "url": "https://www.cricket.com.au/news/4619590/match-report-south-australia-tasmania-adelaide-oval-sheffield-shield-round-six",
+   "source": "cricket.com.au",
+   "date": "2026-12-06",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Jake Weatherald's century set up a 139-run win for the reigning champions, with Brendan Doggett taking 4/38 on the last day. Weatherald now leads the Shield run-scorers with 660.",
+   "league": "Shield",
+   "states": [
+    "SA",
+    "TAS"
+   ]
+  },
+  {
+   "id": "c87",
+   "headline": "Murphy shines in Victoria's Shield belting of Queensland",
+   "url": "https://www.cricket.com.au/news/4619195/match-report-victoria-queensland-mcg-sheffield-shield-round-six",
+   "source": "cricket.com.au",
+   "date": "2026-12-05",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Victoria's first win of the season came by an innings at the MCG, with Todd Murphy's spin doing the damage. Marnus Labuschagne's lean run continued with another low score for Queensland.",
+   "league": "Shield",
+   "states": [
+    "VIC",
+    "QLD"
+   ]
+  },
+  {
+   "id": "c88",
+   "headline": "Weatherald wows, Tasmania given final day Shield chase",
+   "url": "https://www.cricket.com.au/news/4619196/match-report-south-australia-tasmania-jake-weatherald-sheffield-shield-round-six",
+   "source": "cricket.com.au",
+   "date": "2026-12-05",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Jake Weatherald hit his fourth Shield hundred of the summer, a 148 against his old side, to leave Tasmania a tough chase on day four.",
+   "league": "Shield",
+   "states": [
+    "SA",
+    "TAS"
+   ]
+  },
+  {
+   "id": "c89",
+   "headline": "Lyon fights back after Bancroft brilliance",
+   "url": "https://www.cricket.com.au/news/4618679/match-report-new-south-wales-sheffield-shield-2026-27-day-two-stats-highlights-latest-news-cameron-bancroft-jayden-goodwin",
+   "source": "cricket.com.au",
+   "date": "2026-12-04",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Cameron Bancroft made his second Shield century of the summer to push his Test case, while Nathan Lyon found some form for New South Wales.",
+   "league": "Shield",
+   "states": [
+    "NSW",
+    "WA"
+   ]
+  },
+  {
+   "id": "c90",
+   "headline": "Intrigue over MCG pitch as Chandrasinghe ton lifts Vics",
+   "url": "https://www.cricket.com.au/news/4618079/match-report-victoria-queensland-sheffield-shield-2026-27-day-one-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-03",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Ashley Chandrasinghe batted through day one for an unbeaten century as Queensland bowled plenty of spin on a slow MCG surface weeks out from Boxing Day.",
+   "league": "Shield",
+   "states": [
+    "VIC",
+    "QLD"
+   ]
+  },
+  {
+   "id": "c91",
+   "headline": "All of the round six Sheffield Shield squads",
+   "url": "https://www.cricket.com.au/news/4617093/sheffield-shield-round-6-2026-27-all-the-squads-team-news-nsw-wa-victoria-queensland-sa-tasmania",
+   "source": "cricket.com.au",
+   "date": "2026-12-02",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Team news for the last Shield round before the BBL break, headlined by Nathan Lyon's return for New South Wales after being left out of the Test squad.",
+   "league": "Shield",
+   "states": [
+    "NSW",
+    "WA",
+    "VIC",
+    "QLD",
+    "SA",
+    "TAS"
+   ]
   }
  ]
 }

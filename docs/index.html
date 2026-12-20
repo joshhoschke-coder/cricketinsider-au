@@ -154,7 +154,55 @@ body { top: 0 !important; }
 @media(max-width:600px){.page{gap:16px}.next{padding:14px;border-radius:20px;gap:10px}.clock{gap:6px}.ub{padding:10px 2px;border-radius:12px}.num{font-size:30px}.unit{font-size:10px;letter-spacing:.1em;margin-top:4px}.fx{flex-basis:80%;padding:14px;border-radius:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:12px;border-radius:14px}.tile .big{font-size:17px;white-space:normal}.tile .lbl{font-size:10px}.panel{padding:12px;border-radius:14px}}
 </style>
 <main>
-<section class="page" id="home" aria-labelledby="nav-home">
+<section class="page" id="start" aria-labelledby="nav-start">
+ <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">The next BBL|16 games, Australia's next Tests and your team, all in one place.</p></div>
+ <section class="panel" id="st-bbl">
+  <div class="st-h"><h2>Next BBL games</h2><a class="st-more" href="#fixtures">All fixtures →</a></div>
+  <p class="sub">Sydney time (AEDT). Tap a game for its form and recent meetings.</p>
+  <div class="st-grid" id="st-games"></div>
+ </section>
+ <section class="panel" id="st-tests">
+  <div class="st-h"><h2>Tests</h2><a class="st-more" href="#fixtures" id="st-tests-all">All Tests →</a></div>
+  <p class="sub">Australia's men's Tests: the one on now and the next two. Tap a Test for its day-by-day summary.</p>
+  <div class="st-grid" id="st-tlist"></div>
+ </section>
+ <section class="panel st-team" id="st-team"></section>
+ <section class="panel" id="st-news">
+  <div class="st-h"><h2 id="st-news-h">Latest news</h2><a class="st-more" href="#news">All news →</a></div>
+  <ul class="tnews" id="st-nlist"><li class="nempty">Loading stories…</li></ul>
+ </section>
+</section>
+
+<style>
+.st-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.st-h h2{margin-bottom:6px}
+.st-more{color:var(--gold);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.st-more:hover{text-decoration:underline}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.st-grid .fx{flex:none;width:auto;font:inherit;color:var(--fg);text-align:left;cursor:pointer}.st-grid .fx:hover{border-color:var(--gold)}
+.st-grid .fx.nxt{border-color:rgba(245,184,0,.6)}
+.st-grid .fxc{cursor:pointer}
+.st-none{margin:0;color:var(--muted);font-size:14px}
+.st-team{border-left:6px solid var(--tc,var(--gold))}
+.st-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.st-top i{width:14px;height:14px;border-radius:50%;background:var(--tc);flex:none}
+.st-top b{font-size:clamp(22px,4.5vw,28px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
+.st-top small{display:block;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.st-top .st-more{margin-left:auto}
+.st-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.st-stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.st-stat .l{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.st-stat b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}.st-stat span{font-size:13px;color:var(--muted)}
+.st-form{display:flex;gap:5px;flex-wrap:wrap;align-items:center;min-height:28px}
+.st-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.st-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--fg)}
+button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
+.st-box .l{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.st-box b{font-size:16px}.st-box span{font-size:13.5px;color:var(--muted)}
+.st-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:12px 0 0}.st-meta b{color:var(--fg);font-weight:700}
+.st-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.st-grid .fxc .badge,.st-grid .fxc .ibadge{align-self:flex-start;margin-left:0}
+</style>
+
+<section class="page" id="home" hidden aria-labelledby="nav-home">
  <div class="next" id="next-game">
   <div class="cdtop"><span class="kick" id="nx-k">Match 1 · first ball</span><span class="cdwhen" id="nx-when">—</span></div>
   <div class="clock" role="timer" aria-label="Countdown to the next BBL game">
@@ -583,7 +631,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </main>
 
 <style>
-.nav{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*clamp(14px,3vw,32px)) 0;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(10,26,47,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.nav{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*clamp(14px,3vw,32px)) 0;display:grid;grid-template-columns:repeat(8,1fr);background:rgba(10,26,47,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
 .nb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;min-height:44px;border:none;border-radius:14px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none}
 .nb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nb[aria-current=page]{color:var(--gold);background:var(--goldsoft)}
@@ -605,6 +653,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </section>
 <footer class="site-foot">CricketInsider.au is an independent fan site and isn't affiliated with Cricket Australia, the BBL or its clubs. Follow <a href="https://www.instagram.com/cricketinsider.au/">@cricketinsider.au</a>.</footer>
 <nav class="nav" aria-label="Pages">
+ <a class="nb" id="nav-start" href="#start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></a>
  <a class="nb" id="nav-home" href="#home"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Upcoming</span></a>
  <a class="nb" id="nav-clubs" href="#clubs"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.4 7.8-8 9-4.6-1.2-8-4.6-8-9V6z"/></svg><span>Clubs</span></a>
  <a class="nb" id="nav-fixtures" href="#fixtures"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Fixtures</span></a>
@@ -1130,10 +1179,71 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 }
 
 window.drawCal();
+/* home page: next 3 BBL games, the Test on now and the next two, my team and its news */
+{let SNEWS=[],sLoaded=false;
+ const ord=n=>n+(n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th");
+ const ago3=d=>{const t=new Date(d+"T12:00:00+11:00");const days=Math.round((Date.now()-t)/864e5);return days<=0?"Today":days===1?"Yesterday":days<7?days+" days ago":fmtD(d)};
+ const safeU3=u=>/^https?:\/\//.test(u||"")?u:"";
+ const newsLi=st=>{const u=safeU3(st.url);return `<li class="tn-item"><div class="smeta">${st.league?`<span class="lg">${esc(st.league)}</span>`:""}<span class="src ${st.source==="cricket.com.au"?"ca":"ot"}">${esc(st.source||"")}</span><span>${esc(ago3(st.date))}</span></div>${u?`<a class="tn-h" href="${esc(u)}" target="_blank" rel="noopener">${esc(st.headline)}</a>`:`<b class="tn-h">${esc(st.headline)}</b>`}${st.summary?`<p>${esc(firstSent(st.summary))}</p>`:""}</li>`};
+ const testList=()=>{const now=Date.now(),list=[];for(const s of INTL.filter(x=>x.k==="TEST"))for(const m of s.m)list.push({s,m,k:s.s+"|"+m[0],st:Date.parse(m[1]),en:mEnd(m),td:TST[s.s+"|"+m[0]]});
+  const live=list.filter(x=>(x.td&&x.td.live)||(x.st<=now&&x.en>=now&&!(x.td&&x.td.winner))),nxt=list.filter(x=>x.st>now&&!live.includes(x)).sort((a,b)=>a.st-b.st).slice(0,2);
+  return {live,nxt}};
+ const tCard=(x,lab)=>{const {s,m,k,td}=x;const teams=s.c.map(c=>{const sc=td&&((td.final||[]).find(i=>i[0]===c)||[])[1];return `<span class="fc-t"><i style="background:${CTRY[c][1]}"></i><span><small>&nbsp;</small>${cName(c)}</span>${sc?`<em>${esc(sc)}</em>`:""}</span>`}).join('<span class="fc-v">v</span>');
+  return `<button type="button" class="fxc" data-stk="${esc(k)}" aria-label="${esc(s.s)}, ${esc(m[0])}. Open in Fixtures"><span class="fc-top"><b>${esc(s.s.replace(/^Australia v /,"v "))} · ${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>${lab}${td&&td.result?`<span class="fc-res"><b>${esc(td.result)}</b></span>`:""}<span class="fc-go">${td?"Day-by-day summary":"Test details"}</span></button>`};
+ const drawStart=window.drawStart=()=>{const now=Date.now();
+  /* next 3 BBL games */
+  const up=F.filter(f=>ko(f)>now&&!RES[f[0]]).slice(0,3);
+  document.getElementById("st-games").innerHTML=up.length?up.map((f,i)=>fxCard(f).replace('class="fx"',`class="fx${i===0?" nxt":""}"`)).join(""):'<p class="st-none">The regular season is done. Finals run from 19 to 26 January.</p>';
+  /* Tests */
+  const {live,nxt}=testList();
+  document.getElementById("st-tlist").innerHTML=live.map(x=>tCard(x,'<span class="ibadge live">On now</span>')).concat(nxt.map((x,i)=>tCard(x,`<span class="badge">${i===0?"Next Test":"Coming up"}</span>`))).join("")||'<p class="st-none">No more Tests scheduled this summer.</p>';
+  /* my team */
+  const box=document.getElementById("st-team"),k=MYTEAM;
+  if(!k){box.style.removeProperty("--tc");const ORD=Object.keys(T).sort((a,b)=>T[a].n.localeCompare(T[b].n));
+   box.innerHTML=`<h2>My team</h2><p class="sub">Pick your BBL club to see its ladder spot, form, next game and news here every time you visit, on this device.</p><div class="st-pick">${ORD.map(c=>`<button type="button" class="tbtn" data-mytk="${c}" style="--c:${T[c].c}"><i></i><span><small>${T[c].n.slice(0,T[c].n.length-T[c].s.length).trim()}</small>${T[c].s}</span></button>`).join("")}</div>`;}
+  else{const t=T[k];box.style.setProperty("--tc",t.c);
+   const L=window.LAD&&window.LAD.rows||[],pi=L.findIndex(r=>r.k===k),row=L[pi]||{w:0,l:0,nr:0,pts:0,p:0,form:[]};
+   const mine=F.filter(f=>f[2]===k||f[3]===k),nx=mine.find(f=>ko(f)>now&&!RES[f[0]]),last=mine.filter(f=>RES[f[0]]).pop();
+   const opp=f=>f[2]===k?f[3]:f[2];
+   const fm=(row.form||[]).slice(-5);
+   const lr=last&&RES[last[0]],lw=lr&&lr.winner===k;
+   box.innerHTML=`<div class="st-top"><i></i><div><small>My team</small><b>${t.n}</b></div><a class="st-more" href="#clubs" id="st-club">Club page →</a></div>
+    <div class="st-stats">
+     <div class="st-stat"><span class="l">Ladder</span><b>${row.p?ord(pi+1):"–"}</b><span>${row.p?(pi<4?"In the top four":"Outside the top four"):"No games yet"}</span></div>
+     <div class="st-stat"><span class="l">Record</span><b>${row.w}–${row.l}${row.nr?"–"+row.nr:""}</b><span>${row.pts} ${row.pts===1?"point":"points"}</span></div>
+     <div class="st-stat"><span class="l">Form</span><div class="st-form">${fm.length?fm.map(r=>`<span class="fp sm ${r}">${r}</span>`).join(""):'<span>–</span>'}</div><span>Oldest to newest</span></div>
+    </div>
+    <div class="st-cols">
+     ${nx?`<button type="button" class="st-box" data-m="${nx[0]}"><span class="l">Next game · Match ${nx[0]}</span><b>${nx[2]===k?"v":"@"} ${T[opp(nx)].n}</b><span>${lday(nx)}, ${nx[5]} AEDT · ${V[nx[4]]}</span></button>`:`<div class="st-box"><span class="l">Next game</span><b>No more regular-season games</b></div>`}
+     ${last?`<button type="button" class="st-box" data-m="${last[0]}"><span class="l">Last result · Match ${last[0]}</span><b>${lr.winner?(lw?"Won":"Lost"):"No result"} ${last[2]===k?"v":"@"} ${T[opp(last)].s}</b><span>${lr.winner&&T[lr.winner]?`${T[lr.winner].s} won by ${esc(lr.margin)}`:esc(lr.margin||"No result")}</span></button>`:`<div class="st-box"><span class="l">Last result</span><b>Yet to play</b></div>`}
+    </div>
+    <p class="st-meta"><span>Captain <b>${esc(t.cap||"–")}</b></span><span>Coach <b>${esc(t.coach||"–")}</b></span><span>Home <b>${esc(t.home||"–")}</b></span><button type="button" class="nmore" id="st-change" style="margin:0 0 0 auto">Change team</button></p>`;}
+  /* news */
+  const nh=document.getElementById("st-news-h"),nl=document.getElementById("st-nlist");
+  if(!sLoaded)return;
+  let rows=k?SNEWS.filter(st=>(st.teams||[]).includes(T[k].s)):[];
+  if(k&&rows.length){nh.textContent=T[k].s+" news";}else{nh.textContent="Latest news";rows=SNEWS.filter(st=>!st.league||st.league==="BBL"||st.league==="Test");}
+  nl.innerHTML=rows.length?rows.slice(0,5).map(newsLi).join(""):'<li class="nempty">No stories yet.</li>';
+  if(k&&!SNEWS.some(st=>(st.teams||[]).includes(T[k].s)))nl.insertAdjacentHTML("afterbegin",`<li class="nempty">No ${esc(T[k].s)} stories yet, so here's the latest.</li>`)};
+ const setMine=k=>{MYTEAM=k;if(k)TEAM=k;try{if(k)localStorage.setItem("bbl16myteam",k);else localStorage.removeItem("bbl16myteam")}catch(e){}
+  try{drawFav()}catch(e){}if(window.drawTeam)window.drawTeam();if(window.drawLadder)window.drawLadder();drawStart()};
+ document.getElementById("start").addEventListener("click",e=>{
+  const g=e.target.closest("[data-m]");if(g&&g.closest("#start")){window.openGame(+g.dataset.m);return}
+  const t=e.target.closest("[data-stk]");if(t){window.openTestFx(t.dataset.stk);return}
+  const p=e.target.closest("[data-mytk]");if(p){setMine(p.dataset.mytk);return}
+  if(e.target.closest("#st-change")){setMine(null);return}
+  if(e.target.closest("#st-club")){TEAM=MYTEAM;try{drawFav()}catch(e){}if(window.drawTeam)window.drawTeam()}});
+ document.getElementById("st-tests-all").addEventListener("click",e=>{const {live,nxt}=testList(),x=live[0]||nxt[0];if(x){e.preventDefault();window.openTestFx(x.k)}});
+ document.getElementById("fav-btn").addEventListener("click",()=>drawStart());
+ for(const fn of ["drawLadder","drawCal"]){const o=window[fn];if(typeof o==="function")window[fn]=function(){const r=o.apply(this,arguments);try{drawStart()}catch(e){}return r}}
+ fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SNEWS=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));sLoaded=true;drawStart()}).catch(()=>{document.getElementById("st-nlist").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});
+ drawStart();setInterval(drawStart,60000);
+}
+
 /* pages */
-const PAGES=["home","clubs","fixtures","ladder","finals","news","signings"];
+const PAGES=["start","home","clubs","fixtures","ladder","finals","news","signings"];
 addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0)});
-const route=()=>{let p=location.hash.slice(1);if(!PAGES.includes(p))p="home";
+const route=()=>{let p=location.hash.slice(1);if(!PAGES.includes(p))p="start";
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(id===p)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
  try{window.scrollTo(0,0)}catch(e){}};
 window.addEventListener("hashchange",route);route();
@@ -1146,7 +1256,7 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
  openRow=null;club="ALL";comp="BBL";sel.value="ALL";drawFx();
  const nl=document.getElementById("news-league"),nc=document.getElementById("news-club");nl.value="";nc.value="";nc.dispatchEvent(new Event("change"));
  for(const d of document.querySelectorAll("details[open]"))d.open=false;
- if(location.hash&&location.hash!=="#home")location.hash="home";else route();
+ if(location.hash&&location.hash!=="#start")location.hash="start";else route();
 });
 }
 </script>

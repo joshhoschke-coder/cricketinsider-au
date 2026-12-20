@@ -639,6 +639,46 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </section>
 
 
+<section class="panel fbk" id="feedback" aria-labelledby="fb-h">
+ <h2 id="fb-h">Spotted a mistake?</h2>
+ <p class="sub">If a score, time, squad or anything else looks wrong, or something isn't working, let me know and I'll fix it.</p>
+ <form id="fb-form" novalidate>
+  <label class="fb-l" for="fb-msg">What's wrong?</label>
+  <textarea id="fb-msg" rows="4" maxlength="1500" required placeholder="e.g. Match 9 shows the wrong start time"></textarea>
+  <div class="fb-row">
+   <div><label class="fb-l" for="fb-page">Which page?</label><select id="fb-page" class="sel"><option>Home</option><option>Upcoming</option><option>Clubs</option><option>Fixtures</option><option>Ladder</option><option>Finals</option><option>News</option><option>Signings</option><option>Somewhere else</option></select></div>
+   <div><label class="fb-l" for="fb-from">Your email <small>(optional, for a reply)</small></label><input id="fb-from" type="email" class="sel" maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
+  </div>
+  <div class="fb-acts"><button type="submit" class="fb-send">Send</button><span class="fb-note" id="fb-note" role="status">Opens your email app with the message ready to send to <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.</span></div>
+ </form>
+</section>
+<style>
+.fbk{margin-top:8px}
+.fbk form{display:flex;flex-direction:column;gap:10px}
+.fb-l{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.fb-l small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:600}
+.fbk textarea,.fbk input,.fbk select{width:100%;font:inherit;font-size:15px;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.fbk textarea{resize:vertical;min-height:96px}
+.fbk textarea:focus,.fbk input:focus,.fbk select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fb-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.fb-acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fb-send{min-height:44px;padding:0 26px;border:none;border-radius:999px;background:var(--gold);color:#0A1A2F;font-weight:900;font-size:15px}
+.fb-send:hover{filter:brightness(1.08)}
+.fb-note{font-size:13px;color:var(--muted);flex:1;min-width:200px}.fb-note a{color:var(--gold)}
+.fb-note.err{color:#F87171}.fb-note.ok{color:#4ADE80}
+</style>
+<script>
+{const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
+ const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",finals:"Finals",news:"News",signings:"Signings"};
+ const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
+ f.addEventListener("submit",e=>{e.preventDefault();const t=msg.value.trim();
+  if(!t){note.className="fb-note err";note.textContent="Write what's wrong first.";msg.focus();return}
+  const body=`${t}\n\nPage: ${pg.value}${from.value.trim()?`\nReply to: ${from.value.trim()}`:""}\nSent from: ${location.hostname||"CricketInsider.au guide"}`;
+  const url=`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: issue on the "+pg.value+" page")}&body=${encodeURIComponent(body)}`;
+  window.location.href=url;
+  note.className="fb-note ok";note.innerHTML='Thanks! Your email app should open with the message ready. If it didn\'t, email <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.'});
+}
+</script>
+
 </main>
 
 <style>

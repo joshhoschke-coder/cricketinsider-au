@@ -615,7 +615,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  </section>
 </section>
 
-<section class="page" id="finals" hidden aria-labelledby="nav-finals">
+<section class="page-gone" id="finals" hidden aria-hidden="true">
  <div class="ptitle"><span class="kick">Finals</span><h2>Four teams, one trophy</h2><p>How the BBL|16 finals work, and every champion since the league began. The top four after 17 January play off. Finishing first or second buys a second chance. Venues depend on ladder positions and the final has a reserve day.</p></div>
  <section class="panel">
   <h2>Path to the final</h2>
@@ -694,7 +694,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 @media(max-width:600px){.sm>summary .hd{font-size:17px}.sbody p{font-size:15.5px}.nmore{width:100%}}
 </style>
 <section class="page" id="news" hidden aria-labelledby="nav-news">
- <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first. Each story is tagged with its competition. Tap a headline for a short summary and a link to the full story.</p></div>
+ <div class="ptitle"><span class="kick">News</span><h2>Latest cricket news</h2><p>The newest cricket stories (Big Bash, WBBL, Tests, ODIs, T20Is and the Shield) from cricket.com.au, ESPNcricinfo, CODE Sports and other outlets, newest first, with every BBL|16 signing further down. <a href="#signings" class="st-more" id="to-sg">Jump to signings ↓</a></p></div>
  <section class="panel">
   <h2>Stories</h2>
   <p class="sub">Checked every hour. Summaries are written by Claude from each article's opening; follow the link for the full story.</p>
@@ -702,9 +702,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <ul class="news" id="news-list"><li class="nempty">Loading stories…</li></ul>
   <button type="button" class="nmore" id="news-more" hidden>Show more stories</button>
  </section>
-</section>
-
-<section class="page" id="signings" hidden aria-labelledby="nav-signings">
+ <div id="signings" class="sg-in-news">
  <div class="ptitle"><span class="kick">Signings</span><h2>Who's in, who's out</h2><p>Every player movement for BBL|16, club by club. This is the first season since BBL|11 without an overseas draft: clubs signed imports directly, with up to three on each primary list and no minimum.</p></div>
  <section class="panel">
   <h2>Headline signings</h2>
@@ -720,7 +718,9 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="sg-list" id="sg-list"></div>
  </section>
  <p class="foot">Player movements from club announcements and cricket.com.au's BBL|16 squad tracker, checked 14 December 2026. Clubs can still sign replacement players during the season. CricketInsider.au is an unofficial fan guide: check the official BBL app or cricket.com.au before buying tickets, as times and squads can change.</p>
+ </div>
 </section>
+<style>.sg-in-news{display:flex;flex-direction:column;gap:24px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}</style>
 
 
 <p class="fb-link"><button type="button" id="fb-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Spotted a mistake? Let me know</button></p>
@@ -731,7 +731,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <label class="fb-l" for="fb-msg">What's wrong?</label>
   <textarea id="fb-msg" rows="4" maxlength="1500" required placeholder="e.g. Match 9 shows the wrong start time"></textarea>
   <div class="fb-row">
-   <div><label class="fb-l" for="fb-page">Which page?</label><select id="fb-page" class="sel"><option>Home</option><option>Upcoming</option><option>Clubs</option><option>Fixtures</option><option>Ladder</option><option>Finals</option><option>News</option><option>Signings</option><option>Somewhere else</option></select></div>
+   <div><label class="fb-l" for="fb-page">Which page?</label><select id="fb-page" class="sel"><option>Home</option><option>Upcoming</option><option>Clubs</option><option>Fixtures</option><option>Ladder</option><option>News</option><option>Signings</option><option>Somewhere else</option></select></div>
    <div><label class="fb-l" for="fb-from">Your email <small>(optional, for a reply)</small></label><input id="fb-from" type="email" class="sel" maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
   </div>
   <div class="fb-acts"><button type="submit" class="fb-send">Send</button><span class="fb-note" id="fb-note" role="status">Opens your email app with the message ready to send to <a href="mailto:leagueinsiderau@gmail.com">leagueinsiderau@gmail.com</a>.</span></div>
@@ -760,7 +760,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  document.getElementById("fb-x").addEventListener("click",close);dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
  dlg.addEventListener("close",()=>open.focus());
  const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
- const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",finals:"Finals",news:"News",signings:"Signings"};
+ const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",news:"News",signings:"Signings"};
  const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
  f.addEventListener("submit",e=>{e.preventDefault();const t=msg.value.trim();
   if(!t){note.className="fb-note err";note.textContent="Write what's wrong first.";msg.focus();return}
@@ -774,7 +774,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </main>
 
 <style>
-.nav{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*clamp(14px,3vw,32px)) 0;display:grid;grid-template-columns:repeat(8,1fr);background:rgba(10,26,47,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.nav{position:sticky;bottom:0;z-index:5;margin:auto calc(-1*clamp(14px,3vw,32px)) 0;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(10,26,47,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
 .nb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;min-height:44px;border:none;border-radius:14px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-decoration:none}
 .nb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nb[aria-current=page]{color:var(--gold);background:var(--goldsoft)}
@@ -801,9 +801,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  <a class="nb" id="nav-clubs" href="#clubs"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.4-3.4 7.8-8 9-4.6-1.2-8-4.6-8-9V6z"/></svg><span>Clubs</span></a>
  <a class="nb" id="nav-fixtures" href="#fixtures"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Fixtures</span></a>
  <a class="nb" id="nav-ladder" href="#ladder"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v18"/></svg><span>Ladder</span></a>
- <a class="nb" id="nav-finals" href="#finals"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Finals</span></a>
  <a class="nb" id="nav-news" href="#news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span>News</span></a>
- <a class="nb" id="nav-signings" href="#signings"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10.5-4M16 14v6M13 17h6"/></svg><span>Signings</span></a>
 </nav>
 </div>
 
@@ -1030,7 +1028,14 @@ const dSpan=m=>{const a=m[1].slice(0,10);return m[2]&&m[2]!==a?`${dLab(isoDay(a)
 const stT=iso=>{try{const p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",hour:"numeric",minute:"2-digit",hour12:true,timeZoneName:"short"}).formatToParts(new Date(iso));const g=t=>(p.find(x=>x.type===t)||{}).value||"";return `${g("hour")}:${g("minute")}${g("dayPeriod").toLowerCase().replace(/[^apm]/g,"")} ${g("timeZoneName")}`.trim()}catch(e){return ""}};
 const mEnd=m=>Date.parse((m[2]||m[1].slice(0,10))+"T23:59:59"+m[1].slice(-6));
 /* Test results by day: loaded from tests.json */
-let TST={},openTest=null;
+let TST={},openTest=null,WBR={},openWb=null,openShx=null;
+/* one match summary card: o has final [[code,score]], result, toss, pom, top, summary, url */
+const xSum=(o,col,nm)=>{const u=/^https?:\/\//.test(o.url||"")?o.url:"";
+ return `<div class="msum"><div class="h-top"><span class="kick">Match summary</span>${o.pom?`<span class="m-pom">Player of the match <b>${esc(o.pom)}</b></span>`:""}</div>
+ <div class="m-sc">${(o.final||[]).map(i=>`<div class="m-inn${i[0]===o.winner?" win":""}"><span><i class="dot" style="background:${col(i[0])}"></i>${esc(nm(i[0]))}</span><b>${esc(i[1])}</b></div>`).join("")}</div>
+ <p class="m-res"><b>${esc(o.result||"")}</b>${o.toss?` · ${esc(o.toss)}`:""}</p>${o.summary?`<p class="m-txt">${esc(o.summary)}</p>`:""}
+ ${(o.top||[]).length?`<div class="m-top">${o.top.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+ ${u?`<div class="sacts"><a class="slink" href="${esc(u)}" target="_blank" rel="noopener">Full scorecard on cricket.com.au</a></div>`:""}</div>`};
 const cName=k=>(CTRY[k]||[k])[0];
 const testHtml=(t,s,m)=>{const safeU=/^https?:\/\//.test(t.url||"")?t.url:"";const k=esc(t.key);
  return `<div class="msum"><div class="h-top"><span class="kick">${t.live?`Live · after day ${t.days.length}`:"Test summary"}</span>${t.pom?`<span class="m-pom">Player of the match <b>${esc(t.pom)}</b></span>`:""}</div>
@@ -1049,7 +1054,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  if((d.top||[]).length)L.push(`🔥 ${d.top.join(" · ")}`);
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
-fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;if(comp==="TEST")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
+fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;WBR={};for(const w of (j.wb||[]))if(w&&w.key)WBR[w.key]=w;if(comp==="TEST"||comp==="WB")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
 fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawShClubs)window.drawShClubs();if(window.drawStart)window.drawStart()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
@@ -1073,15 +1078,17 @@ const drawShield=()=>{const now=Date.now();let html="",left=0;const ms=SHD.m.fil
   html+=`<h3 class="rh wkh"><span class="wk-n">${g.r==="Final"?"Final":"Round "+g.r}</span>${dLab(isoDay(a))} – ${dLab(isoDay(b))}<span class="wk-c">${g.r===nextR?"Next up":g.xs.every(x=>x.done)?"Played":""}</span></h3><div class="fxg shg">`;
   for(const x of g.xs){if(!x.done)left++;const live=sLive(x),op=openSh===x.id;
    const tm=k=>`<span class="fc-t${x.win?(x.win===k?" won":" lost"):""}${k&&k===MYSH?" me":""}"><i style="background:${sCol(k)}"></i><span><small>${k?(k===MYSH?"My team":"&nbsp;"):""}</small>${k?sName(k):"To be decided"}</span>${sScore(x,k)?`<em>${esc(sScore(x,k))}</em>`:""}</span>`;
-   html+=`<div class="fxc shc${x.done?" played":""}${op?" open":""}" id="sh-${x.id}"><span class="fc-top"><b>${x.r==="Final"?"Final":"Round "+x.r}</b><span>${dLab(isoDay(sDay(x.st)))} – ${dLab(isoDay(x.en))}${x.h?" · "+stT(x.st):""}</span></span>
+   const ox=openShx===x.id&&x.done,tag=x.done?"button":"div";
+   html+=`<${tag} ${x.done?`type="button" data-shx="${x.id}" aria-expanded="${ox}" `:""}class="fxc shc${x.done?" played":""}${op||ox?" open":""}" id="sh-${x.id}"><span class="fc-top"><b>${x.r==="Final"?"Final":"Round "+x.r}</b><span>${dLab(isoDay(sDay(x.st)))} – ${dLab(isoDay(x.en))}${x.h?" · "+stT(x.st):""}</span></span>
     ${live?'<span class="ibadge live">On now</span>':""}${tm(x.h)}<span class="fc-v">v</span>${tm(x.a)}<span class="fc-ven">${x.ven?esc(x.ven):"Venue to be confirmed: the top team hosts"}</span>
-    ${x.done&&x.res?`<span class="fc-res"><b>${esc(x.res)}</b></span>`:""}</div>`}
+    ${x.done&&x.res?`<span class="fc-res"><b>${esc(x.res)}</b></span><span class="fc-go">${ox?"Hide summary":"Match summary"}</span>`:""}</${tag}>`;
+   if(ox){const fin=[x.h,x.a].map(k=>[k,sScore(x,k)]);html+=`<div class="fx-det">${xSum({...x,final:fin,result:x.res,winner:x.win},sCol,sName)}</div>`}}
   html+="</div>"}
  if(SHD.url&&/^https:\/\//.test(SHD.url))html+=`<p class="foot">Scores and results from <a href="${esc(SHD.url)}" target="_blank" rel="noopener">cricket.com.au</a>.</p>`;
  document.getElementById("fx-body").innerHTML=html;
  document.getElementById("fx-count").textContent=`${ms.length} games${shF!=="ALL"?" · "+sName(shF):""} · ${left?left+" still to come":"all played"}`;
  if(openSh!=null){const el=document.getElementById("sh-"+openSh);if(el)setTimeout(()=>el.scrollIntoView({block:"center",behavior:"smooth"}),80)}};
-window.openShieldFx=id=>{comp="SHD";openSh=+id;try{localStorage.setItem("bbl16comp","SHD")}catch(e){}drawFx();location.hash="fixtures"};
+window.openShieldFx=id=>{comp="SHD";openSh=+id;openShx=+id;try{localStorage.setItem("bbl16comp","SHD")}catch(e){}drawFx();location.hash="fixtures"};
 const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let n=0,left=0,html="";
  for(const s of ss){
   html+=`<h3 class="rh">${s.c.map(k=>`<span class="dot" style="background:${CTRY[k][1]}"></span>`).join("")}${esc(s.s)}</h3><p class="isub">${esc(s.tag)}</p><div class="fxg">`;
@@ -1091,6 +1098,8 @@ const drawIntl=()=>{const now=Date.now();const ss=INTL.filter(s=>s.k===comp);let
    const inner=`<span class="fc-top"><b>${esc(m[0])}</b><span>${dSpan(m)} · ${stT(m[1])}</span></span>${teams}<span class="fc-ven">${esc(m[3])}</span>`;
    if(td){html+=`<button type="button" class="fxc tst played${op?" open":""}" data-tk="${esc(tk)}" aria-expanded="${op}" aria-label="${esc(s.s)}, ${esc(m[0])}. Show the day-by-day summary">${inner}${td.live?'<span class="ibadge live">On now</span>':""}<span class="fc-res"><b>${esc(td.result)}</b></span><span class="fc-go">${op?"Hide days":"Day-by-day summary"}</span></button>`;
     if(op)html+=`<div class="fx-det">${testHtml(td,s,m)}</div>`;continue}
+   const wr=WBR[tk];if(wr){const ow=openWb===tk;html+=`<button type="button" class="fxc played${ow?" open":""}" data-wk="${esc(tk)}" aria-expanded="${ow}" aria-label="${esc(s.s)}, ${esc(m[0])}. Show the match summary">${inner}<span class="fc-res"><b>${esc(wr.result)}</b></span><span class="fc-go">${ow?"Hide summary":"Match summary"}</span></button>`;
+    if(ow)html+=`<div class="fx-det">${xSum(wr,c=>(CTRY[c]||["",""])[1],cName)}</div>`;continue}
    html+=`<div class="fxc${past?" past":""}">${inner}${live?'<span class="ibadge live">On now</span>':""}${m[4]?`<span class="badge">${esc(m[4])}</span>`:""}</div>`}
   html+="</div>"}
  document.getElementById("fx-body").innerHTML=html;
@@ -1156,6 +1165,8 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
 document.getElementById("fx-body").addEventListener("click",e=>{if(!e.target.closest("#fx-resbtn"))return;window.fxShowRes=!window.fxShowRes;if(!window.fxShowRes&&openRow){const of=F.find(f=>f[0]===openRow);if(of&&(RES[of[0]]||ko(of)<Date.now()))openRow=null}drawFx();const b=document.getElementById("fx-resbtn");if(b)b.focus({preventScroll:true})});
 const toggleRow=tr=>{const n=+tr.dataset.m;openRow=openRow===n?null:n;drawFx();const t=document.querySelector(`.fxc[data-m="${n}"]`);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc[data-m]");if(tr)toggleRow(tr)});
+document.getElementById("fx-body").addEventListener("click",e=>{const w=e.target.closest(".fxc[data-wk]");if(w){openWb=openWb===w.dataset.wk?null:w.dataset.wk;drawFx();return}
+ const x=e.target.closest(".fxc[data-shx]");if(x){const n=+x.dataset.shx;openShx=openShx===n?null:n;openSh=null;drawFx();const t=document.getElementById("sh-"+n);if(t)t.focus({preventScroll:true})}});
 const toggleTest=tr=>{const k=tr.dataset.tk;openTest=openTest===k?null:k;drawFx();const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t)t.focus({preventScroll:true})};
 document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.target.closest(".fxc.tst");if(tr)toggleTest(tr)});
 /* open one Test in Fixtures (Tests view), from the calendar */
@@ -1540,11 +1551,11 @@ window.drawCal();
 }
 
 /* pages */
-const PAGES=["start","home","clubs","fixtures","ladder","finals","news","signings"];
+const PAGES=["start","home","clubs","fixtures","ladder","news"];
 addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0)});
-const route=()=>{let p=location.hash.slice(1);if(!PAGES.includes(p))p="start";
+const route=()=>{let p=location.hash.slice(1),sg=p==="signings";if(sg)p="news";if(!PAGES.includes(p))p="start";
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(id===p)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
- try{window.scrollTo(0,0)}catch(e){}};
+ try{if(sg)setTimeout(()=>{const el=document.getElementById("signings");if(el)el.scrollIntoView()},30);else window.scrollTo(0,0)}catch(e){}};
 window.addEventListener("hashchange",route);route();
 
 /* reset: clear saved club, filters and open panels, back to Upcoming */

@@ -1,1 +1,611 @@
-{"updated": "2026-12-20T00:00:00Z", "tests": [{"key": "Australia v Bangladesh|1st Test", "winner": "BAN", "result": "Bangladesh won by 9 wickets", "pom": "Hasan Mahmud (Bangladesh)", "toss": "Australia won the toss and batted", "final": [["AUS", "198 & 284"], ["BAN", "426 & 57/1"]], "summary": "Bangladesh's first Test win in Australia. Hasan Mahmud's 6/55 bowled Australia out for 198, Tanzid Hasan's hundred built a 228-run lead, and Cameron Green's second-innings century only left a target of 57.", "source": "ESPNcricinfo", "url": "https://www.cricinfo.com/series/bangladesh-in-australia-2026-1527258/australia-vs-bangladesh-1st-test-1527273/match-report", "days": [{"d": 1, "date": "2026-08-13", "head": "Australia skittled for 198", "sc": [["AUS", "198", ""], ["BAN", "96/1", "Tanzid 32*, Mominul 35*"]], "top": ["Hasan Mahmud 6/55", "Steve Smith 71"], "sum": "Australia chose to bat and were bowled out for 198 in 53 overs as Hasan Mahmud took 6/55. Only Steve Smith (71) passed 25, and Bangladesh reached 96/1 by stumps."}, {"d": 2, "date": "2026-08-14", "head": "Tanzid hundred puts Bangladesh in charge", "sc": [["AUS", "198", ""], ["BAN", "351/6", "Mehidy 32*, Hasan 13*"]], "top": ["Tanzid Hasan 101", "Najmul Hossain Shanto 84"], "sum": "Tanzid Hasan became the first Bangladeshi to score a Test hundred in Australia, making 101, and Najmul Hossain Shanto added 84. Bangladesh closed on 351/6, already 153 runs ahead."}, {"d": 3, "date": "2026-08-15", "head": "Hazlewood six, but Australia still behind", "sc": [["AUS", "198 & 161/4", "Green 43*, Carey 19*"], ["BAN", "426", ""]], "top": ["Josh Hazlewood 6/89", "Cameron Green 43*"], "sum": "Josh Hazlewood finished with 6/89 as Bangladesh were all out for 426, a lead of 228. Australia reached stumps on 161/4, still 67 behind, with Cameron Green and Alex Carey at the crease."}, {"d": 4, "date": "2026-08-16", "head": "Bangladesh win in Darwin", "sc": [["AUS", "198 & 284", ""], ["BAN", "426 & 57/1", ""]], "win": "BAN", "top": ["Cameron Green 104", "Mehidy Hasan Miraz 5/66", "Mominul Haque 30*"], "sum": "Cameron Green made 104, but Mehidy Hasan Miraz took 5/66 to bowl Australia out for 284. Bangladesh needed only 57 and got there in 14.2 overs for a nine-wicket win, their first Test win on Australian soil."}]}, {"key": "Australia v Bangladesh|2nd Test", "winner": "AUS", "result": "Australia won by an innings and 51 runs", "pom": "Mitchell Starc (Australia)", "toss": "Australia won the toss and bowled", "final": [["BAN", "64 & 95"], ["AUS", "210"]], "summary": "Australia levelled the series 1-1 inside two days. Mitchell Starc took 10/51 in the match, and Bangladesh failed to reach 100 in either innings.", "source": "ESPNcricinfo", "url": "https://www.cricinfo.com/series/bangladesh-in-australia-2026-1527258/australia-vs-bangladesh-2nd-test-1527274/match-report", "days": [{"d": 1, "date": "2026-08-22", "head": "Starc six as Bangladesh crumble for 64", "sc": [["BAN", "64", ""], ["AUS", "165/8", "Green 51*, Lyon 10*"]], "top": ["Mitchell Starc 6/12", "Pat Cummins 3/25", "Cameron Green 51*"], "sum": "Sent in, Bangladesh lasted only 34 overs, with Mitchell Starc taking 6/12 and Pat Cummins 3/25. Shoriful Islam hit back for Bangladesh, but Cameron Green's unbeaten 51 had Australia 165/8 at stumps, already 101 ahead."}, {"d": 2, "date": "2026-08-23", "head": "Australia win inside two days", "sc": [["BAN", "64 & 95", ""], ["AUS", "210", ""]], "win": "AUS", "top": ["Shoriful Islam 7/48", "Mitchell Starc 4/39", "Pat Cummins 3/10", "Nathan Lyon 3/25"], "sum": "Australia were all out for 210, with Green on 67 and Shoriful Islam finishing with 7/48. Bangladesh were then bowled out for 95, Starc taking four more for a 10-wicket match, to level the series 1-1."}]}, {"key": "Australia v New Zealand|1st Test", "winner": "", "result": "Match drawn", "pom": "Jack Clayton (Australia)", "toss": "Australia won the toss and batted", "final": [["AUS", "379 & 307/6d"], ["NZ", "480"]], "summary": "Jack Clayton scored 144 and 65 on debut, but New Zealand's 480, built on hundreds from Henry Nicholls and Tom Blundell, earned a 101-run lead. Alex Carey and Pat Cummins then batted out the final day on a flat Perth pitch.", "source": "ESPNcricinfo", "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-1st-test-1528711/match-report", "days": [{"d": 1, "date": "2026-12-09", "head": "Clayton hundred on debut", "sc": [["AUS", "294/6", "Clayton 109*, Cummins 34*"]], "top": ["Jack Clayton 109*", "Cameron Green 59", "Pat Cummins 34*"], "sum": "Jack Clayton made a century on Test debut at No. 3 and Cameron Green added 59 as Australia reached 294/6. Steve Smith was among the wickets, falling to the short ball."}, {"d": 2, "date": "2026-12-10", "head": "Nicholls leads New Zealand's reply", "sc": [["AUS", "379", ""], ["NZ", "148/2", "Nicholls 74*, O'Rourke 0*"]], "top": ["Jack Clayton 144", "Pat Cummins 51", "Henry Nicholls 74*"], "sum": "Clayton went on to 144 and Pat Cummins made 51 before Australia were all out for 379. Henry Nicholls then led New Zealand to 148/2 at stumps, with Devon Conway also passing fifty."}, {"d": 3, "date": "2026-12-11", "head": "Kiwis edge ahead", "sc": [["AUS", "379", ""], ["NZ", "383/7", "Blundell 58*, Smith 0*"]], "top": ["Henry Nicholls 125", "Tom Blundell 58*"], "sum": "Nicholls completed a hundred, making 125, and New Zealand moved four runs ahead at 383/7 by stumps. Tom Blundell was unbeaten on 58 at the close."}, {"d": 4, "date": "2026-12-12", "head": "Blundell ton, Australia fight on", "sc": [["AUS", "379 & 185/4", "Green 19*, Inglis 6*"], ["NZ", "480", ""]], "top": ["Tom Blundell 100", "Corey Rocchiccioli 4/125", "Jack Clayton 65"], "sum": "Blundell reached 100 as New Zealand were all out for 480, a lead of 101, with Rocchiccioli finishing with 4/125. Clayton followed his hundred with 65, and Australia closed on 185/4, 84 ahead."}, {"d": 5, "date": "2026-12-13", "head": "Carey and Cummins save the Test", "sc": [["AUS", "379 & 307/6d", ""], ["NZ", "480", ""]], "top": ["Alex Carey 60*", "Will O'Rourke 5/44", "Pat Cummins 16*"], "sum": "Will O'Rourke took 5/44, but Alex Carey (60 not out) and Pat Cummins batted Australia to safety before Australia declared on 307/6 and the Test was drawn. Clayton was named player of the match."}]}, {"key": "Australia v New Zealand|2nd Test", "live": true, "winner": "", "result": "Stumps, day 3: New Zealand lead by 46 runs", "pom": "", "toss": "New Zealand won the toss and batted", "final": [["NZ", "384 & 0/25"], ["AUS", "363"]], "summary": "New Zealand made 384, led by Tom Latham's 82 and 63 from No. 9 Jacob Duffy. Travis Head (151) and Josh Inglis (99) got Australia to 363, but Nathan Smith's 5/45 gave New Zealand a 21-run lead, and they were 0/25 at stumps on day 3, 46 ahead.", "source": "cricket.com.au", "url": "https://www.cricket.com.au/matches/CA:40186/australia-men-new-zealand-men-australia-v-new-zealand-tests-2026-27-men", "days": [{"d": 1, "date": "2026-12-17", "head": "Latham's 82 sets the platform", "sc": [["NZ", "240/4", "Mitchell 24*, Blundell 2*"]], "top": ["Tom Latham 82", "Devon Conway 61", "Mitchell Starc 2/46"], "sum": "Tom Latham (82) and Devon Conway (61) put on 134 for the first wicket before Mitchell Starc struck first ball after tea. Mitch Swepson took his first home Test wicket, Rachin Ravindra for 49, and New Zealand closed on 240/4 after 86 overs."}, {"d": 2, "date": "2026-12-18", "head": "Duffy's 63 lifts NZ, Head hits back", "sc": [["NZ", "384", ""], ["AUS", "108/2", "Head 65*, Smith 23*"]], "top": ["Jacob Duffy 63", "Travis Head 65*", "Starc 3/73", "Swepson 3/93"], "sum": "Australia took six wickets for 144 runs, but No.9 Jacob Duffy made 63 and added 83 with Nathan Smith (47) as New Zealand reached 384. Nathan Smith then removed Renshaw and Clayton, and Travis Head (65*) and Steve Smith (23*) took Australia to 108/2 at stumps, 276 behind."}, {"d": 3, "date": "2026-12-20", "head": "Head 151, Inglis out for 99", "sc": [["NZ", "384 & 0/25", "Latham 14*, Conway 10*"], ["AUS", "363", ""]], "top": ["Travis Head 151", "Josh Inglis 99", "Nathan Smith 5/45", "Michael Rae 4/64"], "sum": "Travis Head made 151 and Josh Inglis fell one short of a hundred, caught for 99, as Australia were bowled out for 363, 21 behind. Nathan Smith took 5/45 and Michael Rae 4/64, then Tom Latham and Devon Conway saw New Zealand to 0/25 at stumps, 46 ahead."}]}]}
+{
+ "updated": "2026-12-20T00:00:00Z",
+ "tests": [
+  {
+   "key": "Australia v Bangladesh|1st Test",
+   "winner": "BAN",
+   "result": "Bangladesh won by 9 wickets",
+   "pom": "Hasan Mahmud (Bangladesh)",
+   "toss": "Australia won the toss and batted",
+   "final": [
+    [
+     "AUS",
+     "198 & 284"
+    ],
+    [
+     "BAN",
+     "426 & 57/1"
+    ]
+   ],
+   "summary": "Bangladesh's first Test win in Australia. Hasan Mahmud's 6/55 bowled Australia out for 198, Tanzid Hasan's hundred built a 228-run lead, and Cameron Green's second-innings century only left a target of 57.",
+   "source": "ESPNcricinfo",
+   "url": "https://www.cricinfo.com/series/bangladesh-in-australia-2026-1527258/australia-vs-bangladesh-1st-test-1527273/match-report",
+   "days": [
+    {
+     "d": 1,
+     "date": "2026-08-13",
+     "head": "Australia skittled for 198",
+     "sc": [
+      [
+       "AUS",
+       "198",
+       ""
+      ],
+      [
+       "BAN",
+       "96/1",
+       "Tanzid 32*, Mominul 35*"
+      ]
+     ],
+     "top": [
+      "Hasan Mahmud 6/55",
+      "Steve Smith 71"
+     ],
+     "sum": "Australia chose to bat and were bowled out for 198 in 53 overs as Hasan Mahmud took 6/55. Only Steve Smith (71) passed 25, and Bangladesh reached 96/1 by stumps."
+    },
+    {
+     "d": 2,
+     "date": "2026-08-14",
+     "head": "Tanzid hundred puts Bangladesh in charge",
+     "sc": [
+      [
+       "AUS",
+       "198",
+       ""
+      ],
+      [
+       "BAN",
+       "351/6",
+       "Mehidy 32*, Hasan 13*"
+      ]
+     ],
+     "top": [
+      "Tanzid Hasan 101",
+      "Najmul Hossain Shanto 84"
+     ],
+     "sum": "Tanzid Hasan became the first Bangladeshi to score a Test hundred in Australia, making 101, and Najmul Hossain Shanto added 84. Bangladesh closed on 351/6, already 153 runs ahead."
+    },
+    {
+     "d": 3,
+     "date": "2026-08-15",
+     "head": "Hazlewood six, but Australia still behind",
+     "sc": [
+      [
+       "AUS",
+       "198 & 161/4",
+       "Green 43*, Carey 19*"
+      ],
+      [
+       "BAN",
+       "426",
+       ""
+      ]
+     ],
+     "top": [
+      "Josh Hazlewood 6/89",
+      "Cameron Green 43*"
+     ],
+     "sum": "Josh Hazlewood finished with 6/89 as Bangladesh were all out for 426, a lead of 228. Australia reached stumps on 161/4, still 67 behind, with Cameron Green and Alex Carey at the crease."
+    },
+    {
+     "d": 4,
+     "date": "2026-08-16",
+     "head": "Bangladesh win in Darwin",
+     "sc": [
+      [
+       "AUS",
+       "198 & 284",
+       ""
+      ],
+      [
+       "BAN",
+       "426 & 57/1",
+       ""
+      ]
+     ],
+     "win": "BAN",
+     "top": [
+      "Cameron Green 104",
+      "Mehidy Hasan Miraz 5/66",
+      "Mominul Haque 30*"
+     ],
+     "sum": "Cameron Green made 104, but Mehidy Hasan Miraz took 5/66 to bowl Australia out for 284. Bangladesh needed only 57 and got there in 14.2 overs for a nine-wicket win, their first Test win on Australian soil."
+    }
+   ]
+  },
+  {
+   "key": "Australia v Bangladesh|2nd Test",
+   "winner": "AUS",
+   "result": "Australia won by an innings and 51 runs",
+   "pom": "Mitchell Starc (Australia)",
+   "toss": "Australia won the toss and bowled",
+   "final": [
+    [
+     "BAN",
+     "64 & 95"
+    ],
+    [
+     "AUS",
+     "210"
+    ]
+   ],
+   "summary": "Australia levelled the series 1-1 inside two days. Mitchell Starc took 10/51 in the match, and Bangladesh failed to reach 100 in either innings.",
+   "source": "ESPNcricinfo",
+   "url": "https://www.cricinfo.com/series/bangladesh-in-australia-2026-1527258/australia-vs-bangladesh-2nd-test-1527274/match-report",
+   "days": [
+    {
+     "d": 1,
+     "date": "2026-08-22",
+     "head": "Starc six as Bangladesh crumble for 64",
+     "sc": [
+      [
+       "BAN",
+       "64",
+       ""
+      ],
+      [
+       "AUS",
+       "165/8",
+       "Green 51*, Lyon 10*"
+      ]
+     ],
+     "top": [
+      "Mitchell Starc 6/12",
+      "Pat Cummins 3/25",
+      "Cameron Green 51*"
+     ],
+     "sum": "Sent in, Bangladesh lasted only 34 overs, with Mitchell Starc taking 6/12 and Pat Cummins 3/25. Shoriful Islam hit back for Bangladesh, but Cameron Green's unbeaten 51 had Australia 165/8 at stumps, already 101 ahead."
+    },
+    {
+     "d": 2,
+     "date": "2026-08-23",
+     "head": "Australia win inside two days",
+     "sc": [
+      [
+       "BAN",
+       "64 & 95",
+       ""
+      ],
+      [
+       "AUS",
+       "210",
+       ""
+      ]
+     ],
+     "win": "AUS",
+     "top": [
+      "Shoriful Islam 7/48",
+      "Mitchell Starc 4/39",
+      "Pat Cummins 3/10",
+      "Nathan Lyon 3/25"
+     ],
+     "sum": "Australia were all out for 210, with Green on 67 and Shoriful Islam finishing with 7/48. Bangladesh were then bowled out for 95, Starc taking four more for a 10-wicket match, to level the series 1-1."
+    }
+   ]
+  },
+  {
+   "key": "Australia v New Zealand|1st Test",
+   "winner": "",
+   "result": "Match drawn",
+   "pom": "Jack Clayton (Australia)",
+   "toss": "Australia won the toss and batted",
+   "final": [
+    [
+     "AUS",
+     "379 & 307/6d"
+    ],
+    [
+     "NZ",
+     "480"
+    ]
+   ],
+   "summary": "Jack Clayton scored 144 and 65 on debut, but New Zealand's 480, built on hundreds from Henry Nicholls and Tom Blundell, earned a 101-run lead. Alex Carey and Pat Cummins then batted out the final day on a flat Perth pitch.",
+   "source": "ESPNcricinfo",
+   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-1st-test-1528711/match-report",
+   "days": [
+    {
+     "d": 1,
+     "date": "2026-12-09",
+     "head": "Clayton hundred on debut",
+     "sc": [
+      [
+       "AUS",
+       "294/6",
+       "Clayton 109*, Cummins 34*"
+      ]
+     ],
+     "top": [
+      "Jack Clayton 109*",
+      "Cameron Green 59",
+      "Pat Cummins 34*"
+     ],
+     "sum": "Jack Clayton made a century on Test debut at No. 3 and Cameron Green added 59 as Australia reached 294/6. Steve Smith was among the wickets, falling to the short ball."
+    },
+    {
+     "d": 2,
+     "date": "2026-12-10",
+     "head": "Nicholls leads New Zealand's reply",
+     "sc": [
+      [
+       "AUS",
+       "379",
+       ""
+      ],
+      [
+       "NZ",
+       "148/2",
+       "Nicholls 74*, O'Rourke 0*"
+      ]
+     ],
+     "top": [
+      "Jack Clayton 144",
+      "Pat Cummins 51",
+      "Henry Nicholls 74*"
+     ],
+     "sum": "Clayton went on to 144 and Pat Cummins made 51 before Australia were all out for 379. Henry Nicholls then led New Zealand to 148/2 at stumps, with Devon Conway also passing fifty."
+    },
+    {
+     "d": 3,
+     "date": "2026-12-11",
+     "head": "Kiwis edge ahead",
+     "sc": [
+      [
+       "AUS",
+       "379",
+       ""
+      ],
+      [
+       "NZ",
+       "383/7",
+       "Blundell 58*, Smith 0*"
+      ]
+     ],
+     "top": [
+      "Henry Nicholls 125",
+      "Tom Blundell 58*"
+     ],
+     "sum": "Nicholls completed a hundred, making 125, and New Zealand moved four runs ahead at 383/7 by stumps. Tom Blundell was unbeaten on 58 at the close."
+    },
+    {
+     "d": 4,
+     "date": "2026-12-12",
+     "head": "Blundell ton, Australia fight on",
+     "sc": [
+      [
+       "AUS",
+       "379 & 185/4",
+       "Green 19*, Inglis 6*"
+      ],
+      [
+       "NZ",
+       "480",
+       ""
+      ]
+     ],
+     "top": [
+      "Tom Blundell 100",
+      "Corey Rocchiccioli 4/125",
+      "Jack Clayton 65"
+     ],
+     "sum": "Blundell reached 100 as New Zealand were all out for 480, a lead of 101, with Rocchiccioli finishing with 4/125. Clayton followed his hundred with 65, and Australia closed on 185/4, 84 ahead."
+    },
+    {
+     "d": 5,
+     "date": "2026-12-13",
+     "head": "Carey and Cummins save the Test",
+     "sc": [
+      [
+       "AUS",
+       "379 & 307/6d",
+       ""
+      ],
+      [
+       "NZ",
+       "480",
+       ""
+      ]
+     ],
+     "top": [
+      "Alex Carey 60*",
+      "Will O'Rourke 5/44",
+      "Pat Cummins 16*"
+     ],
+     "sum": "Will O'Rourke took 5/44, but Alex Carey (60 not out) and Pat Cummins batted Australia to safety before Australia declared on 307/6 and the Test was drawn. Clayton was named player of the match."
+    }
+   ]
+  },
+  {
+   "key": "Australia v New Zealand|2nd Test",
+   "live": true,
+   "winner": "",
+   "result": "Stumps, day 3: New Zealand lead by 46 runs",
+   "pom": "",
+   "toss": "New Zealand won the toss and batted",
+   "final": [
+    [
+     "NZ",
+     "384 & 0/25"
+    ],
+    [
+     "AUS",
+     "363"
+    ]
+   ],
+   "summary": "New Zealand made 384, led by Tom Latham's 82 and 63 from No. 9 Jacob Duffy. Travis Head (151) and Josh Inglis (99) got Australia to 363, but Nathan Smith's 5/45 gave New Zealand a 21-run lead, and they were 0/25 at stumps on day 3, 46 ahead.",
+   "source": "cricket.com.au",
+   "url": "https://www.cricket.com.au/matches/CA:40186/australia-men-new-zealand-men-australia-v-new-zealand-tests-2026-27-men",
+   "days": [
+    {
+     "d": 1,
+     "date": "2026-12-17",
+     "head": "Latham's 82 sets the platform",
+     "sc": [
+      [
+       "NZ",
+       "240/4",
+       "Mitchell 24*, Blundell 2*"
+      ]
+     ],
+     "top": [
+      "Tom Latham 82",
+      "Devon Conway 61",
+      "Mitchell Starc 2/46"
+     ],
+     "sum": "Tom Latham (82) and Devon Conway (61) put on 134 for the first wicket before Mitchell Starc struck first ball after tea. Mitch Swepson took his first home Test wicket, Rachin Ravindra for 49, and New Zealand closed on 240/4 after 86 overs."
+    },
+    {
+     "d": 2,
+     "date": "2026-12-18",
+     "head": "Duffy's 63 lifts NZ, Head hits back",
+     "sc": [
+      [
+       "NZ",
+       "384",
+       ""
+      ],
+      [
+       "AUS",
+       "108/2",
+       "Head 65*, Smith 23*"
+      ]
+     ],
+     "top": [
+      "Jacob Duffy 63",
+      "Travis Head 65*",
+      "Starc 3/73",
+      "Swepson 3/93"
+     ],
+     "sum": "Australia took six wickets for 144 runs, but No.9 Jacob Duffy made 63 and added 83 with Nathan Smith (47) as New Zealand reached 384. Nathan Smith then removed Renshaw and Clayton, and Travis Head (65*) and Steve Smith (23*) took Australia to 108/2 at stumps, 276 behind."
+    },
+    {
+     "d": 3,
+     "date": "2026-12-20",
+     "head": "Head 151, Inglis out for 99",
+     "sc": [
+      [
+       "NZ",
+       "384 & 0/25",
+       "Latham 14*, Conway 10*"
+      ],
+      [
+       "AUS",
+       "363",
+       ""
+      ]
+     ],
+     "top": [
+      "Travis Head 151",
+      "Josh Inglis 99",
+      "Nathan Smith 5/45",
+      "Michael Rae 4/64"
+     ],
+     "sum": "Travis Head made 151 and Josh Inglis fell one short of a hundred, caught for 99, as Australia were bowled out for 363, 21 behind. Nathan Smith took 5/45 and Michael Rae 4/64, then Tom Latham and Devon Conway saw New Zealand to 0/25 at stumps, 46 ahead."
+    }
+   ]
+  }
+ ],
+ "wb": [
+  {
+   "key": "Australia v England ODIs|1st ODI",
+   "winner": "AUS",
+   "final": [
+    [
+     "ENG",
+     "131 (33.4 ov)"
+    ],
+    [
+     "AUS",
+     "132/3 (23.3 ov)"
+    ]
+   ],
+   "result": "Australia won by 7 wickets",
+   "toss": "Australia won the toss and fielded",
+   "pom": "Mahli Beardman",
+   "top": [
+    "Mahli Beardman 6/24",
+    "Mitch Marsh 50 (30)",
+    "Gus Atkinson 29* (32)"
+   ],
+   "summary": "Mahli Beardman's 6/24 tore through England, who were all out for 131 in 34 overs. Mitch Marsh's 30-ball half-century got Australia home with more than 26 overs to spare.",
+   "url": "https://www.cricket.com.au/matches/CA:40177",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England ODIs|2nd ODI",
+   "winner": "ENG",
+   "final": [
+    [
+     "ENG",
+     "355/6 (50 ov)"
+    ],
+    [
+     "AUS",
+     "220 (44.3 ov)"
+    ]
+   ],
+   "result": "England won by 135 runs",
+   "toss": "Australia won the toss and fielded",
+   "pom": "Tom Banton",
+   "top": [
+    "Tom Banton 121 (99)",
+    "Jordan Cox 67 (49)",
+    "Gus Atkinson 4/28",
+    "Cameron Green 64 (82)"
+   ],
+   "summary": "Tom Banton's 121 and Jordan Cox's quick 67 lifted England to 355/6. Cameron Green and Matt Renshaw both passed 60, but Gus Atkinson's 4/28 bowled Australia out for 220 to level the series.",
+   "url": "https://www.cricket.com.au/matches/CA:40178",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England ODIs|3rd ODI",
+   "winner": "ENG",
+   "final": [
+    [
+     "ENG",
+     "328 (48.3 ov)"
+    ],
+    [
+     "AUS",
+     "231 (46.5 ov)"
+    ]
+   ],
+   "result": "England won by 97 runs and took the series 2–1",
+   "toss": "England won the toss and batted",
+   "pom": "Ben Duckett",
+   "top": [
+    "Ben Duckett 133 (115)",
+    "Jack Edwards 4/31",
+    "Sonny Baker 4/45",
+    "Will Jacks 59 (48)"
+   ],
+   "summary": "Ben Duckett's 133 drove England to 328, with Jack Edwards' 4/31 the pick of Australia's bowlers. The chase never got going and Sonny Baker's 4/45 had Australia out for 231.",
+   "url": "https://www.cricket.com.au/matches/CA:40179",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England T20Is|1st T20I",
+   "winner": "AUS",
+   "final": [
+    [
+     "ENG",
+     "187/9 (20 ov)"
+    ],
+    [
+     "AUS",
+     "191/7 (19.5 ov)"
+    ]
+   ],
+   "result": "Australia won by 3 wickets",
+   "toss": "Australia won the toss and fielded",
+   "pom": "Nikhil Chaudhary",
+   "top": [
+    "Nikhil Chaudhary 66 (38) & 2/21",
+    "Harry Brook 65 (28)",
+    "Mitch Marsh 37 (32)"
+   ],
+   "summary": "Harry Brook's 28-ball 65 powered England to 187/9. Nikhil Chaudhary's 66 off 38 led the chase and Australia got there with one ball left.",
+   "url": "https://www.cricket.com.au/matches/CA:40180",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England T20Is|2nd T20I",
+   "winner": "ENG",
+   "final": [
+    [
+     "AUS",
+     "184/8 (20 ov)"
+    ],
+    [
+     "ENG",
+     "188/2 (13.1 ov)"
+    ]
+   ],
+   "result": "England won by 8 wickets",
+   "toss": "Australia won the toss and batted",
+   "pom": "Aneurin Donald",
+   "top": [
+    "Aneurin Donald 85 (32)",
+    "Phil Salt 58 (30)",
+    "Nikhil Chaudhary 45 (35)"
+   ],
+   "summary": "Australia posted 184/8, but Aneurin Donald's 32-ball 85 and Phil Salt's 58 blew the chase open. England won with 41 balls to spare.",
+   "url": "https://www.cricket.com.au/matches/CA:40181",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England T20Is|3rd T20I",
+   "winner": "ENG",
+   "final": [
+    [
+     "AUS",
+     "108 (16.5 ov)"
+    ],
+    [
+     "ENG",
+     "93/3 (8.5 ov)"
+    ]
+   ],
+   "result": "England won by 7 wickets (DLS)",
+   "toss": "England won the toss and fielded",
+   "pom": "Jamie Overton",
+   "top": [
+    "Jamie Overton 5/12",
+    "Jordan Cox 33* (14)",
+    "Riley Meredith 3/30"
+   ],
+   "summary": "Jamie Overton's 5/12 sent Australia tumbling to 108 all out. England reached their rain-reduced target inside nine overs.",
+   "url": "https://www.cricket.com.au/matches/CA:40182",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England T20Is|4th T20I",
+   "winner": "ENG",
+   "final": [
+    [
+     "ENG",
+     "181/7 (20 ov)"
+    ],
+    [
+     "AUS",
+     "174/7 (20 ov)"
+    ]
+   ],
+   "result": "England won by 7 runs and clinched the series",
+   "toss": "England won the toss and batted",
+   "pom": "Mitch Marsh",
+   "top": [
+    "Mitch Marsh 119 (57)",
+    "Sam Curran 50* (28)",
+    "Henry Crocombe 3/28"
+   ],
+   "summary": "Sam Curran's unbeaten 50 lifted England to 181/7. Mitch Marsh's career-best 119 off 57 almost won it on his own, but Australia finished seven runs short.",
+   "url": "https://www.cricket.com.au/matches/CA:40183",
+   "source": "cricket.com.au"
+  },
+  {
+   "key": "Australia v England T20Is|5th T20I",
+   "winner": "AUS",
+   "final": [
+    [
+     "AUS",
+     "164 (19.4 ov)"
+    ],
+    [
+     "ENG",
+     "131 (19.2 ov)"
+    ]
+   ],
+   "result": "Australia won by 33 runs; England took the series 3–2",
+   "toss": "Australia won the toss and batted",
+   "pom": "Mitch Marsh",
+   "top": [
+    "Mitch Marsh 105 (58)",
+    "Joel Davies 3/12",
+    "Sam Curran 44 (29)"
+   ],
+   "summary": "Mitch Marsh made 105 off 58, his second straight T20I hundred, in Australia's 164. Joel Davies took 3/12 as England were bowled out for 131.",
+   "url": "https://www.cricket.com.au/matches/CA:40184",
+   "source": "cricket.com.au"
+  }
+ ]
+}

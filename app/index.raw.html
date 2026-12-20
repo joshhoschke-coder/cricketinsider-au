@@ -223,8 +223,9 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
  <section class="panel" id="home-tests" hidden></section>
  <section class="panel" id="calendar">
   <h2>Season calendar</h2>
-  <p class="sub">All 44 games from 12 December to the Final on 26 January, by day, in Sydney time (AEDT). Australia's men's Tests are shown day by day too. Tap a game or Test to open it in Fixtures. Broadcast on Seven, 7plus, Fox Sports and Kayo.</p>
-  <div class="rchips" id="cal-tabs" role="group" aria-label="Choose a month"></div>
+  <p class="sub">Every BBL|16 game, Australia men's Test day and Sheffield Shield day, week by week in Sydney time (AEDT). It opens on the week of the next match. Tap one to open it in Fixtures.</p>
+  <div class="rchips" id="cal-tabs" role="group" aria-label="Show competitions"></div>
+  <div class="cal-nav"><button type="button" class="cal-arw" id="cal-prev" aria-label="Previous week">‹</button><b id="cal-wk" aria-live="polite"></b><button type="button" class="cal-arw" id="cal-next" aria-label="Next week">›</button><button type="button" class="nmore cal-now" id="cal-now">Next match</button></div>
   <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
   <div class="cal" id="cal-grid"></div>
  </section>
@@ -262,7 +263,9 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .more:hover{background:var(--goldsoft)}
 </style>
 <section class="page" id="clubs" hidden aria-labelledby="nav-clubs">
- <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each BBL club's games, results and full squad, with every Sheffield Shield state further down.</p></div>
+ <div class="rchips clubs-tog" id="clubs-tog" role="group" aria-label="Choose a competition"><button type="button" class="rchip" data-ct="BBL" aria-pressed="true">BBL|16</button><button type="button" class="rchip" data-ct="SHD" aria-pressed="false">Sheffield Shield</button></div>
+ <div class="bbl-clubs" id="bbl-clubs">
+ <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each BBL club's games, results and full squad. Switch to Sheffield Shield above for the six states.</p></div>
  <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
  <div class="tbanner" id="team-banner"></div>
  <section class="panel" id="team-games">
@@ -291,7 +294,8 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
   <div class="rchips" id="role-chips" role="group" aria-label="Show players by role"></div>
   <div id="club-list"></div>
  </section>
- <div class="sh-clubs" id="sh-clubs">
+ </div>
+ <div class="sh-clubs" id="sh-clubs" hidden>
   <div class="ptitle"><span class="kick">Sheffield Shield</span><div class="pt-row"><h2>Pick a state</h2><div class="fav-row"><button type="button" class="fav" id="shfav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="shfav-lbl">Make this my team</span></button></div></div><p>Each state's 2026-27 Shield games, results and ladder spot. The Shield returns on 8 February.</p></div>
   <div class="tgrid tgrid6" id="sh-grid" role="group" aria-label="Choose a state"></div>
   <div class="tbanner" id="sh-banner"></div>
@@ -304,7 +308,9 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
  </div>
 </section>
 <style>
-.sh-clubs{margin-top:12px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.sh-clubs{display:flex;flex-direction:column;gap:24px}.sh-clubs[hidden],.bbl-clubs[hidden]{display:none}
+.bbl-clubs{display:flex;flex-direction:column;gap:24px}
+.clubs-tog{margin:0}
 .tgrid.tgrid6{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
 .tg-out.d{background:rgba(169,184,204,.18);color:var(--fg)}
 </style>
@@ -374,6 +380,9 @@ button.cg:hover{border-color:var(--gold)}
 .shc .fc-t>span{font-size:15px;line-height:1.15;min-width:0}.shc .fc-t em{white-space:nowrap;flex:none}
 .lad td.lclub span.shs{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:130px}.lad td.lclub .shs>span{display:flex;flex-direction:column;line-height:1.1}
 .lad-tog{margin:-8px 0 0}
+.cal-nav{display:flex;align-items:center;gap:10px;margin:12px 0 10px;flex-wrap:wrap}.cal-nav b{min-width:0;font-size:16px;font-weight:800;flex:1;text-align:center}
+.cal-arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font-size:24px;line-height:1}.cal-arw:hover:not([disabled]){border-color:var(--gold)}.cal-arw[disabled]{opacity:.35;cursor:default}
+.cal-now{margin:0;min-height:40px}
 .cg.tcg{border-color:rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,205,0,.08),transparent 60%),var(--panel)}.cg.tcg .cg-top b{color:#F4F6F8}.cg-fn{font-weight:900;font-size:14px}
 @media(max-width:760px){
  .cal-head{display:none}.cal{grid-template-columns:1fr;gap:6px}.cd.pad{display:none}
@@ -807,25 +816,40 @@ const shCg=({x,n})=>{const last=x.done&&(sDay(x.st)===x.en||n===Math.round((Date
  const byDay={};for(const f of F){const[d,m]=f[1].split("/").map(Number),y=m===12?2026:2027;(byDay[key(y,m-1,d)]||(byDay[key(y,m-1,d)]=[])).push(f)}
  const fin={};for(const x of FIN)fin[x[0]]=x;
  const todayK=(()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return p}catch(e){return ""}})();
- let mi=Math.max(0,MONTHS.findIndex(x=>todayK.startsWith(`${x[0]}-${String(x[1]+1).padStart(2,"0")}`)));if(!todayK||mi<0)mi=2;
+ /* week view: Monday of each week, from the Shield's first round to its final */
+ const W0=Date.parse("2026-10-05T00:00:00Z"),W1=Date.parse("2027-03-29T00:00:00Z");
+ const monOf=k=>{const t=Date.parse(k+"T00:00:00Z"),d=new Date(t).getUTCDay();return t-((d+6)%7)*864e5};
+ const CF=[["ALL","All"],["BBL","BBL|16"],["TEST","Tests"],["SHD","Sheffield Shield"]];
+ let calF="ALL";try{const v=localStorage.getItem("ci_calf");if(CF.some(c=>c[0]===v))calF=v}catch(e){}
+ const tdaysAll=()=>{const o={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
+   while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(o[k]||(o[k]=[])).push({s,m:mt,n});t+=864e5;n++}}return o};
+ const nextWeek=()=>{const now=Date.now(),c=[];
+  if(calF==="ALL"||calF==="BBL"){const f=F.find(f=>ko(f)>now&&!RES[f[0]]);if(f){const[d,m]=f[1].split("/").map(Number);c.push(key(m===12?2026:2027,m-1,d))}for(const k in fin)if(k>todayK)c.push(k)}
+  if(calF==="ALL"||calF==="TEST"){for(const k in tdaysAll())if(k>todayK)c.push(k)}
+  if(calF==="ALL"||calF==="SHD"){const sd=shDays();for(const k in sd)if(k>todayK&&sd[k].some(x=>!x.x.done))c.push(k)}
+  c.sort();const k=c[0]||todayK||"2026-12-14";return Math.min(W1,Math.max(W0,monOf(k)))};
+ let wk=null;
  const tabs=document.getElementById("cal-tabs");
  const gameHtml=f=>{const r=RES[f[0]];const w=r&&r.winner;
   const team=k=>`<span class="cg-t${w?(w===k?" won":" lost"):""}"><i style="background:${T[k].c}"></i>${T[k].s}</span>`;
   return `<button type="button" class="cg" data-m="${f[0]}" aria-label="Match ${f[0]}: ${T[f[2]].n} v ${T[f[3]].n}, ${f[5]}, ${V[f[4]]}"><span class="cg-top"><b>${f[5]}</b>${f[6]?`<em>${esc(f[6])}</em>`:""}</span>${team(f[2])}<span class="cg-v">v</span>${team(f[3])}<span class="cg-ven">${V[f[4]]}</span>${r?`<span class="cg-res">${w&&T[w]?T[w].s+" won":esc(r.margin||"No result")}</span>`:""}</button>`};
  const testCg=({s,m,n})=>{const tk=s.s+"|"+m[0],td=TST[tk],dd=td&&td.days.find(x=>x.d===n),[a,b]=s.c,last=dd&&n===td.days.length&&!td.live;
   return `<button type="button" class="cg tcg" data-tk="${esc(tk)}" aria-label="${esc(s.s)}, ${esc(m[0])}, day ${n}, ${esc(m[3])}. Open in Fixtures"><span class="cg-top"><b>Test · Day ${n}</b>${n===1?`<em>${stT(m[1])}</em>`:""}</span><span class="cg-t"><i style="background:${CTRY[a][1]}"></i>${cName(a)}</span><span class="cg-v">v</span><span class="cg-t"><i style="background:${CTRY[b][1]}"></i>${cName(b)}</span><span class="cg-ven">${esc(m[0])} · ${esc(m[3])}</span>${dd?`<span class="cg-res">${last?"Result":"Stumps"}: ${esc(dd.sc.map(i=>cName(i[0])+" "+i[1]).join(", "))}</span>`:""}</button>`};
- window.drawCal=()=>{const[y,m,name]=MONTHS[mi];
-  const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
-   while(new Date(t).toISOString().slice(0,10)<=b&&n<8){const k=new Date(t).toISOString().slice(0,10);(tdays[k]||(tdays[k]=[])).push({s,m:mt,n});t+=864e5;n++}}
-  const SHDAY=shDays();
-  tabs.innerHTML=MONTHS.map((x,i)=>`<button type="button" class="rchip" data-i="${i}" aria-pressed="${i===mi}">${x[2]} ${x[0]}</button>`).join("");
-  const first=new Date(Date.UTC(y,m,1)),lead=(first.getUTCDay()+6)%7,days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
-  let html="";for(let i=0;i<lead;i++)html+=`<div class="cd pad" aria-hidden="true"></div>`;
-  for(let d=1;d<=days;d++){const k=key(y,m,d),gs=byDay[k]||[],fx=fin[k],dow=DAYS[new Date(Date.UTC(y,m,d)).getUTCDay()];
-   const ts=tdays[k]||[],sh=SHDAY[k]||[],on=gs.length||fx||ts.length||sh.length;
-   html+=`<div class="cd${on?" on":" off"}${!on&&(k<"2026-12-12"||k>"2027-01-26")?" out":""}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${name.slice(0,3)}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
+ window.drawCal=()=>{if(wk==null)wk=nextWeek();const tdays=tdaysAll(),SHDAY=shDays(),sb=calF==="ALL"||calF==="BBL",st=calF==="ALL"||calF==="TEST",ss=calF==="ALL"||calF==="SHD";
+  tabs.innerHTML=CF.map(([v,l])=>`<button type="button" class="rchip" data-cf="${v}" aria-pressed="${v===calF}">${l}</button>`).join("");
+  const lab=t=>{const d=new Date(t);return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`};
+  document.getElementById("cal-wk").textContent=`${lab(wk)} – ${lab(wk+6*864e5)} ${new Date(wk+6*864e5).getUTCFullYear()}`;
+  document.getElementById("cal-prev").disabled=wk<=W0;document.getElementById("cal-next").disabled=wk>=W1;
+  let html="";
+  for(let i=0;i<7;i++){const dt=new Date(wk+i*864e5),k=dt.toISOString().slice(0,10),d=dt.getUTCDate(),dow=DAYS[dt.getUTCDay()];
+   const gs=sb?byDay[k]||[]:[],fx=sb?fin[k]:null,ts=st?tdays[k]||[]:[],sh=ss?SHDAY[k]||[]:[],on=gs.length||fx||ts.length||sh.length;
+   html+=`<div class="cd${on?" on":" off"}${k===todayK?" today":""}"><div class="cd-n"><b>${d}</b><span class="cd-w">${dow} ${d} ${MON[dt.getUTCMonth()]}</span>${k===todayK?'<span class="cd-today">Today</span>':""}</div>
     <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${sh.map(shCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span><span class="cg-ven">Venue to be confirmed</span></div>`:""}${on?"":'<span class="cd-none">No games</span>'}</div></div>`}
   document.getElementById("cal-grid").innerHTML=html};
+ document.getElementById("cal-prev").addEventListener("click",()=>{wk=Math.max(W0,wk-7*864e5);window.drawCal()});
+ document.getElementById("cal-next").addEventListener("click",()=>{wk=Math.min(W1,wk+7*864e5);window.drawCal()});
+ document.getElementById("cal-now").addEventListener("click",()=>{wk=nextWeek();window.drawCal()});
+ window.calRefresh=()=>{wk=nextWeek();window.drawCal()};
  /* Home: the next 7 days from today (Sydney), every BBL game, Test day and final */
  window.weekCal=()=>{const tK=(()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return todayK}})();
   const tdays={};for(const s of INTL.filter(x=>x.k==="TEST"))for(const mt of s.m){const a=mt[1].slice(0,10),b=(mt[2]||a).slice(0,10);let t=Date.parse(a+"T00:00:00Z"),n=1;
@@ -836,7 +860,7 @@ const shCg=({x,n})=>{const last=x.done&&(sDay(x.st)===x.en||n===Math.round((Date
    html+=`<div class="cd${on?" on":" off"}${i===0?" today":""}"><div class="cd-n"><span class="st-dw">${lab}</span><b>${d} ${MON[dt.getUTCMonth()]}</b></div>
     <div class="cd-g">${gs.map(gameHtml).join("")}${ts.map(testCg).join("")}${sh.map(shCg).join("")}${fx?`<div class="cg fin"><span class="cg-top"><b>Finals</b></span><span class="cg-fn">${fx[1]}</span><span class="cg-ven">${fx[2]}</span></div>`:""}${on?"":'<span class="st-free">No games</span>'}</div></div>`}
   return {html,any}};
- tabs.addEventListener("click",e=>{const b=e.target.closest(".rchip");if(!b)return;mi=+b.dataset.i;window.drawCal()});
+ tabs.addEventListener("click",e=>{const b=e.target.closest(".rchip[data-cf]");if(!b)return;calF=b.dataset.cf;try{localStorage.setItem("ci_calf",calF)}catch(e){}wk=nextWeek();window.drawCal()});
  document.getElementById("cal-grid").addEventListener("click",e=>{const sb=e.target.closest(".cg.scg[data-sh]");if(sb){window.openShieldFx(sb.dataset.sh);return}const tb=e.target.closest(".cg.tcg[data-tk]");if(tb){if(window.openTestFx)window.openTestFx(tb.dataset.tk);return}const b=e.target.closest(".cg[data-m]");if(b)window.openGame(+b.dataset.m)});
 }
 /* open one BBL game in Fixtures, from anywhere on the page */
@@ -990,7 +1014,7 @@ const testCaption=(t,s,m,d)=>{const last=(d.d===t.days.length&&!t.live),[a,b]=s.
  L.push("",d.sum,"",last?"Who was your standout? 👇":`Who's on top after Day ${d.d}? 👇`,"");
  L.push([`#${a}v${b}`,"#TestCricket","#Cricket",window.tagOf(cName(a)),window.tagOf(cName(b))].join(" "));return L.join("\n")};
 fetch("tests.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TST={};for(const t of (j.tests||[]))if(t&&t.key&&Array.isArray(t.days))TST[t.key]=t;WBR={};for(const w of (j.wb||[]))if(w&&w.key)WBR[w.key]=w;if(comp==="TEST"||comp==="WB")drawFx();drawHomeTests();if(window.drawCal)window.drawCal()}).catch(()=>{});
-fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawShClubs)window.drawShClubs();if(window.drawStart)window.drawStart()}).catch(()=>{});
+fetch("shield.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SHD={m:(j.matches||[]).slice().sort((a,b)=>a.st.localeCompare(b.st)),lad:j.ladder||[],url:j.url||""};if(comp==="SHD")drawFx();if(window.calRefresh)window.calRefresh();else if(window.drawCal)window.drawCal();if(window.drawShLadder)window.drawShLadder();if(window.drawShClubs)window.drawShClubs();if(window.drawStart)window.drawStart()}).catch(()=>{});
 /* Upcoming page: the Test on now (or the last one played) and the next Test, with the day-by-day summary */
 let homeTest=null;
 const drawHomeTests=()=>{const box=document.getElementById("home-tests");if(!box)return;const now=Date.now(),list=[];
@@ -1304,6 +1328,11 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  fav.addEventListener("click",()=>{setMySh(MYSH===ST?null:ST);window.drawShClubs();if(window.drawShLadder)window.drawShLadder();if(window.drawStart)window.drawStart();if(window.drawShMine)window.drawShMine()});
  document.getElementById("sh-team-games").addEventListener("click",e=>{const b=e.target.closest(".tg-row[data-shg]");if(b)window.openShieldFx(b.dataset.shg)});
  window.drawShClubs();}
+/* Clubs page toggle: BBL|16 or Sheffield Shield */
+{const tog=document.getElementById("clubs-tog");let ct="BBL";try{const v=localStorage.getItem("ci_clubs");if(v==="SHD"||v==="BBL")ct=v}catch(e){}
+ const setCt=v=>{ct=v;try{localStorage.setItem("ci_clubs",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.ct===v);
+  document.getElementById("bbl-clubs").hidden=v!=="BBL";document.getElementById("sh-clubs").hidden=v!=="SHD"};
+ tog.addEventListener("click",e=>{const b=e.target.closest("button[data-ct]");if(b)setCt(b.dataset.ct)});setCt(ct);window.setClubsTab=setCt;}
 /* Sheffield Shield ladder from shield.json */
 window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
  const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
@@ -1446,7 +1475,7 @@ window.drawCal();
   if(e.target.closest("#st-shlad")){if(window.setLadderTab)window.setLadderTab("SHD");return}
   const mvb=e.target.closest("[data-mvt]");if(mvb){TEAM=mvb.dataset.mvt;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();location.hash="clubs";return}
   if(e.target.closest("#st-mv-club")){TEAM=MYTEAM;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam();return}
-  if(e.target.closest("#st-club")){TEAM=MYTEAM;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam()}});
+  if(e.target.closest("#st-club")){if(window.setClubsTab)window.setClubsTab("BBL");TEAM=MYTEAM;try{drawFav();drawClubs()}catch(e){}if(window.drawTeam)window.drawTeam()}});
  document.getElementById("fav-btn").addEventListener("click",()=>drawStart());
  for(const fn of ["drawLadder","drawCal"]){const o=window[fn];if(typeof o==="function")window[fn]=function(){const r=o.apply(this,arguments);try{drawStart()}catch(e){}return r}}
  fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SNEWS=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));sLoaded=true;drawStart()}).catch(()=>{document.getElementById("st-nlist").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});

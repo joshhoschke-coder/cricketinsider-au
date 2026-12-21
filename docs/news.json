@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-21T07:08:19Z",
+ "updated": "2026-12-21T09:12:52Z",
  "stories": [
+  {
+   "id": "c94",
+   "headline": "Sydney Sixers v Melbourne Renegades: match preview",
+   "url": "https://www.cricket.com.au/news/4626749/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Renegades"
+   ],
+   "summary": "cricket.com.au previews Match 9 at the SCG on 22 December: Chris Jordan comes into the Sixers' side for his first game of the season after his ILT20 campaign ended, while Michael Archer replaces Brendan Doggett for the Renegades after Doggett was called into Australia's Test squad as cover.",
+   "league": "BBL"
+  },
   {
    "id": "c93",
    "headline": "Morris record haul sets stage for massive Perth win",
@@ -805,19 +819,6 @@
     "Hurricanes"
    ],
    "summary": "Fresh from a player-of-the-match debut on home soil in the T20I series against England, spinning all-rounder Nikhil Chaudhary has set his sights on World Cups and the Olympics. First up he is expected to be a key man for the Hurricanes, who open against the Heat on Thursday.",
-   "league": "BBL"
-  },
-  {
-   "id": "c46",
-   "headline": "Scorchers embrace familiar feeling to go again in BBL|16",
-   "url": "https://www.cricket.com.au/news/4621920/perth-scorchers-bbl16-big-bash-league-season-preview-defending-champions-chennai-opener-marsh-turner-donald-beardman-morris-richardson-connolly",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers"
-   ],
-   "summary": "Ashton Turner's Scorchers start the summer as defending champions again after a record sixth title. They have lost some big names over the off-season but added more flexibility to the squad.",
    "league": "BBL"
   },
   {

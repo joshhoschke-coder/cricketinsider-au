@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T11:08:08Z",
+ "updated": "2026-12-21T13:14:21Z",
  "stories": [
   {
    "id": "c94",
@@ -55,6 +55,20 @@
     "Hurricanes"
    ],
    "summary": "Lance Morris put his hand up for higher honours with the best figures of his career as the Scorchers beat the Hurricanes in Perth. His spell left Hobart well short of a competitive total and set up a comfortable chase.",
+   "league": "BBL"
+  },
+  {
+   "id": "c95",
+   "headline": "Speed demon on show as Stars wilt in BBL loss to Heat",
+   "url": "https://www.cricket.com.au/news/4626775/melbourne-stars-v-brisbane-heat-big-bash-league-bbl16-match-report-live-scores-news-highlights-maxwell-labuschagne-overton-vidler-weibgen-johnson",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Heat"
+   ],
+   "summary": "Young Heat quick Callum Vidler, bowling at close to 150km/h, took four wickets as Brisbane beat the Stars by five wickets at Junction Oval, ending Melbourne's unbeaten start to the season.",
    "league": "BBL"
   },
   {
@@ -806,19 +820,6 @@
     "Scorchers"
    ],
    "summary": "The season opener in Chennai starts at 8:10pm AEDT on Saturday. The Renegades welcome Jonny Bairstow and Michael Bracewell but are without Mustafizur Rahman, Ollie Peake and Jason Behrendorff, while the Scorchers could hand out up to five debuts with Mahli Beardman out injured.",
-   "league": "BBL"
-  },
-  {
-   "id": "c45",
-   "headline": "Eyes for the future: Chaudhary not content after breakout series",
-   "url": "https://www.cricket.com.au/news/4622022/nikhil-chaudary-australia-t20-world-cup-odi-olympics-hobart-hurricanes-big-bash-league-bbl-16",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Fresh from a player-of-the-match debut on home soil in the T20I series against England, spinning all-rounder Nikhil Chaudhary has set his sights on World Cups and the Olympics. First up he is expected to be a key man for the Hurricanes, who open against the Heat on Thursday.",
    "league": "BBL"
   },
   {

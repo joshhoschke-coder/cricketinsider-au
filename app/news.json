@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:21:09Z",
+ "updated": "2026-12-21T22:16:02Z",
  "stories": [
   {
    "id": "c94",
@@ -84,6 +84,17 @@
    ],
    "summary": "Callum Vidler's four wickets helped bowl the Stars out at Junction Oval before Hugh Weibgen's quick half-century set up the chase, giving the Heat a second straight win.",
    "league": "BBL"
+  },
+  {
+   "id": "c96",
+   "headline": "Starc out of Boxing Day Test as Aussies manage injury crisis",
+   "url": "https://www.cricket.com.au/news/4626868/mitchell-starc-ruled-out-of-boxing-day-test-australia-injury-issues-new-zealand-series-alex-carey-finger-matthew-renshaw-matt-kuhnemann-hamstring-pat-cummins-josh-hazlewood-nathan-lyon",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "A right hamstring strain ends Mitchell Starc's streak of 34 straight Tests and rules him out of the MCG, though scans were better than feared and he is an outside chance for Sydney. Alex Carey and Matthew Renshaw may still play in the last two Tests after the Adelaide loss to New Zealand.",
+   "league": "Test"
   },
   {
    "id": "c92",
@@ -807,19 +818,6 @@
     "Renegades"
    ],
    "summary": "The defending champions recovered from 4-25 to chase down the Renegades' 6-163 with four wickets and 15 balls to spare in Chennai, the first BBL game played outside Australia. Skipper Ashton Turner's unbeaten 63 off 35 earned him player of the match, with debutant Will Malajczuk finishing on 31 not out.",
-   "league": "BBL"
-  },
-  {
-   "id": "c43",
-   "headline": "Paine full of praise for old Ashes foe Stokes ahead of BBL|16",
-   "url": "https://www.cricket.com.au/news/4622044/tim-paine-full-of-praise-for-old-ashes-foe-ben-stokes-ahead-of-bbl16-australia-england-adelaide-strikers",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers"
-   ],
-   "summary": "Ben Stokes is lined up to open the batting alongside captain Matt Short as the Strikers chase a second title. Coach Tim Paine, his rival from the 2019 Ashes, now has the Headingley hero working for him in Adelaide.",
    "league": "BBL"
   },
   {

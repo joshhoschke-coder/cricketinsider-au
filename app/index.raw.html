@@ -1954,6 +1954,10 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
   };
 })();
 </script>
+<style>
+/* phones and tablets: leave room at the bottom so the floating menu never covers the end of a page */
+@media(max-width:1023px){html body .app{padding-bottom:16px!important}html body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}}
+</style>
 <!-- sticky header that shrinks once you scroll -->
 <style>
 .hs{position:sticky;top:0;z-index:40;transition:padding .28s ease,background-color .28s ease,box-shadow .28s ease;background-color:rgba(10,26,47,0);box-shadow:0 0 0 100vmax rgba(10,26,47,0);clip-path:inset(0 -100vmax)}

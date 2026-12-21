@@ -44,7 +44,7 @@ def main():
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}</style>
+<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}@media(max-width:1023px){{.app{{padding-bottom:8px!important}}.site-foot{{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}}}</style>
 '''
     page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL, Tests &amp; Sheffield Shield</title>', page, count=1, flags=re.S)
     page = page.replace('</head>', head + '</head>', 1)

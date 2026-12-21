@@ -490,13 +490,6 @@ button.fxc{cursor:pointer}button.fxc:hover{border-color:var(--gold)}button.fxc:f
 .fc-ven{font-size:12.5px;color:var(--muted);line-height:1.3}
 .fc-res{font-size:13px;color:#4ADE80}
 .fc-go{margin-top:auto;padding-top:4px;font-size:12px;font-weight:800;color:var(--gold)}.fc-go::after{content:" →"}.fxc.open .fc-go::after{content:" ↑"}
-.xi{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:14px;background:rgba(255,255,255,.03)}
-.xi-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}.xi-h b{font-size:14px}.xi-h span{font-size:11.5px;color:var(--muted)}
-.xi-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.xi-t{min-width:0}.xi-t h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:6px}.xi-t h4 i{width:4px;height:14px;border-radius:2px;display:inline-block}
-.xi ol{margin:0;padding:0 0 0 22px;font-size:13px;line-height:1.55}.xi ol li::marker{color:var(--muted);font-size:11.5px}.xi .pbtn{font-size:13px}
-.xi .tg{margin-left:6px;padding:1px 6px;border-radius:6px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(245,184,0,.16);color:var(--gold,#F5B800);vertical-align:1px}.xi-toss{margin:-2px 0 10px;font-size:12.5px;color:var(--muted)}.xi-toss b{color:var(--gold,#F5B800)}.xi-x{margin:6px 0 0;font-size:12px;color:var(--muted)}.xi-x b{color:var(--fg);font-weight:600}
-.fc-xi{display:inline-block;align-self:flex-start;width:max-content;margin:2px 0 4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(31,184,106,.16);color:#1FB86A}
-@media(max-width:600px){.xi-g{grid-template-columns:1fr}}
 .fx-det{grid-column:1/-1;min-width:0}.fx-det>.msum,.fx-det>.h2h,.fx-det>div{margin-left:0;margin-right:0}
 @media(max-width:600px){.fxc{padding:10px;border-radius:14px}.fc-t>span{font-size:15.5px}.fc-t small{font-size:9.5px}.fc-t{flex-wrap:wrap;column-gap:8px}.fc-t>span{flex:1 1 0}.fc-t em{font-size:14px;flex-basis:100%;margin-left:13px}.fc-top{font-size:11.5px}.fc-ven{font-size:11.5px}}
 </style>
@@ -1013,17 +1006,6 @@ const h2h=(a,b,cut)=>allM().filter(m=>(!cut||m[0]<cut)&&((m[3]===a&&m[5]===b)||(
 const form=(k,cut)=>allM().filter(m=>(!cut||m[0]<cut)&&(m[3]===k||m[5]===k)).slice(0,5).reverse();
 const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmtD=d=>{const[y,m,dd]=d.split("-").map(Number);return `${dd} ${MN[m-1]} ${y}`};
-/* Named teams, newest first. p: batting order; db: designated batter; df: designated fielder; bio: names with a player bio */
-const XI={
- 8:{src:"SC Playbook – Cricket, 21 Dec 6:45pm",toss:"Heat won the toss and chose to bowl",
-  STA:{p:["Sam Harper","Paul Walter","Mac Wright","Blake Macdonald","Hilton Cartwright","Matthew Spoors","Glenn Maxwell","Jamie Overton","Craig Overton","Todd Murphy","Peter Siddle"],x:"No designated batter or fielder"},
-  HEA:{p:["Hugh Weibgen","Usman Khawaja","Tim Robinson","Nathan McSweeney","Marnus Labuschagne","Bevon Jacobs","Max Bryant","Gurinder Sandhu","Callum Vidler","Spencer Johnson","Tom Balkin"],db:"Usman Khawaja",df:"Jimmy Peirson"}}
-};
-const XIBIO=new Set(["STA|Sam Harper","STA|Mac Wright","STA|Blake Macdonald","STA|Hilton Cartwright","STA|Matthew Spoors","STA|Glenn Maxwell","STA|Jamie Overton","STA|Craig Overton","STA|Todd Murphy","STA|Peter Siddle","HEA|Hugh Weibgen","HEA|Usman Khawaja","HEA|Tim Robinson","HEA|Nathan McSweeney","HEA|Marnus Labuschagne","HEA|Bevon Jacobs","HEA|Max Bryant","HEA|Gurinder Sandhu","HEA|Callum Vidler","HEA|Spencer Johnson","HEA|Tom Balkin","HEA|Jimmy Peirson"]);
-const xiHtml=f=>{const x=XI[f[0]];if(!x)return "";
- const nm=(k,n)=>XIBIO.has(k+"|"+n)?`<button type="button" class="pbtn" data-pt="${k}" data-pn="${esc(n)}" aria-haspopup="dialog" title="Bio and BBL|15 stats">${esc(n)}</button>`:esc(n);
- const col=k=>{const t=x[k];if(!t)return "";return `<div class="xi-t"><h4><i style="background:${T[k].c}"></i>${T[k].s}</h4><ol>${t.p.map(n=>`<li>${nm(k,n)}${t.db===n?'<span class="tg">Designated batter</span>':""}</li>`).join("")}</ol>${t.df?`<p class="xi-x">Designated fielder: <b>${nm(k,t.df)}</b></p>`:""}${t.x?`<p class="xi-x">${esc(t.x)}</p>`:""}</div>`};
- return `<div class="xi"><div class="xi-h"><b>Named teams</b><span>Batting order as named</span></div>${x.toss?`<p class="xi-toss"><b>Toss:</b> ${esc(x.toss)}</p>`:""}<div class="xi-g">${col(f[2])}${col(f[3])}</div></div>`};
 const h2hHtml=(a,b,cut)=>{const ms=h2h(a,b,cut);const wa=ms.filter(m=>m[7]===a).length,wb=ms.filter(m=>m[7]===b).length,nr=ms.length-wa-wb;
  const stg=m=>`${m[1]}${m[2]?" "+m[2]:""}`,scs=m=>[[m[3],m[4]],[m[5],m[6]]].filter(x=>x[1]&&x[1]!=="—").map(x=>`${T[x[0]].s} ${esc(x[1])}`).join(" · ");
  const item=m=>{const w=m[7],sc=scs(m);return `<li class="rm"><span class="rm-b" style="--c:${w?T[w].c:"#5E7896"}">${w||"NR"}</span><span class="rm-t"><b>${w?`${T[w].n} won by ${esc(m[8])}`:esc(m[8]||"No result")}</b><small>${fmtD(m[0])} · ${stg(m)}${sc?` · ${sc}`:""}</small></span></li>`};
@@ -1213,12 +1195,12 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
    const team=k=>{const t=T[k];return `<span class="fc-t${w?(w===k?" won":" lost"):""}${club===k?" me":""}"><i style="background:${t.c}"></i><span><small>${t.n.slice(0,t.n.length-t.s.length).trim()}</small>${t.s}</span>${rs?`<em>${esc(((rs.inn||[]).find(x=>x[0]===k)||[,""])[1])}</em>`:""}</span>`};
    html+=`<button type="button" class="fxc${rs?" played":""}${past?" past":""}${nx?" nx":""}${isOpen?" open":""}" data-m="${f[0]}" aria-expanded="${isOpen}" aria-label="Match ${f[0]}, ${T[f[2]].n} v ${T[f[3]].n}, ${lday(f)} ${f[5]}. ${rs?"Show the match summary and last 5 meetings":"Show form and last 5 meetings"}">
     <span class="fc-top"><b>Match ${f[0]}</b><span>${lday(f)} · ${f[5]}</span></span>
-    ${nx?'<span class="fc-nx">Next up</span>':""}${XI[f[0]]&&!rs?'<span class="fc-xi">Teams named</span>':""}${f[6]?`<span class="fc-tag">${esc(f[6])}</span>`:""}
+    ${nx?'<span class="fc-nx">Next up</span>':""}${f[6]?`<span class="fc-tag">${esc(f[6])}</span>`:""}
     ${team(f[2])}<span class="fc-v">v</span>${team(f[3])}
     <span class="fc-ven">${V[f[4]]}${club!=="ALL"?` · ${f[2]===club?"Home":"Away"}`:""}</span>
     ${rs?`<span class="fc-res"><b>${w&&T[w]?`${T[w].s} won by ${esc(rs.margin)}`:esc(rs.margin||"No result")}</b></span>`:""}
     <span class="fc-go">${isOpen?"Hide details":rs?"Match summary":"Form & meetings"}</span></button>`;
-   if(isOpen)html+=`<div class="fx-det">${xiHtml(f)}${rs?sumHtml(rs):""}${h2hHtml(f[2],f[3],rs?isoD(f):null)}</div>`}
+   if(isOpen)html+=`<div class="fx-det">${rs?sumHtml(rs):""}${h2hHtml(f[2],f[3],rs?isoD(f):null)}</div>`}
   html+="</div>"}
  if(!groups.length)html=`<p class="nempty">${stF==="DONE"?"No results yet for this filter.":"No games left for this filter."}</p>`;
  document.getElementById("fx-body").innerHTML=html;
@@ -1613,7 +1595,7 @@ window.drawCal();
  const close=()=>{if(dlg.open){if(dlg.close)dlg.close();else dlg.removeAttribute("open")}};
  dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".pp-x"))close()});
  dlg.addEventListener("close",()=>{if(opener&&opener.isConnected)opener.focus()});
- document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pbtn[data-pn]");if(!b)return;e.preventDefault();window.openPlayer(b.dataset.pt||TEAM,b.dataset.pn,b)});
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pbtn[data-pn]");if(!b)return;e.preventDefault();window.openPlayer(TEAM,b.dataset.pn,b)});
 }
 
 /* pages */

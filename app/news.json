@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T01:09:16Z",
+ "updated": "2026-12-21T03:08:25Z",
  "stories": [
   {
    "id": "c93",
@@ -208,6 +208,20 @@
     "Strikers"
    ],
    "summary": "Glenn Maxwell's 53 off 34 led the Stars to a five-wicket win over the Strikers at the MCG in their season opener, after tight bowling held Adelaide to 155. Hilton Cartwright hit the winning boundary with four balls left.",
+   "league": "BBL"
+  },
+  {
+   "id": "e8",
+   "headline": "Maxwell fifty seals tense five-wicket chase for Melbourne Stars",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/melbourne-stars-vs-adelaide-strikers-5th-match-1545502/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-18",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Strikers"
+   ],
+   "summary": "Glenn Maxwell's half-century steered the Stars past the Strikers' 155/5 at the MCG in a nervy finish. They got home by five wickets with four balls left for their first win of BBL|16.",
    "league": "BBL"
   },
   {
@@ -804,19 +818,6 @@
     "Scorchers"
    ],
    "summary": "Ashton Turner's Scorchers start the summer as defending champions again after a record sixth title. They have lost some big names over the off-season but added more flexibility to the squad.",
-   "league": "BBL"
-  },
-  {
-   "id": "c41",
-   "headline": "Stars to sweat on skipper Stoinis' hamstring scans",
-   "url": "https://www.cricket.com.au/news/4621905/marcus-stoinis-hamstring-injury-how-bad-is-it-update-melbourne-stars-bbl16-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Stars"
-   ],
-   "summary": "Melbourne Stars captain Marcus Stoinis hurt his left hamstring while bowling for Dubai Capitals in the ILT20 and will return to Melbourne for scans to find out how serious it is ahead of BBL|16.",
    "league": "BBL"
   },
   {

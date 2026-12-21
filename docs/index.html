@@ -160,6 +160,16 @@ body { top: 0 !important; }
 .tile .big{font-weight:800;font-size:clamp(20px,3.2vw,26px);line-height:1.15;margin:6px 0;white-space:nowrap}
 .tile .note{color:var(--muted);font-size:13px}
 @media(max-width:600px){.page{gap:16px}.next{padding:14px;border-radius:20px;gap:10px}.clock{gap:6px}.ub{padding:10px 2px;border-radius:12px}.num{font-size:30px}.unit{font-size:10px;letter-spacing:.1em;margin-top:4px}.fx{flex-basis:80%;padding:14px;border-radius:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:12px;border-radius:14px}.tile .big{font-size:17px;white-space:normal}.tile .lbl{font-size:10px}.panel{padding:12px;border-radius:14px}}
+.lead-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lead-c{min-width:0;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:14px 16px}
+.lead-c h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.lead-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 85%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.lead-top .lt-i{width:6px;align-self:stretch;border-radius:3px;background:var(--c);flex:none}
+.lead-top .lt-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lead-top .lt-n b{font-size:18px;line-height:1.15}.lead-top .lt-n small{color:var(--muted);font-size:12.5px}
+.lead-top .lt-v{text-align:right;flex:none}.lead-top .lt-v b{display:block;font-size:34px;font-weight:900;font-style:italic;line-height:1;color:var(--gold)}.lead-top .lt-v small{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.lead ol{list-style:none;margin:10px 0 0;padding:0}.lead li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid var(--line);font-size:14px}
+.lead li .lr{width:18px;color:var(--muted);font-size:12px;font-weight:700}.lead li .ld{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.lead li .ln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lead li .ln small{color:var(--muted);margin-left:6px;font-size:11.5px}.lead li .lv{font-weight:800}
+@media(max-width:700px){.lead-g{grid-template-columns:1fr}}
 </style>
 <main>
 <section class="page" id="start" aria-labelledby="nav-start">
@@ -634,6 +644,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   </table></div>
   <p class="lad-key"><span class="lad-sw"></span>Top two play the five-day final from 25 March, hosted by the team on top.</p>
  </section>
+ <section class="panel lead" id="lead-BBL" aria-labelledby="lead-BBL-h"><h2 id="lead-BBL-h">BBL leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div></section>
+ <section class="panel lead" id="lead-SHD" aria-labelledby="lead-SHD-h" hidden><h2 id="lead-SHD-h">Sheffield Shield leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div></section>
 </section>
 
 <section class="page-gone" id="finals" hidden aria-hidden="true">
@@ -1425,6 +1437,18 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const setCt=v=>{ct=v;try{localStorage.setItem("ci_clubs",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.ct===v);
   document.getElementById("bbl-clubs").hidden=v!=="BBL";document.getElementById("sh-clubs").hidden=v!=="SHD"};
  tog.addEventListener("click",e=>{const b=e.target.closest("button[data-ct]");if(b)setCt(b.dataset.ct)});setCt(ct);window.setClubsTab=setCt;}
+/* Ladder page: run and wicket leaders, from leaders.json */
+fetch("leaders.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ const col=(c,t)=>c==="SHD"?((typeof SST!=="undefined"&&SST[t])?SST[t][1]:"#5E6B7D"):((typeof T!=="undefined"&&T[t])?T[t].c:"#5E6B7D");
+ const tnm=(c,t)=>c==="SHD"?((typeof SST!=="undefined"&&SST[t])?SST[t][0]:t):((typeof T!=="undefined"&&T[t])?(T[t].n||t):t);
+ const e=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
+ const card=(c,L,kind)=>{if(!L||!L.length)return "";const a=L[0],run=kind==="runs";
+  const sub=run?`${a.i} inns · HS ${a.hs}${a.avg!=null?` · avg ${a.avg}`:""}`:`${a.m} matches · best ${a.bb}${a.avg!=null?` · avg ${a.avg}`:""}`;
+  return `<div class="lead-c"><h3>${run?"Top run scorer":"Top wicket taker"}</h3><div class="lead-top" style="--c:${col(c,a.t)}"><span class="lt-i"></span><span class="lt-n"><b>${e(a.n)}</b><small>${e(tnm(c,a.t))} · ${sub}</small></span><span class="lt-v"><b>${run?a.r:a.w}</b><small>${run?"runs":"wickets"}</small></span></div><ol>${L.slice(1).map((p,i)=>`<li style="--c:${col(c,p.t)}"><span class="lr">${i+2}</span><span class="ld"></span><span class="ln">${e(p.n)}<small>${e(p.t)}</small></span><span class="lv">${run?p.r:p.w}</span></li>`).join("")}</ol></div>`};
+ for(const c of ["BBL","SHD"]){const box=document.getElementById("lead-"+c),d=j[c];if(!box||!d)continue;
+  box.querySelector("[data-la]").textContent=`${d.after}. From the ${j.source||"official scorecards"}.`;
+  box.querySelector("[data-lg]").innerHTML=card(c,d.runs,"runs")+card(c,d.wk,"wk")}
+}).catch(()=>{for(const c of ["BBL","SHD"]){const b=document.getElementById("lead-"+c);if(b)b.querySelector("[data-lg]").innerHTML='<p class="nempty">Leaders couldn\'t load right now.</p>'}});
 /* Sheffield Shield ladder from shield.json */
 window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
  const n1=x=>(Math.round(x*100)/100).toLocaleString("en-AU",{maximumFractionDigits:2});
@@ -1436,7 +1460,7 @@ window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)r
  const tog=document.getElementById("lad-tog");let lt="BBL";try{const v=localStorage.getItem("ci_ladder");if(LT[v])lt=v}catch(e){}
  const setLt=v=>{lt=v;try{localStorage.setItem("ci_ladder",v)}catch(e){}for(const b of tog.children)b.setAttribute("aria-pressed",b.dataset.lt===v);
   document.getElementById("lad-title").textContent=LT[v][0];document.getElementById("lad-intro").textContent=LT[v][1];
-  document.getElementById("ladder-panel").hidden=v!=="BBL";document.getElementById("lad-foot").hidden=v!=="BBL";document.getElementById("shd-lad-panel").hidden=v!=="SHD"};
+  document.getElementById("ladder-panel").hidden=v!=="BBL";document.getElementById("lad-foot").hidden=v!=="BBL";document.getElementById("shd-lad-panel").hidden=v!=="SHD";document.getElementById("lead-BBL").hidden=v!=="BBL";document.getElementById("lead-SHD").hidden=v!=="SHD"};
  tog.addEventListener("click",e=>{const b=e.target.closest("button[data-lt]");if(b)setLt(b.dataset.lt)});setLt(lt);window.setLadderTab=setLt;}
 /* ladder: worked out from F and RES */
 {const parse=(sc,ov)=>{const[r,w]=String(sc).split("/");const runs=parseInt(r,10)||0,wk=w===undefined?10:parseInt(w,10);let o=String(ov||"20").split(".");let balls=(+o[0]||0)*6+(+o[1]||0);if(wk>=10)balls=120;return{runs,balls}};

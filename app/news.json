@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:14:21Z",
+ "updated": "2026-12-21T21:21:09Z",
  "stories": [
   {
    "id": "c94",
@@ -69,6 +69,20 @@
     "Heat"
    ],
    "summary": "Young Heat quick Callum Vidler, bowling at close to 150km/h, took four wickets as Brisbane beat the Stars by five wickets at Junction Oval, ending Melbourne's unbeaten start to the season.",
+   "league": "BBL"
+  },
+  {
+   "id": "e9",
+   "headline": "Vidler four-for, Weibgen's blazing fifty lead Heat to back-to-back wins",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/melbourne-stars-vs-brisbane-heat-8th-match-1545505/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Stars"
+   ],
+   "summary": "Callum Vidler's four wickets helped bowl the Stars out at Junction Oval before Hugh Weibgen's quick half-century set up the chase, giving the Heat a second straight win.",
    "league": "BBL"
   },
   {
@@ -806,20 +820,6 @@
     "Strikers"
    ],
    "summary": "Ben Stokes is lined up to open the batting alongside captain Matt Short as the Strikers chase a second title. Coach Tim Paine, his rival from the 2019 Ashes, now has the Headingley hero working for him in Adelaide.",
-   "league": "BBL"
-  },
-  {
-   "id": "c44",
-   "headline": "Melbourne Renegades v Perth Scorchers: match preview",
-   "url": "https://www.cricket.com.au/news/4622016/melbourne-renegades-v-perth-scorchers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-season-opener-chennai-marsh-fraser-mcgurk-bairstow-donald",
-   "source": "cricket.com.au",
-   "date": "2026-12-11",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Scorchers"
-   ],
-   "summary": "The season opener in Chennai starts at 8:10pm AEDT on Saturday. The Renegades welcome Jonny Bairstow and Michael Bracewell but are without Mustafizur Rahman, Ollie Peake and Jason Behrendorff, while the Scorchers could hand out up to five debuts with Mahli Beardman out injured.",
    "league": "BBL"
   },
   {

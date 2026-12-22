@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-22T13:18:49Z",
+ "updated": "2026-12-22T21:14:14Z",
  "stories": [
+  {
+   "id": "c110",
+   "headline": "Renegades silence Sixers, record-breaking Fraser-McGurk explodes",
+   "url": "https://www.cricket.com.au/news/4627315/match-report-jake-fraser-mcgurk-record-breaking-fastest-century-sydney-sixers-scg-bbl-big-bash-league-16-melbourne-renegades",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [
+    "Renegades",
+    "Sixers"
+   ],
+   "summary": "Match report from the SCG, where Jake Fraser-McGurk's record 32-ball hundred powered the Renegades to 228/9 and a 25-run win over the Sixers, their first victory of BBL|16.",
+   "league": "BBL"
+  },
+  {
+   "id": "e13",
+   "headline": "Aus v NZ 3rd Tests 2026-27 - Murphy called up for Boxing Day, Konstas flown in as batting cover",
+   "url": "https://www.cricinfo.com/story/murphy-called-up-for-boxing-day-konstas-flown-in-as-batting-cover-1567956",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "With injuries piling up after the Adelaide loss, offspinner Todd Murphy has been added to Australia's squad for the Boxing Day Test against New Zealand, and Sam Konstas joins the group as batting cover.",
+   "league": "Test"
+  },
+  {
+   "id": "e14",
+   "headline": "Ravindra, Fisher, Rae conjure famous NZ win in dramatic finish",
+   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-2nd-test-1528712/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "ESPNcricinfo's report on New Zealand's late final-day win in the second Test in Adelaide, with Rachin Ravindra and Michael Rae among those who starred as the Kiwis went 1-0 up in the series.",
+   "league": "Test"
+  },
+  {
+   "id": "e15",
+   "headline": "Aus vs NZ 2nd Test 2026-27 - Mitchell Starc, Alex Carey and Matt Renshaw fitness updates",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-2nd-test-2026-27-mitchell-starc-alex-carey-and-matt-renshaw-fitness-updates-1567903",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
+   "league": "Test"
+  },
   {
    "id": "c108",
    "headline": "JFM annihilates BBL record with 32-ball century",
@@ -728,61 +775,6 @@
     "Stars"
    ],
    "summary": "A hamstring injury picked up in the ILT20 has ended Marcus Stoinis' season before it began, so Peter Siddle takes over as Stars captain. Mac Wright, Matthew Spoors and England's Paul Walter join as replacement players.",
-   "league": "BBL"
-  },
-  {
-   "id": "c3",
-   "headline": "Stars skipper ruled out, Test call-ups leave clubs in a spin",
-   "url": "https://www.cricket.com.au/news/4567955/bbl-bbl16-big-bash-follow-live-blog-player-movement-tracker-new-signings-contracting-rule-changes-overseas-players",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "teams": [
-    "Stars"
-   ],
-   "summary": "cricket.com.au's running tracker of BBL|16 player movement now leads with Stars captain Marcus Stoinis being ruled out for the season, alongside the clubs losing players to Test call-ups.",
-   "date_exact": "yes",
-   "league": "BBL"
-  },
-  {
-   "id": "s1",
-   "headline": "Adelaide Strikers recruit Mark Chapman set for BBL debut after prioritising T20 cricket",
-   "url": "https://www.codesports.com.au/cricket/bbl/supercoach-news/adelaide-strikers-recruit-mark-chapman-set-for-bbl-debut-after-prioritising-t20-cricket/news-story/f90c58715d40550e44dd00d6bbf2bbb2",
-   "source": "CODE Sports",
-   "date": "2026-12-15",
-   "date_exact": "no",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "Mark Chapman, who gave up his New Zealand central contract to play franchise T20 cricket, is in line for his first Strikers game against the Thunder in Canberra on Wednesday night.",
-   "league": "BBL"
-  },
-  {
-   "id": "o2",
-   "headline": "Marcus Stoinis Ruled Out of Entire BBL Season As Melbourne Stars Face Captaincy Crisis Before Opener",
-   "url": "https://www.outlookindia.com/sports/cricket/marcus-stoinis-injury-ruled-out-bbl-2026-27-melbourne-stars-captain-crisis",
-   "source": "Outlook India",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Stars skipper Marcus Stoinis will reportedly miss all of BBL|16 after getting hurt playing for Dubai Capitals in the ILT20. The club is yet to name a stand-in for Friday's opener against the Strikers, with Glenn Maxwell an option.",
-   "league": "BBL"
-  },
-  {
-   "id": "c62",
-   "headline": "Kuhnemann's Test squad call up to prompt switch in Heat plans",
-   "url": "https://www.cricket.com.au/news/4622917/matthew-kuhnemann-test-squad-call-up-brisbane-heat-plan-spinner-marnus-labuschagne-james-hopes-coach-bbl16-big-bash",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Heat",
-    "Sixers"
-   ],
-   "summary": "Matthew Kuhnemann's late addition to Australia's squad for the second Test robs the Heat of their only frontline spinner for the opener against the Sixers, with Marnus Labuschagne's leg-spin still on hand.",
    "league": "BBL"
   },
   {

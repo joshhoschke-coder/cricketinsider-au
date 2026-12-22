@@ -1,6 +1,39 @@
 {
- "updated": "2026-12-21T22:16:02Z",
+ "updated": "2026-12-22T01:17:18Z",
  "stories": [
+  {
+   "id": "c97",
+   "headline": "Murphy added to Test squad, Konstas flown in as cover",
+   "url": "https://www.cricket.com.au/news/4627155/todd-murphy-sam-konstas-boxing-day-test-australia-injury-issues-new-zealand-series-mitchell-starc-alex-carey-finger-matthew-renshaw-matt-kuhnemann-pat-cummins-josh-hazlewood-mitchell-santner",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Todd Murphy has been called into Australia's squad for the Boxing Day Test as injuries mount, with Sam Konstas also brought in as cover. Nathan Lyon misses out again, with Murphy the fourth spinner chosen ahead of him this series after injuries to Corey Rocchiccioli and Matt Kuhnemann.",
+   "league": "Test"
+  },
+  {
+   "id": "c98",
+   "headline": "Kiwi quest for 'greatness' half done as Rae soaks in golden day",
+   "url": "https://www.cricket.com.au/news/4627013/michael-rae-kiwi-victory-adelaide-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Travelling New Zealand fans spent more than seven hours in Adelaide's 40-degree heat chanting for paceman Michael Rae as their side closed out a 77-run win. The victory has made Rae an unlikely cult hero of the series.",
+   "league": "Test"
+  },
+  {
+   "id": "c99",
+   "headline": "Relentless Kiwis storm to famous Test win late on day five",
+   "url": "https://www.cricket.com.au/news/4626772/match-report-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news-renshaw-steve-smith-runs-cameron-green-run-out-phillips-rae-injuries-starc-carey-hamstrings",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "New Zealand levelled the series with one of their greatest Test wins, bowling Australia out for 273 late on the final day in Adelaide. Rookie quick Matt Fisher took 4/48 and Glenn Phillips starred in the field as Australia gave up their 1-0 lead.",
+   "league": "Test"
+  },
   {
    "id": "c94",
    "headline": "Sydney Sixers v Melbourne Renegades: match preview",
@@ -97,6 +130,39 @@
    "league": "Test"
   },
   {
+   "id": "c100",
+   "headline": "Aussies 'play it safe' but bullish Starc will return in NZ series",
+   "url": "https://www.cricket.com.au/news/4626443/mitchell-starc-australia-hamstring-injury-scans-second-test-adelaide-oval-new-zealand-bowling-depth-pat-cummins-josh-hazlewood-boxing-day",
+   "source": "cricket.com.au",
+   "date": "2026-12-20",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia are hopeful Mitchell Starc will play again this series after he hurt his hamstring in the first session of day four in Adelaide and went for scans. His injury adds to worries over Alex Carey's finger ahead of the third Test.",
+   "league": "Test"
+  },
+  {
+   "id": "c101",
+   "headline": "Injury-hit Australia face record chase on final day",
+   "url": "https://www.cricket.com.au/news/4626439/match-report-australia-v-new-zealand-day-four-second-test-adelaide-oval-stats-highlights-scores-news-starc-carey-renshaw-injuries-head-opener-conway-phillips-boland",
+   "source": "cricket.com.au",
+   "date": "2026-12-20",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia lost their grip on the second Test on a tough fourth day, leaving them a record chase on the last day. Mitchell Starc and Alex Carey both picked up injuries that could keep them out beyond Adelaide, and Matt Renshaw also spent long periods off the field.",
+   "league": "Test"
+  },
+  {
+   "id": "c102",
+   "headline": "Inglis replaces Carey behind stumps after finger blow",
+   "url": "https://www.cricket.com.au/news/4626410/alex-carey-finger-injury-josh-inglis-wicket-keeper-test-concern-adelaide-oval-australia-new-zealand",
+   "source": "cricket.com.au",
+   "date": "2026-12-20",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Alex Carey had his left ring finger bent back while standing up to the seamers on day four, forcing Josh Inglis to take the gloves. Inglis had been picked as a specialist batter for the second Test.",
+   "league": "Test"
+  },
+  {
    "id": "c92",
    "headline": "Melbourne Stars v Brisbane Heat: match preview",
    "url": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
@@ -123,6 +189,39 @@
    ],
    "summary": "Hobart opened their season with a last-over defeat to Brisbane and lost two key players along the way. Mitch Owen retired hurt after jarring his lower leg hitting a six, and Riley Meredith hurt his right arm warming up and could not bowl.",
    "league": "BBL"
+  },
+  {
+   "id": "c103",
+   "headline": "Head backs leggie Swepson to rip second Test open",
+   "url": "https://www.cricket.com.au/news/4626310/travis-head-australia-mitch-swepson-day-four-new-zealand-adelaide-oval-leg-spin-victory-century",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Travis Head believes leg-spinner Mitch Swepson, who took 3/93 in New Zealand's first innings, could decide the Adelaide Test on day four. A draw looked the likeliest result heading into the fourth day.",
+   "league": "Test"
+  },
+  {
+   "id": "c104",
+   "headline": "99 problems: Inglis makes giant strides despite falling one short",
+   "url": "https://www.cricket.com.au/news/4626132/josh-inglis-99-runs-australia-new-zealand-adelaide-oval-test-day-three-one-short-century-reaction-record",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Josh Inglis became the 26th Australian to be dismissed for 99 in a Test, falling one short of a hundred on day three in Adelaide. His innings rivalled Travis Head's century as the main talking point of the day.",
+   "league": "Test"
+  },
+  {
+   "id": "c105",
+   "headline": "Head goes 'back to the well' in latest Adelaide party trick",
+   "url": "https://www.cricket.com.au/news/4625978/australia-new-zealand-adelaide-oval-test-second-series-travis-head-day-three-century-fifth-in-a-row",
+   "source": "cricket.com.au",
+   "date": "2026-12-19",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Travis Head brought up his fifth straight Test century at Adelaide Oval with a cover drive in front of an adoring home crowd. The 32-year-old's status as a local hero keeps growing with each innings at the ground.",
+   "league": "Test"
   },
   {
    "id": "c83",
@@ -694,130 +793,6 @@
     "Sixers"
    ],
    "summary": "Season preview: after losing last summer's final, the Sixers have reset with Matthew Mott as coach, a new captain and a new general manager, and Moises Henriques gone.",
-   "league": "BBL"
-  },
-  {
-   "id": "c56",
-   "headline": "Tons & guns: Heat's Weibgen looms as Lynn's heir apparent",
-   "url": "https://www.cricket.com.au/news/4623303/hugh-weibgen-brisbane-heat-bbl16-latest-news-chris-lynn-comparisons",
-   "source": "cricket.com.au",
-   "date": "2026-12-14",
-   "date_exact": "yes",
-   "teams": [
-    "Heat"
-   ],
-   "summary": "Young Queensland batter Hugh Weibgen, the first in domestic one-day history to make three centuries in his first 10 innings, has bulked up and shapes as a key power hitter for the Heat.",
-   "league": "BBL"
-  },
-  {
-   "id": "c57",
-   "headline": "Brisbane Heat v Sydney Sixers: match preview",
-   "url": "https://www.cricket.com.au/news/4623377/brisbane-heat-v-sydney-sixers-big-bash-league-bbl16-match-2-preview-venue-team-news-how-to-watch-broadcast-get-tickets-gabba",
-   "source": "cricket.com.au",
-   "date": "2026-12-14",
-   "date_exact": "yes",
-   "teams": [
-    "Heat",
-    "Sixers"
-   ],
-   "summary": "Team news for the first BBL|16 game on home soil at the Gabba, where the Heat may hand Callum Vidler his debut while missing several Test-bound regulars, and Jack Edwards leads a Sixers side boosted by Tim Seifert.",
-   "league": "BBL"
-  },
-  {
-   "id": "c50",
-   "headline": "'Kid in a lolly shop': Heat finally ready to unleash young gun",
-   "url": "https://www.cricket.com.au/news/4621933/callum-vidler-fit-and-firing-james-hopes-interview-brisbane-heat-bbl-16-marnus-labuschagne-spencer-johnson-xavier-barlett-injury",
-   "source": "cricket.com.au",
-   "date": "2026-12-13",
-   "date_exact": "yes",
-   "teams": [
-    "Heat"
-   ],
-   "summary": "After 18 months of injury setbacks, including a back stress fracture that wrecked his last summer, 21-year-old Heat quick Callum Vidler is fully fit and in line for his Big Bash debut against the Sixers at the Gabba on Tuesday.",
-   "league": "BBL"
-  },
-  {
-   "id": "c51",
-   "headline": "Heat back youth in BBL|16 amid early-season challenges",
-   "url": "https://www.cricket.com.au/news/4622949/brisbane-heat-bbl16-big-bash-league-season-preview-injuries-young-talent-new-captain-coach-james-hopes-mcsweeney-labuschagne-khawaja-bartlett-johnson-vidler-weibgen",
-   "source": "cricket.com.au",
-   "date": "2026-12-13",
-   "date_exact": "yes",
-   "teams": [
-    "Heat"
-   ],
-   "summary": "Test call-ups and injuries have forced Brisbane to rethink the first half of their BBL|16 campaign, but new coach James Hopes sees upsides. Labuschagne and Khawaja are set for full seasons, Spencer Johnson returns from injury and Callum Vidler could debut.",
-   "league": "BBL"
-  },
-  {
-   "id": "c52",
-   "headline": "'Like gold': Scorchers, Turner enjoying allrounder luxuries",
-   "url": "https://www.cricket.com.au/news/4622866/ashton-turner-perth-scorcher-cooper-connolly-aaron-hardie-will-malajczuk-chennai-bbl-16",
-   "source": "cricket.com.au",
-   "date": "2026-12-13",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Renegades"
-   ],
-   "summary": "Skipper Ashton Turner says Perth's deep pool of allrounders could power a title defence after his unbeaten 63 led a four-wicket win over the Renegades in Chennai. Cooper Connolly struck in the first over and debutant Will Malajczuk finished the chase on 31 not out.",
-   "league": "BBL"
-  },
-  {
-   "id": "c53",
-   "headline": "Thunder's Agar bullish on fast start against BBL rivals",
-   "url": "https://www.cricket.com.au/news/4622854/sydney-thunder-wes-agar-trent-boult-bbl-16-adelaide-strikers-sixers",
-   "source": "cricket.com.au",
-   "date": "2026-12-13",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Strikers",
-    "Sixers"
-   ],
-   "summary": "Competition for places in Sydney Thunder's pace attack is fierce this summer, with Kiwi imports Trent Boult and Lockie Ferguson joining BBL regulars Wes Agar and Daniel Sams. Uncapped Victorian Harry Hoekstra is also pushing for a debut.",
-   "league": "BBL"
-  },
-  {
-   "id": "c48",
-   "headline": "Big Bash first for Marsh, Lynn as league makes history in Chennai",
-   "url": "https://www.cricket.com.au/news/4622693/toss-teams-melbourne-renegades-v-perth-scorchers-big-bash-league-bbl16-season-opener-chennai-india-team-news-marsh-lynn-designated-batters-joel-curtis-wicketkeeper",
-   "source": "cricket.com.au",
-   "date": "2026-12-12",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Scorchers"
-   ],
-   "summary": "Mitch Marsh and Chris Lynn become the BBL's first designated batters as the new rule debuts in the Chennai opener. Renegades skipper Will Sutherland won the toss and chose to bat against the Scorchers in hot conditions at Chepauk.",
-   "league": "BBL"
-  },
-  {
-   "id": "c47",
-   "headline": "Scorchers, Renegades prepare for high-scoring BBL opener",
-   "url": "https://www.cricket.com.au/news/4622575/perth-scorchers-melbourne-renegades-bbl-16-chennai-ashton-turner-will-sutherland",
-   "source": "cricket.com.au",
-   "date": "2026-12-12",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Renegades"
-   ],
-   "summary": "Both sides expect a flat, IPL-style pitch at Chennai's MA Chidambaram Stadium for the BBL|16 opener, pitting Perth's pace-heavy attack against a hard-hitting Renegades batting line-up. Scorchers captain Ashton Turner quipped that a neutral venue with no home side to favour should mean a batter's deck.",
-   "league": "BBL"
-  },
-  {
-   "id": "c49",
-   "headline": "Scorchers shine in India to kick off title defence in style",
-   "url": "https://www.cricket.com.au/news/4622751/match-report-melbourne-renegades-v-perth-scorchers-big-bash-league-bbl16-season-opener-chennai-india-bracewell-turner-marsh-bairstow-sutherland-malajczuk",
-   "source": "cricket.com.au",
-   "date": "2026-12-12",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Renegades"
-   ],
-   "summary": "The defending champions recovered from 4-25 to chase down the Renegades' 6-163 with four wickets and 15 balls to spare in Chennai, the first BBL game played outside Australia. Skipper Ashton Turner's unbeaten 63 off 35 earned him player of the match, with debutant Will Malajczuk finishing on 31 not out.",
    "league": "BBL"
   },
   {

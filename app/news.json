@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-22T07:12:27Z",
+ "updated": "2026-12-22T09:08:33Z",
  "stories": [
+  {
+   "id": "c106",
+   "headline": "Green 'not on his own' after Test-turning run out",
+   "url": "https://www.cricket.com.au/news/4627193/cameron-green-run-out-second-test-adelaide-australia-new-zealand-andrew-mcdonald",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Coach Andrew McDonald says Cameron Green should not carry the blame alone for the run out that swung the second Test in Adelaide, which New Zealand went on to win on the final day.",
+   "league": "Test"
+  },
+  {
+   "id": "c107",
+   "headline": "'Boring can work': The Kiwi playbook for 'foreign' pitches",
+   "url": "https://www.cricket.com.au/news/4627126/steve-smith-tom-latham-kiwi-playbook-batting-approach-boring-adelaide-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "New Zealand captain Tom Latham conceded his side's patient batting plan over the series sounds dull but has delivered results, and Steve Smith admitted Australia can no longer play their faster style on pitches offering so much help to bowlers.",
+   "league": "Test"
+  },
   {
    "id": "c97",
    "headline": "Murphy added to Test squad, Konstas flown in as cover",
@@ -767,32 +789,6 @@
     "Thunder"
    ],
    "summary": "A look at both squads before their Canberra meeting. The Strikers have added Ben Stokes after falling short of last season's finals, while the Thunder have a former England allrounder as coach.",
-   "league": "BBL"
-  },
-  {
-   "id": "c54",
-   "headline": "Maxwell narrows focus on drought-breaking BBL crown",
-   "url": "https://www.cricket.com.au/news/4623361/glenn-maxwell-narrows-focus-on-drought-breaking-bbl-crown-australia-snub-melbourne-stars-bbl-16-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-14",
-   "date_exact": "yes",
-   "teams": [
-    "Stars"
-   ],
-   "summary": "Glenn Maxwell has made peace with missing an international farewell and is fixed on delivering the Stars their first BBL title, with the club's current structure possibly in its last summer before privatisation.",
-   "league": "BBL"
-  },
-  {
-   "id": "c55",
-   "headline": "Reinvigorated Sixers again aiming high in BBL|16",
-   "url": "https://www.cricket.com.au/news/4623357/sydney-sixers-bbl16-big-bash-league-season-preview-availability-new-captain-coach-matthew-mott-jack-edwards-top-oder-power-seifert-jordan-dwarshuis-abbott",
-   "source": "cricket.com.au",
-   "date": "2026-12-14",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers"
-   ],
-   "summary": "Season preview: after losing last summer's final, the Sixers have reset with Matthew Mott as coach, a new captain and a new general manager, and Moises Henriques gone.",
    "league": "BBL"
   },
   {

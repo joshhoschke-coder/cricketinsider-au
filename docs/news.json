@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-22T09:08:33Z",
+ "updated": "2026-12-22T11:13:41Z",
  "stories": [
+  {
+   "id": "c108",
+   "headline": "JFM annihilates BBL record with 32-ball century",
+   "url": "https://www.cricket.com.au/news/4627277/jfm-annihilates-bbl-record-with-32-ball-century-melbourne-renegades-big-bash-league-16-sydney-sixers-scg",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [
+    "Renegades",
+    "Sixers"
+   ],
+   "summary": "Jake Fraser-McGurk brought up the fastest hundred in Big Bash history off just 32 balls for the Renegades against the Sixers at the SCG, smashing the old mark of 39. He went on to 136 from 50 balls before Ben Dwarshuis removed him in the 13th over.",
+   "league": "BBL"
+  },
+  {
+   "id": "e10",
+   "headline": "SS vs MR - Jake Fraser-McGurk smashes 32-ball century, the fastest in BBL history",
+   "url": "https://www.cricinfo.com/story/ss-vs-mr-jake-fraser-mcgurk-smashes-32-ball-century-the-fastest-in-bbl-history-1567991",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Renegades"
+   ],
+   "summary": "Fraser-McGurk took the Sixers attack apart at the SCG to reach three figures in 32 balls, seven quicker than the previous BBL record. His 136 off 50 drove the Renegades to 228/9.",
+   "league": "BBL"
+  },
+  {
+   "id": "e11",
+   "headline": "Australia's year of batting collapses leaves their Test ambitions in tatters",
+   "url": "https://www.cricinfo.com/story/australia-s-year-of-batting-collapses-leaves-their-test-ambitions-in-tatters-1567922",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-22",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "After losing seven wickets for 50 chasing 351 in Adelaide, Australia's batting failures at key moments have become a pattern across the year. The defeat leaves them facing a possible series loss to New Zealand.",
+   "league": "Test"
+  },
   {
    "id": "c106",
    "headline": "Green 'not on his own' after Test-turning run out",
@@ -149,6 +188,17 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "A right hamstring strain ends Mitchell Starc's streak of 34 straight Tests and rules him out of the MCG, though scans were better than feared and he is an outside chance for Sydney. Alex Carey and Matthew Renshaw may still play in the last two Tests after the Adelaide loss to New Zealand.",
+   "league": "Test"
+  },
+  {
+   "id": "e12",
+   "headline": "Aus vs NZ 2026 - Scott Boland surprised by New Zraland's late declaration",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-2026-scott-boland-surprised-by-new-zraland-s-late-declaration-1567801",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-20",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Scott Boland admitted he expected New Zealand to declare earlier on day four in Adelaide, while Glenn Phillips said their target was set to keep control while tempting Australia to chase. The Kiwis left themselves three overs that evening and a full final day to bowl Australia out.",
    "league": "Test"
   },
   {
@@ -733,62 +783,6 @@
     "Strikers"
    ],
    "summary": "Team news and viewing details for Wednesday night's match three at Manuka Oval in Canberra (7:15pm AEDT), where Ben Stokes is expected to open for the Strikers alongside Matthew Short.",
-   "league": "BBL"
-  },
-  {
-   "id": "c60",
-   "headline": "Strikers hunt top prize as 'brilliant' Stokes headlines BBL|16 recruits",
-   "url": "https://www.cricket.com.au/news/4623885/adelaide-strikers-bbl16-big-bash-league-season-preview-availability-recruits-england-ben-stokes-role-opening-batting-short-paine-chapman-haris-rauf-scott",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers"
-   ],
-   "summary": "Season preview: captain Matthew Short says the Strikers are out to win the title, with Ben Stokes, Mark Chapman and Haris Rauf added to a side chasing its first finals berth in three years.",
-   "league": "BBL"
-  },
-  {
-   "id": "c59",
-   "headline": "History-making twins ready to rumble, Stoinis to see specialist",
-   "url": "https://www.cricket.com.au/news/4623869/history-making-stars-twins-ready-to-rumble-jamie-overton-craig-overton-marcus-stoinis-injury-update-bbl16-melbourne-stars-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Jamie and Craig Overton are set to be the first twins to line up as BBL teammates when the Stars host the Strikers on Friday, while captain Marcus Stoinis was due to see specialists about his hamstring injury.",
-   "league": "BBL"
-  },
-  {
-   "id": "c58",
-   "headline": "'Go from ball one': New-look Sixers top order ready to fire",
-   "url": "https://www.cricket.com.au/news/4623782/ollie-davies-tim-seifert-sydney-sixers-opening-batters-predicted-xi-bbl-16-latest-news-big-bash",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Renegades",
-    "Thunder"
-   ],
-   "summary": "Chasing faster starts in the powerplay, the Sixers have recruited Tim Seifert from the Renegades and Ollie Davies from the Thunder to join Josh Philippe at the top of the order.",
-   "league": "BBL"
-  },
-  {
-   "id": "e2",
-   "headline": "BBL previews: Stokes vs Warner to start Strikers, Thunder seasons",
-   "url": "https://www.cricinfo.com/story/bbl-previews-ben-stokes-vs-david-warner-to-start-adelaide-strikers-sydney-thunder-seasons-1566504",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "A look at both squads before their Canberra meeting. The Strikers have added Ben Stokes after falling short of last season's finals, while the Thunder have a former England allrounder as coach.",
    "league": "BBL"
   },
   {

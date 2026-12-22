@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:13:41Z",
+ "updated": "2026-12-22T13:18:49Z",
  "stories": [
   {
    "id": "c108",
@@ -189,6 +189,20 @@
    "teams": [],
    "summary": "A right hamstring strain ends Mitchell Starc's streak of 34 straight Tests and rules him out of the MCG, though scans were better than feared and he is an outside chance for Sydney. Alex Carey and Matthew Renshaw may still play in the last two Tests after the Adelaide loss to New Zealand.",
    "league": "Test"
+  },
+  {
+   "id": "c109",
+   "headline": "Adelaide Strikers v Sydney Thunder: match preview",
+   "url": "https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-21",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Thunder"
+   ],
+   "summary": "Tom Straker comes into the Strikers in place of the injured Henry Thornton for the Adelaide Oval clash. The Thunder lose Sam Konstas to Test duty and James Bazley to a groin strain, with Aidan O'Connor and Wes Agar added to the squad.",
+   "league": "BBL"
   },
   {
    "id": "e12",
@@ -769,20 +783,6 @@
     "Sixers"
    ],
    "summary": "Matthew Kuhnemann's late addition to Australia's squad for the second Test robs the Heat of their only frontline spinner for the opener against the Sixers, with Marnus Labuschagne's leg-spin still on hand.",
-   "league": "BBL"
-  },
-  {
-   "id": "c61",
-   "headline": "Sydney Thunder v Adelaide Strikers: match preview",
-   "url": "https://www.cricket.com.au/news/4623870/sydney-thunder-adelaide-strikers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Strikers"
-   ],
-   "summary": "Team news and viewing details for Wednesday night's match three at Manuka Oval in Canberra (7:15pm AEDT), where Ben Stokes is expected to open for the Strikers alongside Matthew Short.",
    "league": "BBL"
   },
   {

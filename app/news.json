@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-23T11:14:05Z",
+ "updated": "2026-12-23T13:19:19Z",
  "stories": [
+  {
+   "id": "c118",
+   "headline": "Thunder's Scott problems: Strikers cruise to BBL|16 victory",
+   "url": "https://www.cricket.com.au/news/4627582/match-report-adelaide-strikers-sydney-thunder-big-bash-league-bbl-16-adelaide-oval-nathan-mcandrew-daniel-sams",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Thunder"
+   ],
+   "summary": "Liam Scott starred with bat and ball, taking a career-best 3-15 and making 45, as the Strikers chased down the Thunder's 9-133 with 14 balls to spare at Adelaide Oval. It was the Strikers' second win over the Thunder in a week.",
+   "league": "BBL"
+  },
   {
    "id": "c116",
    "headline": "Aussies sweat on injuries as new openers, spinner enter the mix",
@@ -744,19 +758,6 @@
     "Heat"
    ],
    "summary": "A side strain picked up on Australia's ODI tour of South Africa in September keeps Nathan Ellis out of Hobart's first game, against Brisbane on 17 December. Ben McDermott, back from back trouble and appendicitis, will captain in his place.",
-   "league": "BBL"
-  },
-  {
-   "id": "c71",
-   "headline": "Hurricanes stacked with international talent for BBL|16 tilt",
-   "url": "https://www.cricket.com.au/news/4624656/hobart-hurricanes-bbl16-big-bash-league-season-preview-availability-recruits-adam-zampa-rishad-hossain-shai-hope-ellis-mcdermott-news-jeff-vaughan-interview",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Hobart go into BBL|16 among the fancied sides after adding Adam Zampa on a two-year deal to a squad already full of Australian T20 players. The season preview looks at the club's recruits and who is available.",
    "league": "BBL"
   },
   {

@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-22T21:14:14Z",
+ "updated": "2026-12-23T01:13:23Z",
  "stories": [
+  {
+   "id": "e17",
+   "headline": "Aus v NZ 2026-27 - Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
+   "url": "https://www.cricinfo.com/story/santner-joins-new-zealand-squad-for-melbourne-patel-heads-to-super-smash-1567955",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "New Zealand have brought spinner Mitchell Santner into their squad for the Boxing Day Test against Australia at the MCG, with Ajaz Patel released to play in the Super Smash.",
+   "league": "Test"
+  },
   {
    "id": "c110",
    "headline": "Renegades silence Sixers, record-breaking Fraser-McGurk explodes",
@@ -47,6 +58,20 @@
    "teams": [],
    "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
    "league": "Test"
+  },
+  {
+   "id": "e16",
+   "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/sydney-sixers-vs-melbourne-renegades-9th-match-1545506/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Renegades"
+   ],
+   "summary": "ESPNcricinfo's report on Match 9 at the SCG, where Jake Fraser-McGurk's record-breaking century powered the Renegades to a big total that the Sixers fell 25 runs short of chasing.",
+   "league": "BBL"
   },
   {
    "id": "c108",
@@ -748,33 +773,6 @@
     "Heat"
    ],
    "summary": "Sydney piled up 4-225 in Brisbane, with Josh Philippe unbeaten on 94, then won by 56 runs. Jack Edwards added three wickets to his rapid half-century, while Tim Robinson made 50 for the Heat.",
-   "league": "BBL"
-  },
-  {
-   "id": "s2",
-   "headline": "Josh Phillipe and Jack Edwards punished the Brisbane Heat to lead the Sixers to a big BBL win",
-   "url": "https://www.codesports.com.au/cricket/josh-phillipe-and-jack-edwards-punished-the-brisbane-heat-to-lead-the-sixers-to-a-big-bbl-win/news-story/a122230fbb5219a1f9bf0e474cc4c2a4",
-   "source": "CODE Sports",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "The Heat held the Sixers to 1-28 in the powerplay before an 11-ball Spencer Johnson over and a dropped catch helped turn the game. Edwards took 3-31 as Brisbane fell 56 runs short.",
-   "league": "BBL"
-  },
-  {
-   "id": "c63",
-   "headline": "Stoinis ruled out of BBL|16 as Stars call in reinforcements",
-   "url": "https://www.cricket.com.au/news/4623946/marcus-stoinis-injury-update-bbl16-melbourne-stars-latest-news-matthew-spoors-paul-walter-mac-wright-peter-siddle",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Stars"
-   ],
-   "summary": "A hamstring injury picked up in the ILT20 has ended Marcus Stoinis' season before it began, so Peter Siddle takes over as Stars captain. Mac Wright, Matthew Spoors and England's Paul Walter join as replacement players.",
    "league": "BBL"
   },
   {

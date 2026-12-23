@@ -1,6 +1,44 @@
 {
- "updated": "2026-12-23T13:19:19Z",
+ "updated": "2026-12-23T21:16:08Z",
  "stories": [
+  {
+   "id": "s5",
+   "headline": "BBL 2026: Jake Fraser-McGurk addresses critics after record century",
+   "url": "https://www.codesports.com.au/sport/monkey-off-the-back-jake-frasermcgurk-silences-critics-with-historic-bbl-century/news-story/9aa854b1cb4d09560e0f4649840954f6",
+   "source": "CODE Sports",
+   "date": "2026-12-24",
+   "date_exact": "no",
+   "teams": [
+    "Renegades"
+   ],
+   "summary": "Renegades opener Jake Fraser-McGurk responded to those who had doubted him after his record-breaking BBL century against the Sixers at the SCG.",
+   "league": "BBL"
+  },
+  {
+   "id": "s6",
+   "headline": "Stand-in skipper Steve Smith refuses to break his silence on sandpaper saga after Test defeat",
+   "url": "https://www.codesports.com.au/sport/standin-skipper-steve-smith-refuses-to-break-his-silence-on-sandpaper-saga-after-test-defeat/news-story/663c3bb603b6b217f094e42d66571bf0",
+   "source": "CODE Sports",
+   "date": "2026-12-24",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Acting captain Steve Smith declined to discuss the sandpaper affair when he faced the media after Australia's second Test loss to New Zealand in Adelaide.",
+   "league": "Test"
+  },
+  {
+   "id": "e19",
+   "headline": "Liam Scott too good as Strikers steamroll Thunder",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/adelaide-strikers-vs-sydney-thunder-10th-match-1545507/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Thunder"
+   ],
+   "summary": "Liam Scott starred with ball and bat at Adelaide Oval, taking three cheap wickets to restrict the Thunder to 133/9 and then making 45 as the Strikers chased down the target with plenty to spare.",
+   "league": "BBL"
+  },
   {
    "id": "c118",
    "headline": "Thunder's Scott problems: Strikers cruise to BBL|16 victory",
@@ -719,45 +757,6 @@
     "Thunder"
    ],
    "summary": "The Strikers' 3-223, built around Matt Short's 78 with five sixes, was the highest BBL score made at Manuka Oval. Ben Stokes drew the attention beforehand, but it was his new teammates who shone as the Thunder fell short despite David Warner's knock.",
-   "league": "BBL"
-  },
-  {
-   "id": "c73",
-   "headline": "Warner, Bancroft blast half-tons in loss to red-hot Strikers",
-   "url": "https://www.cricket.com.au/news/4624679/match-report-sydney-thunder-v-adelaide-strikers-bbl-16-stats-highlights-latest-news-matt-short-david-warner-mark-chapman-haris-rauf",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "Adelaide opened their season with an 18-run win in Canberra, where Matt Short's 78 set up 3-223, the best BBL total made at Manuka Oval. David Warner (76) and Cameron Bancroft (54) kept the Thunder in the chase, but Haris Rauf's 5-32 held them to 8-205.",
-   "league": "BBL"
-  },
-  {
-   "id": "c70",
-   "headline": "Aussies dealt big Hazlewood injury blow",
-   "url": "https://www.cricket.com.au/news/4624674/josh-hazlewood-injury-update-australia-v-new-zealand-test-series-latest-news-predicted-xi",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Josh Hazlewood will miss the second Test against New Zealand in Adelaide after lower back pain flared at training, with Australia hoping to have him back for the Boxing Day Test. Pat Cummins is also out of the Adelaide Test, Brendan Doggett has been called into the squad and Michael Neser looks set for a recall.",
-   "league": "Test"
-  },
-  {
-   "id": "c72",
-   "headline": "Ellis to miss Hurricanes opener as interim skipper revealed",
-   "url": "https://www.cricket.com.au/news/4624663/nathan-ellis-injury-update-ben-mcdermott-captain-shai-hope-nikhil-chaudhary-hobart-hurricanes-predicted-xi-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes",
-    "Heat"
-   ],
-   "summary": "A side strain picked up on Australia's ODI tour of South Africa in September keeps Nathan Ellis out of Hobart's first game, against Brisbane on 17 December. Ben McDermott, back from back trouble and appendicitis, will captain in his place.",
    "league": "BBL"
   },
   {

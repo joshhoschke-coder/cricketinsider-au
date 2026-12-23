@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-23T03:13:07Z",
+ "updated": "2026-12-23T05:08:34Z",
  "stories": [
+  {
+   "id": "c112",
+   "headline": "'Catch Vid while you can': Bryant on young Heat quick",
+   "url": "https://www.cricket.com.au/news/4627263/callum-vidler-hugh-weibgen-max-bryant-queensland-brisbane-heat-bbl-big-bash-league-16-australia",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [
+    "Heat"
+   ],
+   "summary": "Callum Vidler has finally made his Big Bash debut for the Heat after a back injury cost him much of 2025. Teammate Max Bryant reckons fans should enjoy watching the young quick now, as national selection may not be far away.",
+   "league": "BBL"
+  },
   {
    "id": "e18",
    "headline": "Aus v NZ 3rd Test 2026-27 - 'Trying to replicate 2024' - MCG curator hopes for five-day thriller after two-day disaster",
@@ -80,6 +93,17 @@
    "teams": [],
    "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
    "league": "Test"
+  },
+  {
+   "id": "c113",
+   "headline": "Hussey to help mastermind Olympic, World Cup runs",
+   "url": "https://www.cricket.com.au/news/4627241/big-bash-league-michael-hussey-the-surge-australia-olympics-world-cup-t20-ashes-test",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Michael Hussey is set to play a key part in planning Australia's upcoming T20 World Cup and Olympic campaigns.",
+   "league": "BBL"
   },
   {
    "id": "e16",
@@ -741,32 +765,6 @@
    ],
    "summary": "Cooper Connolly has backed Scorchers captain Ashton Turner to win back an Australian spot after his unbeaten 63 from 35 balls in the Chennai opener. Connolly joined the champions in India after a Shield game for WA, having missed out on the Test side.",
    "date_exact": "yes",
-   "league": "BBL"
-  },
-  {
-   "id": "c66",
-   "headline": "'X-factor' Kiwi boost to lead Thunder rebound in BBL|16",
-   "url": "https://www.cricket.com.au/news/4624518/sydney-thunder-bbl16-big-bash-league-season-preview-availability-recruits-new-zealand-fast-bowlers-boult-ferguson-warner-flintoff-coach-konstas-bancroft-sams",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder"
-   ],
-   "summary": "New Zealand quicks Trent Boult and Lockie Ferguson head up a rebuilt Sydney Thunder attack. Andrew Flintoff takes over as coach on a two-year deal after the club came last in two of the past three seasons.",
-   "league": "BBL"
-  },
-  {
-   "id": "c65",
-   "headline": "'The people care': Zampa reveals why he chose the Hurricanes",
-   "url": "https://www.cricket.com.au/news/4623866/adam-zampa-new-hobart-hurricanes-recruit-bbl16-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Adam Zampa says his ties with Hobart's players and staff, including coach Jeff Vaughan, drew him to the Hurricanes after a winter as a free agent. It is the leg-spinner's fifth BBL club.",
    "league": "BBL"
   },
   {

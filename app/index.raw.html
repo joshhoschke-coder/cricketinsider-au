@@ -691,12 +691,13 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 <style>.sg-in-news{display:flex;flex-direction:column;gap:24px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}</style>
 
 
-<p class="fb-link"><button type="button" id="fb-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Spotted a mistake? Let me know</button></p>
+<p class="fb-link"><button type="button" id="fb-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Spotted a mistake or got feedback? Let me know</button></p>
 <dialog class="pp fbk" id="feedback" aria-labelledby="fb-h"><div class="pp-box">
- <div class="pp-head"><div><h2 id="fb-h">Spotted a mistake?</h2></div><button type="button" class="pp-x" id="fb-x" aria-label="Close">×</button></div>
- <p class="sub">If a score, time, squad or anything else looks wrong, or something isn't working, let me know and I'll fix it.</p>
+ <div class="pp-head"><div><h2 id="fb-h">Spotted a mistake or got feedback?</h2></div><button type="button" class="pp-x" id="fb-x" aria-label="Close">×</button></div>
+ <p class="sub">If a score, time, squad or anything else looks wrong, or something isn't working, let me know and I'll fix it. Ideas and feedback about the site are welcome too.</p>
  <form id="fb-form" novalidate>
-  <label class="fb-l" for="fb-msg">What's wrong?</label>
+  <div><label class="fb-l" for="fb-name">Your name <small>(required)</small></label><input id="fb-name" type="text" class="sel" maxlength="80" autocomplete="name" required></div>
+  <label class="fb-l" for="fb-msg">Your message</label>
   <textarea id="fb-msg" rows="4" maxlength="1500" required placeholder="e.g. Match 9 shows the wrong start time"></textarea>
   <div class="fb-row">
    <div><label class="fb-l" for="fb-page">Which page?</label><select id="fb-page" class="sel"><option>Home</option><option>Upcoming</option><option>Clubs</option><option>Fixtures</option><option>Ladder</option><option>News</option><option>Signings</option><option>Somewhere else</option></select></div>
@@ -727,20 +728,21 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </style>
 <script>
 {const dlg=document.getElementById("feedback"),open=document.getElementById("fb-open"),close=()=>{if(dlg.open)dlg.close()};
- open.addEventListener("click",()=>{if(!dlg.open){dlg.showModal();setTimeout(()=>document.getElementById("fb-msg").focus(),40)}});
+ open.addEventListener("click",()=>{if(!dlg.open){dlg.showModal();setTimeout(()=>document.getElementById("fb-name").focus(),40)}});
  document.getElementById("fb-x").addEventListener("click",close);dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
  dlg.addEventListener("close",()=>open.focus());
- const f=document.getElementById("fb-form"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
+ const f=document.getElementById("fb-form"),nm=document.getElementById("fb-name"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
  const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",news:"News",signings:"Signings"};
  const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
  const send=document.getElementById("fb-send"),hp=document.getElementById("fb-hp");
- const mailto=(t)=>`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: issue on the "+pg.value+" page")}&body=${encodeURIComponent(t+"\n\nPage: "+pg.value)}`;
+ const mailto=(t)=>`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: feedback on the "+pg.value+" page")}&body=${encodeURIComponent(t+"\n\nName: "+nm.value.trim()+"\nPage: "+pg.value)}`;
  f.addEventListener("submit",async e=>{e.preventDefault();const t=msg.value.trim();
-  if(t.length<3){note.className="fb-note err";note.textContent="Write what's wrong first.";msg.focus();return}
+  if(!nm.value.trim()){note.className="fb-note err";note.textContent="Add your name first.";nm.focus();return}
+  if(t.length<3){note.className="fb-note err";note.textContent="Write your message first.";msg.focus();return}
   send.disabled=true;note.className="fb-note";note.textContent="Sending…";
-  try{const r=await fetch("https://cricketinsider-feedback.insiderau.workers.dev/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t,page:pg.value,email:from.value.trim(),website:hp.value,site:location.hostname||"guide"})});
+  try{const r=await fetch("https://cricketinsider-feedback.insiderau.workers.dev/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t,name:nm.value.trim(),page:pg.value,email:from.value.trim(),website:hp.value,site:location.hostname||"guide"})});
    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"failed");
-   note.className="fb-note ok";note.textContent="Thanks! Your message has been sent. I'll look into it.";msg.value="";from.value="";setTimeout(()=>{if(dlg.open)dlg.close();note.className="fb-note";note.textContent="Sent straight to CricketInsider.au. Nothing else about you is collected."},2500)}
+   note.className="fb-note ok";note.textContent="Thanks! Your message has been sent. I'll look into it.";msg.value="";nm.value="";from.value="";setTimeout(()=>{if(dlg.open)dlg.close();note.className="fb-note";note.textContent="Sent straight to CricketInsider.au. Nothing else about you is collected."},2500)}
   catch(err){note.className="fb-note err";note.innerHTML=`Couldn't send right now. <a href="${mailto(t)}">Email it instead</a>.`}
   finally{send.disabled=false}});
 }

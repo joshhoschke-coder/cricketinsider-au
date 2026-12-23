@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-23T07:08:11Z",
+ "updated": "2026-12-23T09:08:27Z",
  "stories": [
+  {
+   "id": "c114",
+   "headline": "Murphy tempering Boxing Day dreams after Ashes false start",
+   "url": "https://www.cricket.com.au/news/4627548/todd-murphy-spin-boxing-day-test-recall-mitchell-swepson-australia-new-zealand-mcg-ashes",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Off-spinner Todd Murphy is keeping his hopes of a home Test debut at the MCG in check after a green pitch cost him a spot last summer. With Nathan Lyon out, selectors are weighing his off-spin against Mitchell Swepson's leg-spin to target New Zealand's left-handers.",
+   "league": "Test"
+  },
+  {
+   "id": "c115",
+   "headline": "Melbourne Renegades v Hobart Hurricanes: match preview",
+   "url": "https://www.cricket.com.au/news/4627547/melbourne-renegades-v-hobart-hurricanes-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [
+    "Renegades",
+    "Hurricanes"
+   ],
+   "summary": "The Renegades host the winless Hurricanes at Junction Oval on Christmas Eve, with Mustafizur Rahman set for his BBL debut and Chris Lynn sidelined by a shoulder injury. Hobart are unchanged as they chase their first win of the season.",
+   "league": "BBL"
+  },
   {
    "id": "c112",
    "headline": "'Catch Vid while you can': Bryant on young Heat quick",
@@ -738,33 +763,6 @@
     "Stars"
    ],
    "summary": "A look at two clubs yet to play: Hobart keep most of their BBL|14 title side and add Shai Hope, though Matthew Wade has retired. The Stars have landed Finn Allen but are without Marcus Stoinis.",
-   "league": "BBL"
-  },
-  {
-   "id": "c67",
-   "headline": "BBL|16 opener makes history with record-breaking viewership",
-   "url": "https://www.cricket.com.au/news/4624579/bbl-16-big-bash-league-chennai-perth-scorchers-150-million-melbourne-renegades-breaks-records-viewership-numbers",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "teams": [
-    "Scorchers",
-    "Renegades"
-   ],
-   "summary": "The Chennai season opener, won by the Scorchers over the Renegades by four wickets, set a league viewership record. TV audiences topped 150 million worldwide, with over 100 million more streaming on JioHotstar and 24,731 at the ground.",
-   "date_exact": "yes",
-   "league": "BBL"
-  },
-  {
-   "id": "c68",
-   "headline": "Connolly backs in-form Scorchers skipper for Australia recall",
-   "url": "https://www.cricket.com.au/news/4624527/australia-test-side-t20i-odi-cooper-connolly-ashton-turner-perth-scorchers",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "teams": [
-    "Scorchers"
-   ],
-   "summary": "Cooper Connolly has backed Scorchers captain Ashton Turner to win back an Australian spot after his unbeaten 63 from 35 balls in the Chennai opener. Connolly joined the champions in India after a Shield game for WA, having missed out on the Test side.",
-   "date_exact": "yes",
    "league": "BBL"
   },
   {

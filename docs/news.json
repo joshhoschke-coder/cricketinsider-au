@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-23T01:13:23Z",
+ "updated": "2026-12-23T03:13:07Z",
  "stories": [
+  {
+   "id": "e18",
+   "headline": "Aus v NZ 3rd Test 2026-27 - 'Trying to replicate 2024' - MCG curator hopes for five-day thriller after two-day disaster",
+   "url": "https://cricinfo.com/ci/content/story/1567979.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "The MCG's curator says he is aiming for a pitch like the one used in 2024 so the Boxing Day Test against New Zealand runs deep, after a previous Test at the ground ended inside two days.",
+   "league": "Test"
+  },
+  {
+   "id": "c111",
+   "headline": "Australia v New Zealand, third Test: match preview",
+   "url": "https://www.cricket.com.au/news/4627469/australia-v-new-zealand-third-test-match-preview-guide-ayntkg-melbourne-boxing-day-mcg-broadcast-details-how-to-watch-team-news-session-start-times-2026",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "A guide to the Boxing Day Test against New Zealand at the MCG, covering team news, session start times and where to watch.",
+   "league": "Test"
+  },
   {
    "id": "e17",
    "headline": "Aus v NZ 2026-27 - Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
@@ -745,34 +767,6 @@
     "Hurricanes"
    ],
    "summary": "Adam Zampa says his ties with Hobart's players and staff, including coach Jeff Vaughan, drew him to the Hurricanes after a winter as a free agent. It is the leg-spinner's fifth BBL club.",
-   "league": "BBL"
-  },
-  {
-   "id": "c64",
-   "headline": "Edwards, Philippe fire as Sixers topple the Heat",
-   "url": "https://www.cricket.com.au/news/4624074/brisbane-heat-v-sydney-sixers-big-bash-league-bbl16-match-2-report-scores-highlights-philippe-edwards",
-   "source": "cricket.com.au",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "New Sixers captain Jack Edwards hit 55 off 18 balls and Josh Philippe finished 94 not out in a 56-run win at the Gabba. Chasing 226, the Heat were all out for 169, with Usman Khawaja making 17 and Marnus Labuschagne 25.",
-   "league": "BBL"
-  },
-  {
-   "id": "e1",
-   "headline": "Red-hot Edwards and Philippe steer Sydney Sixers to comfortable win over Brisbane Heat",
-   "url": "https://www.cricinfo.com/ci/content/story/1567097.html",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-15",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "Sydney piled up 4-225 in Brisbane, with Josh Philippe unbeaten on 94, then won by 56 runs. Jack Edwards added three wickets to his rapid half-century, while Tim Robinson made 50 for the Heat.",
    "league": "BBL"
   },
   {

@@ -644,8 +644,8 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   </table></div>
   <p class="lad-key"><span class="lad-sw"></span>Top two play the five-day final from 25 March, hosted by the team on top.</p>
  </section>
- <section class="panel lead" id="lead-BBL" aria-labelledby="lead-BBL-h"><h2 id="lead-BBL-h">BBL leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div></section>
- <section class="panel lead" id="lead-SHD" aria-labelledby="lead-SHD-h" hidden><h2 id="lead-SHD-h">Sheffield Shield leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div></section>
+ <section class="panel lead" id="lead-BBL" aria-labelledby="lead-BBL-h"><h2 id="lead-BBL-h">BBL leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div><div class="sacts lead-acts"><button type="button" class="ig-btn" data-igld="post">Post graphic</button><button type="button" class="ig-btn" data-igld="story">Story graphic</button><button type="button" class="ig-btn" data-igcap>Caption</button></div><div class="ig-panel" hidden></div></section>
+ <section class="panel lead" id="lead-SHD" aria-labelledby="lead-SHD-h" hidden><h2 id="lead-SHD-h">Sheffield Shield leaders</h2><p class="sub" data-la></p><div class="lead-g" data-lg></div><div class="sacts lead-acts"><button type="button" class="ig-btn" data-igld="post">Post graphic</button><button type="button" class="ig-btn" data-igld="story">Story graphic</button><button type="button" class="ig-btn" data-igcap>Caption</button></div><div class="ig-panel" hidden></div></section>
 </section>
 
 <section class="page-gone" id="finals" hidden aria-hidden="true">
@@ -1450,6 +1450,27 @@ fetch("leaders.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json
  for(const c of ["BBL","SHD"]){const box=document.getElementById("lead-"+c),d=j[c];if(!box||!d)continue;
   box.querySelector("[data-la]").textContent=`${d.after}. From the ${j.source||"official scorecards"}.`;
   box.querySelector("[data-lg]").innerHTML=card(c,d.runs,"runs")+card(c,d.wk,"wk")}
+ const nick=(c,t)=>c==="SHD"?tnm(c,t):((typeof T!=="undefined"&&T[t])?T[t].s:t);
+ const lastDate=c=>{if(c!=="BBL"||typeof F==="undefined"||typeof RES==="undefined")return "";const f=F.filter(x=>RES[x[0]]).pop();if(!f)return "";const[dd,mm]=f[1].split("/").map(Number);return `${mm===12?2026:2027}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`};
+ const capOf=c=>{const d=j[c],comp=c==="BBL"?"BBL|16":"the Sheffield Shield";
+  const L=[`Who's leading ${comp}? ${d.after} 🏏`,"","🏏 Most runs"];
+  (d.runs||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.r}`));
+  L.push("","🎯 Most wickets");(d.wk||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.w}`));
+  const r=(d.runs||[])[0],w=(d.wk||[])[0];L.push("");
+  if(r&&w)L.push(`${r.n} leads the run-scoring with ${r.r} and ${w.n} has ${w.w} wickets.`);
+  L.push("Who finishes on top? 👇","",c==="BBL"?"#BBL16 #BigBash #Cricket #BBLStats #CricketInsider":"#SheffieldShield #Cricket #ShieldCricket #AusCricket #CricketInsider");return L.join("\n")};
+ const showCap=(c,panel)=>{panel.hidden=false;panel.replaceChildren();const mk=(t,cl,tx)=>{const el=document.createElement(t);if(cl)el.className=cl;if(tx!=null)el.textContent=tx;return el};
+  const box=mk("div","ig-cap"),lab=mk("label","ig-cap-l","Caption"),ta=mk("textarea","ig-cap-t");ta.id="leadcap-"+c;lab.htmlFor=ta.id;ta.value=capOf(c);ta.rows=16;
+  const row=mk("div","ig-actions"),copy=mk("button","ig-save","Copy caption"),close=mk("button","ig-close","Close"),note=mk("span","ig-note","");copy.type=close.type="button";row.append(copy,close,note);box.append(lab,ta,row);panel.append(box);
+  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(ta.value);note.textContent="Copied."}catch(err){ta.focus();ta.select();note.textContent="Press Ctrl+C (or Copy) to copy the selected text."}setTimeout(()=>{note.textContent=""},3000)});
+  close.addEventListener("click",()=>{panel.replaceChildren();panel.hidden=true})};
+ for(const c of ["BBL","SHD"]){const box=document.getElementById("lead-"+c);if(!box||!j[c])continue;const panel=box.querySelector(".ig-panel");
+  box.querySelector(".lead-acts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=j[c];
+   if(b.hasAttribute("data-igcap")){showCap(c,panel);return}
+   if(!window.igMake)return;const row=(p,run)=>({name:p.n,team:nick(c,p.t),color:col(c,p.t),val:String(run?p.r:p.w),sub:run?`HS ${p.hs}`:`Best ${p.bb}`});
+   window.igMake("leaders",b.dataset.igld,{kicker:(c==="BBL"?"BBL|16 · ":"SHIELD · ")+String(d.after||"").toUpperCase(),date:lastDate(c),headline:c==="BBL"?"Who's leading BBL|16?":"Shield leaders",
+    colors:[col(c,(d.runs[0]||{}).t),col(c,(d.wk[0]||{}).t)],runs:d.runs.map(p=>row(p,true)),wk:d.wk.map(p=>row(p,false)),
+    brandSub:c==="BBL"?undefined:"BBL · TESTS · SHEFFIELD SHIELD",footer:"Stats from cricket.com.au scorecards",file:`leaders-${c.toLowerCase()}-${String(d.after||"").replace(/\D+/g,"")}`,caption:capOf(c)},panel)})}
 }).catch(()=>{for(const c of ["BBL","SHD"]){const b=document.getElementById("lead-"+c);if(b)b.querySelector("[data-lg]").innerHTML='<p class="nempty">Leaders couldn\'t load right now.</p>'}});
 /* Sheffield Shield ladder from shield.json */
 window.drawShLadder=()=>{const b=document.getElementById("shd-lad-body");if(!b)return;const L=SHD.lad||[];if(!L.length){b.innerHTML='<tr><td colspan="10" class="nempty">The Shield ladder couldn\'t load right now.</td></tr>';return}
@@ -1922,7 +1943,7 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     const footY = H - (S ? 268 : 70), bottom = footY - (S ? 70 : 50);
     // headline
     y += S ? 70 : 50;
-    const maxLines = kind === 'result' || kind === 'ladder' ? 2 : (S ? 5 : 4); let hs = kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
+    const maxLines = kind === 'result' || kind === 'ladder' || kind === 'leaders' ? 2 : (S ? 5 : 4); let hs = kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' || kind === 'leaders' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
     for (; hs >= 56; hs -= 4) { ctx.font = `900 ${hs}px ${FAM}`; hl = wrap(ctx, d.headline, MAXW); if (hl.length <= maxLines) break; }
     const hLead = Math.round(hs * 1.08); ctx.fillStyle = FG; hl.forEach((ln, i) => ctx.fillText(ln, X, y + hs + i * hLead));
     y += hs + (hl.length - 1) * hLead + (S ? 48 : 36);
@@ -1954,6 +1975,28 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
       });
       y += n * rh + 18;
       if (S && d.summary && bottom - y > 80) { const f = sentencesThatFit(ctx, d.summary, MAXW, bottom - y, 36, 28, 500); ctx.font = `500 ${f.size}px ${FAM}`; ctx.fillStyle = '#DCE4EE'; f.lines.forEach((ln, i) => ctx.fillText(ln, X, y + f.size + i * f.size * 1.4)); }
+    } else if (kind === 'leaders') {
+      const secs = [['TOP RUN SCORERS', d.runs || [], 'RUNS'], ['TOP WICKET TAKERS', d.wk || [], 'WKTS']];
+      const n = secs.reduce((a, s2) => a + s2[1].length, 0) || 1, headH = 54, secGap = S ? 40 : 22;
+      const rh = Math.min(S ? 104 : 74, Math.floor((bottom - y - secs.length * headH - secGap) / n)), gap = Math.max(6, Math.round(rh * 0.12));
+      secs.forEach(([title, rows, unit], si) => {
+        ctx.font = `800 26px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText(title, X, y + 30);
+        ctx.fillStyle = GOLD; ctx.textAlign = 'right'; ctx.fillText(unit, X + MAXW - 26, y + 30); ctx.textAlign = 'left';
+        y += headH;
+        const big = Math.round(rh * 0.4), mid = Math.round(rh * 0.3);
+        rows.forEach((r, i) => {
+          const ry = y + i * rh, h = rh - gap;
+          rr(ctx, X, ry, MAXW, h, 18); ctx.fillStyle = i === 0 ? '#12294A' : PANEL; ctx.fill(); ctx.lineWidth = i === 0 ? 4 : 2; ctx.strokeStyle = i === 0 ? GOLD : LINE; ctx.stroke();
+          ctx.textAlign = 'center'; ctx.font = `900 ${mid}px ${FAM}`; ctx.fillStyle = i === 0 ? GOLD : MUTED; ctx.fillText(String(i + 1), X + 40, ry + h / 2 + mid * 0.36); ctx.textAlign = 'left';
+          ctx.fillStyle = hex(r.color) || MUTED; rr(ctx, X + 74, ry + h * 0.2, 9, h * 0.6, 4); ctx.fill();
+          let nf = big; ctx.font = `900 ${nf}px ${FAM}`; const vw0 = 220;
+          while (nf > 22 && ctx.measureText(r.name).width > MAXW - 110 - vw0) { nf -= 2; ctx.font = `900 ${nf}px ${FAM}`; }
+          ctx.fillStyle = FG; ctx.fillText(r.name, X + 104, ry + h / 2 + (S ? -2 : -1));
+          ctx.font = `700 ${Math.round(mid * 0.78)}px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText(`${r.team} · ${r.sub}`, X + 104, ry + h / 2 + Math.round(mid * 0.95));
+          ctx.textAlign = 'right'; ctx.font = `italic 900 ${Math.round(big * 1.15)}px ${FAM}`; ctx.fillStyle = i === 0 ? GOLD : FG; ctx.fillText(r.val, X + MAXW - 26, ry + h / 2 + big * 0.42); ctx.textAlign = 'left';
+        });
+        y += rows.length * rh + (si === 0 ? secGap : 0);
+      });
     } else if (kind === 'result') {
       // score cards
       const ch = S ? 150 : 128;

@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-23T09:08:27Z",
+ "updated": "2026-12-23T11:14:05Z",
  "stories": [
+  {
+   "id": "c116",
+   "headline": "Aussies sweat on injuries as new openers, spinner enter the mix",
+   "url": "https://www.cricket.com.au/news/4627543/australia-test-team-injury-news-sam-konstas-matt-renshaw-jake-weatherald-new-zealand-melbourne-boxing-day-mcg-todd-murphy",
+   "source": "cricket.com.au",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia could again be forced into several changes for the Boxing Day Test, with Mitchell Starc already out and Matt Renshaw and Alex Carey racing to prove their fitness. The side has made 10 changes across its last three Tests.",
+   "league": "Test"
+  },
   {
    "id": "c114",
    "headline": "Murphy tempering Boxing Day dreams after Ashes false start",
@@ -117,6 +128,17 @@
    "date_exact": "no",
    "teams": [],
    "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
+   "league": "Test"
+  },
+  {
+   "id": "c117",
+   "headline": "Page turned: MCG curator believes 2025 pitch an 'anomaly'",
+   "url": "https://www.cricket.com.au/news/4627251/matt-page-mcg-melbourne-cricket-ground-technology-pitch-boxing-day-test-new-zealand-third",
+   "source": "cricket.com.au",
+   "date": "2026-12-22",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "MCG curator Matt Page says last year's two-day Ashes Test surface was a one-off and he is aiming to reproduce the 2024 pitch that delivered a final-day finish against India.",
    "league": "Test"
   },
   {
@@ -735,34 +757,6 @@
     "Hurricanes"
    ],
    "summary": "Hobart go into BBL|16 among the fancied sides after adding Adam Zampa on a two-year deal to a squad already full of Australian T20 players. The season preview looks at the club's recruits and who is available.",
-   "league": "BBL"
-  },
-  {
-   "id": "c69",
-   "headline": "Hobart Hurricanes v Brisbane Heat: match preview",
-   "url": "https://www.cricket.com.au/news/4620385/hobart-hurricanes-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-16",
-   "date_exact": "no",
-   "teams": [
-    "Hurricanes",
-    "Heat"
-   ],
-   "summary": "Hobart start their season at home to Brisbane on Thursday night, with the first ball at 7:15pm AEDT. Ben McDermott leads the Hurricanes while regular captain Nathan Ellis recovers from a side strain.",
-   "league": "BBL"
-  },
-  {
-   "id": "e3",
-   "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
-   "url": "https://www.cricinfo.com/story/bbl-previews-ellis-david-key-for-hobart-hurricanes-melbourne-stars-lose-marcus-stoinis-1566693",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes",
-    "Stars"
-   ],
-   "summary": "A look at two clubs yet to play: Hobart keep most of their BBL|14 title side and add Shai Hope, though Matthew Wade has retired. The Stars have landed Finn Allen but are without Marcus Stoinis.",
    "league": "BBL"
   },
   {

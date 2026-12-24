@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:16:08Z",
+ "updated": "2026-12-24T01:14:17Z",
  "stories": [
   {
    "id": "s5",
@@ -24,6 +24,19 @@
    "teams": [],
    "summary": "Acting captain Steve Smith declined to discuss the sandpaper affair when he faced the media after Australia's second Test loss to New Zealand in Adelaide.",
    "league": "Test"
+  },
+  {
+   "id": "c119",
+   "headline": "Honey tea, Red Bulls: JFM's pre-game diet signals new ethos",
+   "url": "https://www.cricket.com.au/news/4627570/jake-fraser-mcgurk-melbourne-renegades-scg-record-breaking-century-ipl-australia-big-bash-league-16-bbl",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "yes",
+   "teams": [
+    "Renegades"
+   ],
+   "summary": "Jake Fraser-McGurk has revealed he was battling illness and leaning on cold and flu tablets, honey tea and energy drinks before his record 32-ball BBL century at the SCG. The Renegades opener said it isn't a routine he plans to repeat, but he was relieved to end his T20 hundred drought with 136 off 50 balls.",
+   "league": "BBL"
   },
   {
    "id": "e19",
@@ -743,20 +756,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Cricket Australia boss Todd Greenberg says ties with India and Pakistan are still strong despite the row over Mitch Marsh's huge deal to swap the IPL for the PSL. After the BBL's first games in Chennai, he also said CA wants an Australian T20 tour of India every year.",
-   "league": "BBL"
-  },
-  {
-   "id": "s3",
-   "headline": "David Warner blitz falls short as Adelaide Strikers claim BBL victory in Canberra",
-   "url": "https://www.codesports.com.au/sport/david-warner-blitz-falls-short-as-adelaide-strikers-claim-bbl-victory-in-canberra/news-story/ebbd85c1337e349c73e2fb22f33e528d",
-   "source": "CODE Sports",
-   "date": "2026-12-16",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "The Strikers' 3-223, built around Matt Short's 78 with five sixes, was the highest BBL score made at Manuka Oval. Ben Stokes drew the attention beforehand, but it was his new teammates who shone as the Thunder fell short despite David Warner's knock.",
    "league": "BBL"
   },
   {

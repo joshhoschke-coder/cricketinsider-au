@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:44:46Z",
+ "updated": "2026-12-24T13:13:36Z",
  "stories": [
   {
    "id": "c120",
@@ -14,13 +14,13 @@
   },
   {
    "id": "c121",
-   "headline": "Renshaw doubts grow as Weatherald pushes for Boxing Day recall",
+   "headline": "Weatherald, Konstas in Boxing Day mix after Renshaw ruled out",
    "url": "https://www.cricket.com.au/news/4627820/matt-renshaw-alex-carey-australia-selection-fitness-cummins-hazlewood-murphy-australia-new-zealand-mcg-ashes",
    "source": "cricket.com.au",
    "date": "2026-12-24",
    "date_exact": "no",
    "teams": [],
-   "summary": "Matt Renshaw skipped training with a hamstring problem and is in doubt for the MCG, so Jake Weatherald looks set to return to open with Travis Head. The selection headache comes as Australia regroup after their 77-run loss in Adelaide.",
+   "summary": "Matt Renshaw has been ruled out of the third Test with his hamstring injury, opening the door for Jake Weatherald or Sam Konstas to partner Travis Head at the MCG. Alex Carey trained well as Australia prepare to try to level the series.",
    "league": "Test"
   },
   {
@@ -70,6 +70,19 @@
    "teams": [],
    "summary": "New Zealand's Rachin Ravindra looks back on the late day-five wicket, taken as a part-time bowler, that sealed the Black Caps' Test win in Adelaide, as the tourists turn to the Boxing Day Test at the MCG.",
    "league": "Test"
+  },
+  {
+   "id": "c123",
+   "headline": "'100 per cent ready': Ex-Test opener backs Morris for Baggy Green",
+   "url": "https://www.cricket.com.au/news/4627869/zak-crawley-lance-morris-glowing-endorsement-perth-scorchers-bbl-16-australia-test-baggy-green-big-bash-league",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers"
+   ],
+   "summary": "With Mitchell Starc out of the Boxing Day Test and Pat Cummins and Josh Hazlewood racing the clock, a former Test opener says Scorchers express Lance Morris is ready for a Baggy Green. Australia's other available quicks lack his raw pace.",
+   "league": "BBL"
   },
   {
    "id": "e19",
@@ -737,19 +750,6 @@
     "Heat"
    ],
    "summary": "The Heat chased down the Hurricanes' 157/8 with five wickets and four balls to spare, led by Bevon Jacobs' unbeaten 50 and 44 from Marnus Labuschagne. Hobart also lost Mitch Owen to a lower-leg problem, though his Achilles was cleared, while Riley Meredith needs scans after hurting his right arm in the warm-up.",
-   "league": "BBL"
-  },
-  {
-   "id": "e4",
-   "headline": "PCB denies Shadab NOC to play in BBL for Melbourne Stars",
-   "url": "https://www.espn.com/cricket/story/_/id/50800638/pcb-denies-shadab-khan-noc-play-bbl-melbourne-stars",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-17",
-   "date_exact": "yes",
-   "teams": [
-    "Stars"
-   ],
-   "summary": "Pakistan's cricket board has turned down Shadab Khan's request for clearance to join the Stars this season. He has reportedly already used up the overseas leagues his central contract allows.",
    "league": "BBL"
   },
   {

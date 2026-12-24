@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:13:38Z",
+ "updated": "2026-12-24T11:13:28Z",
  "stories": [
   {
    "id": "c120",
@@ -59,6 +59,17 @@
    ],
    "summary": "Jake Fraser-McGurk has revealed he was battling illness and leaning on cold and flu tablets, honey tea and energy drinks before his record 32-ball BBL century at the SCG. The Renegades opener said it isn't a routine he plans to repeat, but he was relieved to end his T20 hundred drought with 136 off 50 balls.",
    "league": "BBL"
+  },
+  {
+   "id": "c122",
+   "headline": "'I'll never forget': Kiwi star reflects on famous Adelaide win",
+   "url": "https://www.cricket.com.au/news/4627878/rachin-ravindra-test-victory-second-third-mcg-boxing-day-australia-tom-latham-100-matches-new-zealand",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "New Zealand's Rachin Ravindra looks back on the late day-five wicket, taken as a part-time bowler, that sealed the Black Caps' Test win in Adelaide, as the tourists turn to the Boxing Day Test at the MCG.",
+   "league": "Test"
   },
   {
    "id": "e19",
@@ -739,20 +750,6 @@
     "Stars"
    ],
    "summary": "Pakistan's cricket board has turned down Shadab Khan's request for clearance to join the Stars this season. He has reportedly already used up the overseas leagues his central contract allows.",
-   "league": "BBL"
-  },
-  {
-   "id": "c75",
-   "headline": "'Plenty of options': Siddle to captain Stars amid injury turmoil",
-   "url": "https://www.cricket.com.au/news/4625126/peter-siddle-to-captain-melbourne-stars-marcus-stoinis-injury-predicted-xi-bbl-16-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-17",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Veteran quick Peter Siddle, 42, will lead the Stars this season with Marcus Stoinis out for the whole campaign with a hamstring injury. The former Strikers stand-in skipper says he will lean on Glenn Maxwell, Hilton Cartwright and keeper Sam Harper for help in the field.",
    "league": "BBL"
   },
   {

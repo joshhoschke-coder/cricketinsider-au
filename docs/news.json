@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-24T05:12:58Z",
+ "updated": "2026-12-24T07:13:13Z",
  "stories": [
+  {
+   "id": "c120",
+   "headline": "Clayton swaps Christmas leftovers for Boxing Day stage",
+   "url": "https://www.cricket.com.au/news/4627827/jack-clayton-boxing-day-test-australia-new-zealand-mcg-ashes",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Jack Clayton, who made a century on Test debut and has settled in at No.3, says he can't wait for his first Boxing Day Test at the MCG. Australia need a win in Melbourne to draw level in the series against New Zealand.",
+   "league": "Test"
+  },
+  {
+   "id": "c121",
+   "headline": "Renshaw doubts grow as Weatherald pushes for Boxing Day recall",
+   "url": "https://www.cricket.com.au/news/4627820/matt-renshaw-alex-carey-australia-selection-fitness-cummins-hazlewood-murphy-australia-new-zealand-mcg-ashes",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Matt Renshaw skipped training with a hamstring problem and is in doubt for the MCG, so Jake Weatherald looks set to return to open with Travis Head. The selection headache comes as Australia regroup after their 77-run loss in Adelaide.",
+   "league": "Test"
+  },
   {
    "id": "s5",
    "headline": "BBL 2026: Jake Fraser-McGurk addresses critics after record century",
@@ -731,31 +753,6 @@
     "Strikers"
    ],
    "summary": "Veteran quick Peter Siddle, 42, will lead the Stars this season with Marcus Stoinis out for the whole campaign with a hamstring injury. The former Strikers stand-in skipper says he will lean on Glenn Maxwell, Hilton Cartwright and keeper Sam Harper for help in the field.",
-   "league": "BBL"
-  },
-  {
-   "id": "c74",
-   "headline": "Melbourne Stars v Adelaide Strikers: match preview",
-   "url": "https://www.cricket.com.au/news/4625037/melbourne-stars-adelaide-strikers-big-bash-league-bbl16-match-preview-venue-team-news-predicted-xi-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-17",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Peter Siddle's Stars open their season at the MCG on Friday night without the injured Marcus Stoinis, with twins Jamie and Craig Overton among the new faces in the squad. The Strikers arrive unchanged after piling on 223/3 to beat the Thunder in their first game.",
-   "league": "BBL"
-  },
-  {
-   "id": "c79",
-   "headline": "'Extraordinary' Marsh money strengthens BBL private capital case: CA",
-   "url": "https://www.cricket.com.au/news/4625178/extraordinary-marsh-money-strengthens-bbl-private-capital-case-ca",
-   "source": "cricket.com.au",
-   "date": "2026-12-17",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Cricket Australia boss Todd Greenberg says ties with India and Pakistan are still strong despite the row over Mitch Marsh's huge deal to swap the IPL for the PSL. After the BBL's first games in Chennai, he also said CA wants an Australian T20 tour of India every year.",
    "league": "BBL"
   },
   {

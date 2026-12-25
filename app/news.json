@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T03:12:56Z",
+ "updated": "2026-12-25T05:13:09Z",
  "stories": [
   {
    "id": "c125",
@@ -286,6 +286,17 @@
    "date_exact": "no",
    "teams": [],
    "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
+   "league": "Test"
+  },
+  {
+   "id": "e22",
+   "headline": "AUS vs NZ 3rd Test - Todd Murphy stays grounded as he steps into Australia's spin merry-go-round",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-todd-murphy-stays-grounded-as-he-steps-into-australia-s-spin-merry-go-round-1568116",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-23",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "A year after being called up for an MCG Test he ended up not playing, Todd Murphy says he has learned not to get ahead of himself before the third Test against New Zealand. He notes this time Mitchell Swepson is also in the squad.",
    "league": "Test"
   },
   {
@@ -726,21 +737,6 @@
     "Scorchers"
    ],
    "summary": "The Melbourne Stars remain the only BBL club without a title after 15 seasons, and go into BBL|16 hit by injuries. Their recruits include English fast-bowling twins Jamie and Craig Overton and opener Finn Allen, who won last season's title with the Scorchers.",
-   "league": "BBL"
-  },
-  {
-   "id": "c78",
-   "headline": "'No heights we can't go': Robinson loving life at the Heat",
-   "url": "https://www.cricket.com.au/news/4625582/no-heights-we-cant-go-tim-robinson-loving-life-at-the-brisbane-heat-bbl16-stats-highlights-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-18",
-   "date_exact": "yes",
-   "teams": [
-    "Heat",
-    "Hurricanes",
-    "Sixers"
-   ],
-   "summary": "New Heat signing Tim Robinson believes Brisbane can make a deep run in BBL|16 after their first win, a five-wicket result against the Hurricanes in Hobart. Robinson didn't need to bat on Thursday night but had already made his mark with a debut half-century against the Sixers.",
    "league": "BBL"
   },
   {

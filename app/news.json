@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-24T21:13:07Z",
+ "updated": "2026-12-25T01:13:35Z",
  "stories": [
+  {
+   "id": "c125",
+   "headline": "Murphy, Weatherald recalled amid four Boxing Day changes",
+   "url": "https://www.cricket.com.au/news/4627966/pat-cummins-australia-xi-boxing-day-test-mcg-konstas-weatherald-renshaw-starc-injuries-melbourne-new-zealand-tom-latham",
+   "source": "cricket.com.au",
+   "date": "2026-12-25",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia have made four changes for the Boxing Day Test, bringing back Jake Weatherald and Todd Murphy while Pat Cummins and Josh Hazlewood return to the attack. Mitchell Swepson and Michael Neser make way, with Matt Renshaw and Mitchell Starc sidelined by hamstring injuries as Australia trail the series 1-0.",
+   "league": "Test"
+  },
+  {
+   "id": "e21",
+   "headline": "Pat Cummins, Josh Hazlewood, Todd Murphy in Australia XI for Boxing Day Test",
+   "url": "https://www.cricinfo.com/story/pat-cummins-josh-hazlewood-todd-murphy-in-australia-xi-for-boxing-day-test-1568269",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-25",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Captain Pat Cummins and Josh Hazlewood are back in Australia's XI for the third Test against New Zealand at the MCG, with spinner Todd Murphy also recalled.",
+   "league": "Test"
+  },
   {
    "id": "e20",
    "headline": "Aus v NZ 3rd Test 2026-27 - Matt Renshaw ruled out but Alex Carey, Pat Cummins, Josh Hazlewood train well",
@@ -11,6 +33,20 @@
    "teams": [],
    "summary": "Opener Matt Renshaw will miss the Boxing Day Test against New Zealand, but Australia got better news on Alex Carey, Pat Cummins and Josh Hazlewood, who all came through training at the MCG.",
    "league": "Test"
+  },
+  {
+   "id": "c124",
+   "headline": "Chook and Rooster guide 'Gades to victory over 'Canes",
+   "url": "https://www.cricket.com.au/news/4627898/match-report-melbourne-renegades-shai-hope-hobart-hurricanes-matt-hennig-bbl-16-big-bash-league",
+   "source": "cricket.com.au",
+   "date": "2026-12-24",
+   "date_exact": "yes",
+   "teams": [
+    "Renegades",
+    "Hurricanes"
+   ],
+   "summary": "Matt Hennig's 3-23 and a rapid 35 off 11 balls from Jake Fraser-McGurk carried the Renegades to a six-wicket win over the still-winless Hurricanes at Junction Oval on Christmas Eve. Shai Hope's 74 lifted Hobart to 8-153, and the Renegades chased a rain-revised 131 with nine balls to spare.",
+   "league": "BBL"
   },
   {
    "id": "c120",
@@ -705,48 +741,6 @@
     "Sixers"
    ],
    "summary": "New Heat signing Tim Robinson believes Brisbane can make a deep run in BBL|16 after their first win, a five-wicket result against the Hurricanes in Hobart. Robinson didn't need to bat on Thursday night but had already made his mark with a debut half-century against the Sixers.",
-   "league": "BBL"
-  },
-  {
-   "id": "c80",
-   "headline": "Sydney Thunder v Sydney Sixers: match preview",
-   "url": "https://www.cricket.com.au/news/4625523/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-18",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Sixers"
-   ],
-   "summary": "Both clubs have named unchanged squads for the first Sydney Smash of BBL|16 at ENGIE Stadium on Saturday, with the Thunder chasing their first win and the Sixers looking to follow up their big victory over the Heat.",
-   "league": "BBL"
-  },
-  {
-   "id": "c81",
-   "headline": "Vintage Maxwell gives Stars ideal start in hunt for elusive BBL title",
-   "url": "https://www.cricket.com.au/news/4625562/match-report-melbourne-stars-v-adelaide-strikers-bbl16-stats-highlights-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-18",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Glenn Maxwell's 53 off 34 led the Stars to a five-wicket win over the Strikers at the MCG in their season opener, after tight bowling held Adelaide to 155. Hilton Cartwright hit the winning boundary with four balls left.",
-   "league": "BBL"
-  },
-  {
-   "id": "e8",
-   "headline": "Maxwell fifty seals tense five-wicket chase for Melbourne Stars",
-   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/melbourne-stars-vs-adelaide-strikers-5th-match-1545502/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-18",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Strikers"
-   ],
-   "summary": "Glenn Maxwell's half-century steered the Stars past the Strikers' 155/5 at the MCG in a nervy finish. They got home by five wickets with four balls left for their first win of BBL|16.",
    "league": "BBL"
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T07:12:37Z",
+ "updated": "2026-12-25T09:12:59Z",
  "stories": [
   {
    "id": "c125",
@@ -33,6 +33,20 @@
    "teams": [],
    "summary": "Opener Matt Renshaw will miss the Boxing Day Test against New Zealand, but Australia got better news on Alex Carey, Pat Cummins and Josh Hazlewood, who all came through training at the MCG.",
    "league": "Test"
+  },
+  {
+   "id": "c126",
+   "headline": "Sydney Sixers v Brisbane Heat: match preview",
+   "url": "https://www.cricket.com.au/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-25",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Heat"
+   ],
+   "summary": "The Sixers name an unchanged squad for their Boxing Day clash at the SCG after the rain-hit Sydney Smash. Tom Curran is set for his Heat debut, while Callum Vidler is being managed and Usman Khawaja misses for family reasons.",
+   "league": "BBL"
   },
   {
    "id": "c124",
@@ -723,20 +737,6 @@
     "Sixers"
    ],
    "summary": "New Zealand pacemen Lockie Ferguson, with a three-wicket over, and Trent Boult did the damage as the Thunder edged the Sixers by five runs on DLS in a rain-cut 17-over game at ENGIE Stadium. The result snapped the Thunder's losing run and gave them their first win of BBL|16.",
-   "league": "BBL"
-  },
-  {
-   "id": "c77",
-   "headline": "Injury-ravaged Stars out to break BBL title duck",
-   "url": "https://www.cricket.com.au/news/4624962/melbourne-stars-bbl-16-season-preview-cameron-white-finn-allen-marcus-stoinis-big-bash-league",
-   "source": "cricket.com.au",
-   "date": "2026-12-18",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Scorchers"
-   ],
-   "summary": "The Melbourne Stars remain the only BBL club without a title after 15 seasons, and go into BBL|16 hit by injuries. Their recruits include English fast-bowling twins Jamie and Craig Overton and opener Finn Allen, who won last season's title with the Scorchers.",
    "league": "BBL"
   },
   {

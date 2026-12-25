@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-25T09:12:59Z",
+ "updated": "2026-12-25T11:12:59Z",
  "stories": [
+  {
+   "id": "c127",
+   "headline": "Perth Scorchers v Melbourne Stars: match preview",
+   "url": "https://www.cricket.com.au/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-25",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers",
+    "Stars"
+   ],
+   "summary": "The Scorchers name an unchanged side for their Boxing Day night clash at Perth Stadium, keeping their pace trio of Lance Morris, Mahli Beardman and Jhye Richardson together. The Stars bring in former Scorcher Finn Allen and Austin Anlezark, with Todd Murphy away on Test duty.",
+   "league": "BBL"
+  },
   {
    "id": "c125",
    "headline": "Murphy, Weatherald recalled amid four Boxing Day changes",
@@ -723,20 +737,6 @@
     "Hurricanes"
    ],
    "summary": "Hobart have been dealt a double blow, with Mitch Owen and Riley Meredith, both hurt in the loss to the Heat, expected to be sidelined for the remainder of the season.",
-   "league": "BBL"
-  },
-  {
-   "id": "c84",
-   "headline": "Kiwi quicks help Thunder flip script on Sixers",
-   "url": "https://www.cricket.com.au/news/4626099/sydney-thunder-v-sydney-sixers-smash-bbl16-highlights-scores-report-big-bash-warner-konstas-billings-siefert-philippe",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Sixers"
-   ],
-   "summary": "New Zealand pacemen Lockie Ferguson, with a three-wicket over, and Trent Boult did the damage as the Thunder edged the Sixers by five runs on DLS in a rain-cut 17-over game at ENGIE Stadium. The result snapped the Thunder's losing run and gave them their first win of BBL|16.",
    "league": "BBL"
   },
   {

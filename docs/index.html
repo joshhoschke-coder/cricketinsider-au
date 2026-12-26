@@ -352,6 +352,11 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
   <ul class="tgames" id="tg-next"></ul>
   <div id="tg-res-wrap" hidden><h3 class="tsub">Results so far</h3><ul class="tgames" id="tg-res"></ul></div>
  </section>
+ <section class="panel" id="team-stats">
+  <h2>Last 3 games: stats</h2>
+  <p class="sub" id="ts-sub">Loading the scorecards…</p>
+  <div id="ts-box"></div>
+ </section>
  <div class="tfeed" hidden>
   <section class="panel" id="team-news">
    <h2>News</h2>
@@ -434,6 +439,30 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .tg-v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px}.tg-v small{flex-basis:100%}.tg-ha{color:var(--muted);font-weight:800;width:18px}
 .tg-out{font-weight:900;border-radius:8px;padding:3px 8px;font-size:13px}.tg-out.w{background:var(--green);color:#fff}.tg-out.l{background:#7F1D1D;color:#fff}.tg-out.nr{background:var(--panel);color:var(--muted)}
 .tg-sc{grid-column:2/4;font-size:13px;color:var(--muted)}.tsub{margin:16px 0 8px;font-size:15px}
+.ts-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.ts-g{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);line-height:1.2;transition:background-color .2s,border-color .2s}
+.ts-g b{font-size:13px;font-weight:800;white-space:nowrap}.ts-g span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.ts-g.w span{color:#4ADE80}.ts-g.l span{color:#F87171}
+.ts-g[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#06121f}.ts-g[aria-pressed="true"] span{color:#06121f;opacity:.8}
+.ts-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 12px;font-size:14px;color:var(--muted)}.ts-line b{color:var(--fg);font-size:16px}.ts-line i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ts-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.ts-tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.ts-tile small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ts-tile b{display:block;font-size:clamp(20px,5vw,26px);font-weight:900;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.ts-tile span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.ts-wrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.ts-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.ts-table th{background:var(--panel2);text-align:center;padding:0;border-bottom:2px solid var(--line)}.ts-table th:first-child{text-align:left}
+.ts-sort{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:10px 8px;width:100%;text-align:inherit;white-space:nowrap}
+.ts-sort.on{color:var(--gold)}.ts-sort.on::after{content:" ▾"}.ts-sort.on.up::after{content:" ▴"}
+.ts-table td{padding:9px 8px;border-bottom:1px solid rgba(36,64,106,.6);text-align:center;font-variant-numeric:tabular-nums}
+.ts-table td:first-child{text-align:left;font-weight:700;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.ts-table tr:last-child td{border-bottom:0}
+.ts-table td.top{color:var(--gold);font-weight:900}
+.ts-no{color:var(--gold);font-weight:900;margin-left:1px}
+.ts-key{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.ts-nm .sn{display:none}
+@media(max-width:520px){.ts-tiles{gap:6px}.ts-tile{padding:9px 10px}.ts-tile small{letter-spacing:.03em;font-size:10.5px}.ts-chips{gap:5px}.ts-g{padding:6px 10px}.ts-table{font-size:13px}.ts-table td{padding:8px 4px}.ts-table td:first-child,.ts-table th:first-child .ts-sort{padding-left:10px}.ts-table td:first-child{max-width:34vw}.ts-sort{padding:9px 4px;font-size:11px;letter-spacing:0}.ts-nm .ln{display:none}.ts-nm .sn{display:inline}}
 @media(max-width:600px){.tg-row{grid-template-columns:94px 1fr auto;gap:4px 8px}}
 .tfeed{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}@media(max-width:860px){.tfeed{grid-template-columns:1fr;gap:0}}
 .tnews{list-style:none;margin:0;padding:0;display:grid;gap:8px}.tn-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -1404,12 +1433,61 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
    ${nx?`<div class="tb-next"><span class="kick">Next game</span><b>${lday(nx)} · ${nx[5]}</b> ${nx[2]===k?"v":"@"} <i class="dot" style="background:${T[opp(nx)].c}"></i>${T[opp(nx)].n} <small>${V[nx[4]]}</small></div>`:""}</div>`;
   document.getElementById("tg-next").innerHTML=next.length?next.map(f=>gRow(f,false)).join(""):'<li class="nempty">No regular-season games left.</li>';
   document.getElementById("tg-res-wrap").hidden=!done.length;document.getElementById("tg-res").innerHTML=done.slice().reverse().map(f=>gRow(f,true)).join("");
-  drawNews();drawMoves()};
+  drawNews();drawMoves();if(window.drawTS)window.drawTS()};
  grid.addEventListener("click",e=>{const b=e.target.closest(".tbtn");if(!b)return;TEAM=b.dataset.tk;tnAll=false;try{localStorage.setItem("bbl16team",TEAM)}catch(e){}drawClubs()});
  document.getElementById("tn-more").addEventListener("click",()=>{tnAll=!tnAll;drawNews()});
  document.getElementById("team-games").addEventListener("click",e=>{const b=e.target.closest(".tg-row");if(!b)return;pick(TEAM);openRow=+b.dataset.m;drawFx();location.hash="fixtures"});
  fetch("news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{tnews=(j.stories||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));drawNews()}).catch(()=>{document.getElementById("tn-list").innerHTML='<li class="nempty">News couldn\'t load right now.</li>'});
  drawClubs();
+}
+
+/* clubs page: last 3 BBL games, team and player stats from the scorecards (scorecards.json) */
+{let SC=[],G="all",lastK=null,load=0;const SORT={bat:["r",0],bowl:["w",0]};
+ const box=document.getElementById("ts-box"),sub=document.getElementById("ts-sub");
+ const balls=o=>{const[a,b]=String(o).split(".");return(+a||0)*6+(+b||0)},ovs=b=>Math.floor(b/6)+(b%6?"."+b%6:""),rr=(r,b)=>b?(r*6/b).toFixed(2):"–";
+ const res=(m,k)=>{const t=m.res||"";if(/no result|abandon/i.test(t))return["nr","No result"];if(/tied/i.test(t))return["d","Tied"];
+  const w=t.startsWith(T[k].n),mg=(t.match(/win by (.+?)( \(DLS.*)?$/i)||[])[1]||"";return[w?"w":"l",(w?"W":"L")+(mg?" by "+mg:"")+(/DLS/.test(t)?" (DLS)":"")]};
+ const opp=(m,k)=>m.h===k?m.a:m.h;
+ window.drawTS=()=>{const k=TEAM;if(!k||!T[k])return;if(k!==lastK){lastK=k;G="all"}
+  if(!load){sub.textContent="Loading the scorecards…";box.innerHTML="";return}
+  if(load<0){sub.textContent="The scorecards couldn't load right now.";box.innerHTML="";return}
+  const ms=SC.filter(m=>m.h===k||m.a===k).sort((a,b)=>a.m-b.m).slice(-3);
+  if(!ms.length){sub.textContent=`The ${T[k].s} haven't finished a game yet.`;box.innerHTML="";return}
+  if(G!=="all"&&!ms.some(m=>m.id===G))G="all";
+  const n=ms.length,sel=G==="all"?ms:ms.filter(m=>m.id===G),all=G==="all";
+  sub.textContent=`Team and player numbers from the ${T[k].s}' last ${n===1?"game":n+" games"} (${n===1?"Match "+ms[0].m:"Matches "+ms.map(m=>m.m).join(", ")}), from the cricket.com.au scorecards. Pick one game, or All ${n} for the totals.`;
+  const chips=[`<button type="button" class="ts-g" data-tsg="all" aria-pressed="${all}"><b>All ${n}</b><span>totals</span></button>`]
+   .concat(ms.map(m=>{const[c,t]=res(m,k);return `<button type="button" class="ts-g ${c}" data-tsg="${m.id}" aria-pressed="${G===m.id}"><b>M${m.m} ${m.h===k?"v":"@"} ${esc(T[opp(m,k)].s)}</b><span>${esc(t)}</span></button>`}));
+  /* team totals */
+  let rf=0,bf=0,wl=0,ra=0,ba=0,wt=0,f4=0,s6=0,dots=0,hi=null;
+  for(const m of sel)for(const i of m.inn){const b=balls(i.o);if(i.t===k){rf+=i.r;bf+=b;wl+=i.w;if(!hi||i.r>hi.r)hi=i;for(const x of i.bat){f4+=x[3];s6+=x[4]}}else{ra+=i.r;ba+=b;wt+=i.w;for(const x of i.bowl)dots+=x[5]}}
+  const tile=(l,v,s)=>`<div class="ts-tile"><small>${l}</small><b>${v}</b><span>${s}</span></div>`;
+  let line="";if(!all){const m=sel[0],[c,t]=res(m,k);line=`<div class="ts-line">${m.inn.map(i=>`<span><i style="background:${T[i.t].c}"></i><b>${esc(T[i.t].s)} ${i.r}${i.w<10?"/"+i.w:""}</b> (${esc(i.o.replace(/\.0$/,""))} ov)</span>`).join("")}<span>${esc(m.res)}${m.pom&&m.pom.length?" · Player of the match <b style='font-size:14px'>"+esc(m.pom.join(", "))+"</b>":""}</span></div>`}
+  const tiles=`<div class="ts-tiles">${tile("Runs scored",rf,"Run rate "+rr(rf,bf))}${tile("Runs conceded",ra,"Run rate "+rr(ra,ba))}${tile("Wickets taken",wt,dots+" dot balls")}${tile("Wickets lost",wl,all?"Best "+(hi?hi.r+(hi.w<10?"/"+hi.w:""):"–"):ovs(bf)+" overs faced")}${tile("Fours",f4,(f4*4)+" runs")}${tile("Sixes",s6,(s6*6)+" runs")}</div>`;
+  /* players */
+  const bat=new Map(),bowl=new Map();
+  for(const m of sel)for(const i of m.inn){if(i.t===k){for(const x of i.bat){const p=bat.get(x[0])||{n:x[0],i:0,r:0,b:0,f:0,s:0,no:0,hs:0};p.i++;p.r+=x[1];p.b+=x[2];p.f+=x[3];p.s+=x[4];if(!x[5])p.no++;p.hs=Math.max(p.hs,x[1]);bat.set(x[0],p)}}
+   else{for(const x of i.bowl){const p=bowl.get(x[0])||{n:x[0],g:0,bl:0,m:0,r:0,w:0,d:0};p.g++;p.bl+=balls(x[1]);p.m+=x[2];p.r+=x[3];p.w+=x[4];p.d+=x[5];bowl.set(x[0],p)}}}
+  for(const p of bat.values())p.sr=p.b?p.r*100/p.b:0;for(const p of bowl.values())p.ec=p.bl?p.r*6/p.bl:99;
+  const BC=[["n","Batter"],...(all?[["i","Inn"]]:[]),["r","R"],["b","B"],["sr","SR"],["f","4s"],["s","6s"]],
+        WC=[["n","Bowler"],...(all?[["g","Gm"]]:[]),["bl","O"],["r","R"],["w","W"],["ec","Econ"],["d","Dots"]];
+  const tbl=(kind,cols,list,cell,tops)=>{const[sk,up]=SORT[kind];const asc=sk==="n"||sk==="ec";
+   list.sort((a,b)=>sk==="n"?a.n.localeCompare(b.n):asc?(a[sk]-b[sk])||(b.w-a.w):(b[sk]-a[sk])||(kind==="bat"?(b.r-a.r)||(a.b-b.b):(b.w-a.w)||(a.ec-b.ec)));
+   return `<div class="ts-wrap"><table class="ts-table"><thead><tr>${cols.map(([c,l])=>`<th scope="col"${sk===c?` aria-sort="${asc?"ascending":"descending"}"`:""}><button type="button" class="ts-sort${sk===c?" on"+(asc?" up":""):""}" data-tss="${kind}:${c}">${l}</button></th>`).join("")}</tr></thead>
+    <tbody>${list.map(p=>`<tr>${cols.map(([c])=>cell(p,c,tops)).join("")}</tr>`).join("")||`<tr><td colspan="${cols.length}">No one ${kind==="bat"?"batted":"bowled"}.</td></tr>`}</tbody></table></div>`};
+  const B=[...bat.values()],W=[...bowl.values()],mx=(a,f,ok)=>Math.max(0,...a.filter(ok||(()=>1)).map(p=>p[f]));
+  const bt={r:mx(B,"r"),f:mx(B,"f"),s:mx(B,"s"),sr:mx(B,"sr",p=>p.b>=10)},wtp={w:mx(W,"w"),d:mx(W,"d"),ec:Math.min(99,...W.filter(p=>p.bl>=12).map(p=>p.ec))};
+  const top=(v,t)=>t>0&&v===t?' class="top"':"";
+  const nm=n=>{const a=n.split(" ");return `<td class="ts-nm"><span class="ln">${esc(n)}</span><span class="sn">${esc(a.length>1?a[0][0]+" "+a.slice(1).join(" "):n)}</span></td>`};
+  const bcell=(p,c,t)=>c==="n"?nm(p.n):c==="r"?`<td${top(p.r,t.r)}>${p.r}${!all&&p.no?'<span class="ts-no">*</span>':""}</td>`:c==="sr"?`<td${p.b>=10?top(p.sr,t.sr):""}>${p.b?p.sr.toFixed(1):"–"}</td>`:`<td${c in t?top(p[c],t[c]):""}>${p[c]}</td>`;
+  const wcell=(p,c,t)=>c==="n"?nm(p.n):c==="bl"?`<td>${ovs(p.bl)}</td>`:c==="ec"?`<td${p.bl>=12&&p.ec===t.ec?' class="top"':""}>${p.ec.toFixed(2)}</td>`:`<td${c in t?top(p[c],t[c]):""}>${p[c]}</td>`;
+  box.innerHTML=`<div class="ts-chips" role="group" aria-label="Pick a game">${chips.join("")}</div>${line}${tiles}
+   <h3 class="tsub">Batting</h3>${tbl("bat",BC,B,bcell,bt)}
+   <h3 class="tsub">Bowling</h3>${tbl("bowl",WC,W,wcell,wtp)}
+   <p class="ts-key">${all?"Inn innings · ":""}R runs · B balls · SR strike rate · ${all?"Gm games · ":""}O overs · Econ runs an over · Dots dot balls${all?"":" · * not out"}. Gold numbers lead the team (strike rate from 10 balls, economy from 2 overs). Tap a column to sort.</p>`};
+ box.addEventListener("click",e=>{const g=e.target.closest("[data-tsg]");if(g){G=g.dataset.tsg==="all"?"all":+g.dataset.tsg;window.drawTS();return}
+  const s=e.target.closest("[data-tss]");if(s){const[kd,c]=s.dataset.tss.split(":");SORT[kd]=[c,0];window.drawTS()}});
+ fetch("scorecards.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SC=j.matches||[];load=1;window.drawTS()}).catch(()=>{load=-1;window.drawTS()});
 }
 
 /* Clubs page: Sheffield Shield state section */

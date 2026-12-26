@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-26T05:13:28Z",
+ "updated": "2026-12-26T07:12:51Z",
  "stories": [
+  {
+   "id": "c128",
+   "headline": "NZ have better of rain-shortened Boxing Day",
+   "url": "https://www.cricket.com.au/news/4628118/boxing-day-test-match-report-day-one-australia-new-zealand-mcg-toss-teams-news-highlights-scores-smith-head-jamieson-henry",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Rain limited the first day at the MCG to 29 overs, with Australia 3-81 at stumps after Kyle Jamieson removed Travis Head for his 100th Test wicket. Steve Smith and Cameron Green will resume after Jake Weatherald and Jack Clayton fell cheaply.",
+   "league": "Test"
+  },
   {
    "id": "e23",
    "headline": "Jamieson, Henry return as New Zealand opt to bowl on green tinged MCG pitch",
@@ -721,20 +732,6 @@
     "Sixers"
    ],
    "summary": "The Sixers looked in control of their chase until they called the power surge, when Lockie Ferguson took three wickets in one over. The Thunder then survived a tense final over to win the 17-over derby by five runs on DLS.",
-   "league": "BBL"
-  },
-  {
-   "id": "c82",
-   "headline": "Perth Scorchers v Hobart Hurricanes: match preview",
-   "url": "https://www.cricket.com.au/news/4625926/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Hurricanes"
-   ],
-   "summary": "Young quick Mahli Beardman is set for his first game of the season for the Scorchers after recovering from a quad strain. The Hurricanes arrive in Perth without the injured Mitch Owen and Riley Meredith, with Marcus Bean and Iain Carlisle brought into the squad.",
    "league": "BBL"
   },
   {

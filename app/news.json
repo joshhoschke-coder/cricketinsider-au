@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-25T21:12:42Z",
+ "updated": "2026-12-26T01:13:17Z",
  "stories": [
+  {
+   "id": "e23",
+   "headline": "Jamieson, Henry return as New Zealand opt to bowl on green tinged MCG pitch",
+   "url": "https://www.cricinfo.com/story/jamieson-henry-return-as-new-zealand-opt-to-bowl-on-green-tinged-mcg-pitch-1568328",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "New Zealand won the toss and chose to bowl first on a grassy MCG surface for the Boxing Day Test, recalling Kyle Jamieson and Matt Henry. Australia made four changes, with Jake Weatherald, Pat Cummins, Josh Hazlewood and Todd Murphy coming in.",
+   "league": "Test"
+  },
   {
    "id": "c127",
    "headline": "Perth Scorchers v Melbourne Stars: match preview",
@@ -724,19 +735,6 @@
     "Hurricanes"
    ],
    "summary": "Young quick Mahli Beardman is set for his first game of the season for the Scorchers after recovering from a quad strain. The Hurricanes arrive in Perth without the injured Mitch Owen and Riley Meredith, with Marcus Bean and Iain Carlisle brought into the squad.",
-   "league": "BBL"
-  },
-  {
-   "id": "e5",
-   "headline": "Mitchell Owen and Riley Meredith likely to miss the rest of the BBL through injury",
-   "url": "https://cricinfo.com/ci/content/story/1567632.html",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-19",
-   "date_exact": "no",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Hobart have been dealt a double blow, with Mitch Owen and Riley Meredith, both hurt in the loss to the Heat, expected to be sidelined for the remainder of the season.",
    "league": "BBL"
   },
   {

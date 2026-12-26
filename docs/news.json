@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-26T07:12:51Z",
+ "updated": "2026-12-26T09:13:26Z",
  "stories": [
+  {
+   "id": "c129",
+   "headline": "Head stands apart again in his search for a Robin",
+   "url": "https://www.cricket.com.au/news/4628146/travis-head-opener-partner-search-boxing-day-test-day-one-australia-new-zealand-mcg-renshaw-weatherald-konstas-latham-cricketplus",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "An analysis of Australia's opening problem after day one of the Boxing Day Test, with Travis Head again the standout at the top while the search for a settled partner goes on after Matt Renshaw's injury and Jake Weatherald's early exit.",
+   "league": "Test"
+  },
   {
    "id": "c128",
    "headline": "NZ have better of rain-shortened Boxing Day",
@@ -718,20 +729,6 @@
     "Sixers"
    ],
    "summary": "Lockie Ferguson's late burst of wickets swung a rain-shortened Sydney derby the Thunder's way. They edged the Sixers by five runs on DLS for their first win of the season.",
-   "league": "BBL"
-  },
-  {
-   "id": "o3",
-   "headline": "Ruthless Thunder over sinks Sixers in BBL upset",
-   "url": "https://aapnews.aap.com.au/news/ruthless-thunder-over-sinks-sixers-in-bbl-upset",
-   "source": "AAP",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Sixers"
-   ],
-   "summary": "The Sixers looked in control of their chase until they called the power surge, when Lockie Ferguson took three wickets in one over. The Thunder then survived a tense final over to win the 17-over derby by five runs on DLS.",
    "league": "BBL"
   },
   {

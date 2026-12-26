@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-26T13:14:08Z",
+ "updated": "2026-12-26T21:18:32Z",
  "stories": [
+  {
+   "id": "c133",
+   "headline": "Sickening on-field collision mars Sixers' win over Heat",
+   "url": "https://www.cricket.com.au/news/4628124/match-report-sydney-sixers-v-brisbane-heat-bbl-16-big-bash-league-seifert-philippe-edwards-labuschagne-weibgen-vidler-jafer-chohan-collision-injury-update",
+   "source": "cricket.com.au",
+   "date": "2026-12-27",
+   "date_exact": "no",
+   "teams": [
+    "Sixers",
+    "Heat"
+   ],
+   "summary": "The Sixers defended 169 to beat the Heat by 27 runs at the SCG on Boxing Day, but a nasty collision between fielders during the game took the shine off the result.",
+   "league": "BBL"
+  },
+  {
+   "id": "c132",
+   "headline": "New recruits leads Stars to drought-breaking win over Scorchers",
+   "url": "https://www.cricket.com.au/news/4628127/match-report-perth-scorchers-v-melbourne-stars-bbl-16-big-bash-league-marsh-connolly-morris-richardson-maxwell-harper-overton",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers",
+    "Stars"
+   ],
+   "summary": "Finn Allen made 52 on his return to Perth and Craig Overton held a standout catch as the Stars beat the Scorchers by 31 runs in front of more than 46,000 at Optus Stadium. The Stars' 9-179 proved too much for Perth, who finished on 8-148.",
+   "league": "BBL"
+  },
   {
    "id": "c130",
    "headline": "Hazlewood takes 'cautious approach' as duo eye SCG return",
@@ -705,28 +733,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Travis Head believes leg-spinner Mitch Swepson, who took 3/93 in New Zealand's first innings, could decide the Adelaide Test on day four. A draw looked the likeliest result heading into the fourth day.",
-   "league": "Test"
-  },
-  {
-   "id": "c104",
-   "headline": "99 problems: Inglis makes giant strides despite falling one short",
-   "url": "https://www.cricket.com.au/news/4626132/josh-inglis-99-runs-australia-new-zealand-adelaide-oval-test-day-three-one-short-century-reaction-record",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Josh Inglis became the 26th Australian to be dismissed for 99 in a Test, falling one short of a hundred on day three in Adelaide. His innings rivalled Travis Head's century as the main talking point of the day.",
-   "league": "Test"
-  },
-  {
-   "id": "c105",
-   "headline": "Head goes 'back to the well' in latest Adelaide party trick",
-   "url": "https://www.cricket.com.au/news/4625978/australia-new-zealand-adelaide-oval-test-second-series-travis-head-day-three-century-fifth-in-a-row",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Travis Head brought up his fifth straight Test century at Adelaide Oval with a cover drive in front of an adoring home crowd. The 32-year-old's status as a local hero keeps growing with each innings at the ground.",
    "league": "Test"
   },
   {

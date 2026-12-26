@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-26T11:12:52Z",
+ "updated": "2026-12-26T13:14:08Z",
  "stories": [
+  {
+   "id": "c130",
+   "headline": "Hazlewood takes 'cautious approach' as duo eye SCG return",
+   "url": "https://www.cricket.com.au/news/4628147/josh-hazlewood-injury-update-mitch-starc-matt-renshaw-day-one-australia-v-new-zealand-boxing-day-mcg",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Josh Hazlewood says lingering lower-back trouble dating back to the October series against South Africa is why he sat out Perth and Adelaide, with the team playing it safe. Mitchell Starc and Matt Renshaw are both aiming to be fit for the Sydney Test.",
+   "league": "Test"
+  },
+  {
+   "id": "c131",
+   "headline": "Sydney Thunder v Melbourne Renegades: match preview",
+   "url": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Renegades"
+   ],
+   "summary": "The Thunder have left out Nic Maddinson and called up Reiley Mark for Sunday night's clash, with David Warner and Cameron Bancroft set to lead the batting. Harry Manenti joins the Renegades squad with Caleb Jewell hurt, while Chris Lynn returns.",
+   "league": "BBL"
+  },
   {
    "id": "c129",
    "headline": "Head stands apart again in his search for a Robin",
@@ -703,33 +728,6 @@
    "teams": [],
    "summary": "Travis Head brought up his fifth straight Test century at Adelaide Oval with a cover drive in front of an adoring home crowd. The 32-year-old's status as a local hero keeps growing with each innings at the ground.",
    "league": "Test"
-  },
-  {
-   "id": "c83",
-   "headline": "Meredith, Owen face surgery in bleak outlook for Hurricanes",
-   "url": "https://www.cricket.com.au/news/4626075/copy-match-report-hobart-hurricanes-v-brisbane-heat-bbl-16-stats-highlights-latest-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [
-    "Hurricanes"
-   ],
-   "summary": "Hobart have confirmed Mitch Owen and Riley Meredith could both need surgery after being hurt in the season-opening loss to the Heat. Meredith's shoulder-area injury is expected to rule him out for the summer, pending a specialist's view.",
-   "league": "BBL"
-  },
-  {
-   "id": "e6",
-   "headline": "Ferguson stars as Thunder prevail in Sydney derby",
-   "url": "https://www.cricinfo.com/ci/content/story/1567693.html",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Sixers"
-   ],
-   "summary": "Lockie Ferguson's late burst of wickets swung a rain-shortened Sydney derby the Thunder's way. They edged the Sixers by five runs on DLS for their first win of the season.",
-   "league": "BBL"
   },
   {
    "id": "c85",

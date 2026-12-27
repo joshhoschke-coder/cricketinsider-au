@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-27T07:13:00Z",
+ "updated": "2026-12-27T09:13:33Z",
  "stories": [
+  {
+   "id": "c136",
+   "headline": "Late Aussie fightback with ball masks more batting frailty",
+   "url": "https://www.cricket.com.au/news/4628415/boxing-day-test-match-report-day-two-australia-new-zealand-mcg-news-highlights-scores-rachin-ravindra-cummins-smith-phillips-catch",
+   "source": "cricket.com.au",
+   "date": "2026-12-27",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Australia's batting struggled again on day two of the Boxing Day Test against New Zealand at the MCG, before the bowlers hit back late in the day to keep the match alive.",
+   "league": "Test"
+  },
   {
    "id": "e24",
    "headline": "BBL 2026-27 - Jafer Chohan to undergo surgery after SCG outfield collision",
@@ -721,17 +732,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Australia are hopeful Mitchell Starc will play again this series after he hurt his hamstring in the first session of day four in Adelaide and went for scans. His injury adds to worries over Alex Carey's finger ahead of the third Test.",
-   "league": "Test"
-  },
-  {
-   "id": "c101",
-   "headline": "Injury-hit Australia face record chase on final day",
-   "url": "https://www.cricket.com.au/news/4626439/match-report-australia-v-new-zealand-day-four-second-test-adelaide-oval-stats-highlights-scores-news-starc-carey-renshaw-injuries-head-opener-conway-phillips-boland",
-   "source": "cricket.com.au",
-   "date": "2026-12-20",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Australia lost their grip on the second Test on a tough fourth day, leaving them a record chase on the last day. Mitchell Starc and Alex Carey both picked up injuries that could keep them out beyond Adelaide, and Matt Renshaw also spent long periods off the field.",
    "league": "Test"
   },
   {

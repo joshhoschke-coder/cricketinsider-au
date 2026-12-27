@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:12:58Z",
+ "updated": "2026-12-27T03:12:52Z",
  "stories": [
   {
    "id": "c133",
@@ -86,6 +86,20 @@
    "teams": [],
    "summary": "New Zealand won the toss and chose to bowl first on a grassy MCG surface for the Boxing Day Test, recalling Kyle Jamieson and Matt Henry. Australia made four changes, with Jake Weatherald, Pat Cummins, Josh Hazlewood and Todd Murphy coming in.",
    "league": "Test"
+  },
+  {
+   "id": "c134",
+   "headline": "Sixer's injury confirmed after shocking collision at the SCG",
+   "url": "https://www.cricket.com.au/news/4628177/sixers-pair-involved-in-shocking-collision-at-the-scg-jafer-chohan-injury-update-lachlan-shaw-sydney-sixers-v-brisbane-heat-bbl-16",
+   "source": "cricket.com.au",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Heat"
+   ],
+   "summary": "Jafer Chohan was taken from the SCG by ambulance after clashing heavily with Sixers teammate Lachlan Shaw while both chased a skied pull from the Heat's Max Bryant. Shaw's shoulder struck Chohan's face and carried him over the rope for six, with the club since giving an update on Chohan's injury.",
+   "league": "BBL"
   },
   {
    "id": "c127",
@@ -723,17 +737,6 @@
    ],
    "summary": "Hobart opened their season with a last-over defeat to Brisbane and lost two key players along the way. Mitch Owen retired hurt after jarring his lower leg hitting a six, and Riley Meredith hurt his right arm warming up and could not bowl.",
    "league": "BBL"
-  },
-  {
-   "id": "c103",
-   "headline": "Head backs leggie Swepson to rip second Test open",
-   "url": "https://www.cricket.com.au/news/4626310/travis-head-australia-mitch-swepson-day-four-new-zealand-adelaide-oval-leg-spin-victory-century",
-   "source": "cricket.com.au",
-   "date": "2026-12-19",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Travis Head believes leg-spinner Mitch Swepson, who took 3/93 in New Zealand's first innings, could decide the Adelaide Test on day four. A draw looked the likeliest result heading into the fourth day.",
-   "league": "Test"
   },
   {
    "id": "c85",

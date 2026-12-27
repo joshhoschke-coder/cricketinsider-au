@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-27T11:13:10Z",
+ "updated": "2026-12-27T13:13:07Z",
  "stories": [
+  {
+   "id": "c137",
+   "headline": "Brisbane Heat v Adelaide Strikers: match preview",
+   "url": "https://www.cricket.com.au/news/4628315/brisbane-heat-adelaide-strikers-gabba-copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-28",
+   "date_exact": "no",
+   "teams": [
+    "Heat",
+    "Strikers"
+   ],
+   "summary": "cricket.com.au's guide to the Heat hosting the Strikers at the Gabba in Match 15, covering team news, the venue and how to watch.",
+   "league": "BBL"
+  },
   {
    "id": "c136",
    "headline": "Late Aussie fightback with ball masks more batting frailty",
@@ -721,17 +735,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Scott Boland admitted he expected New Zealand to declare earlier on day four in Adelaide, while Glenn Phillips said their target was set to keep control while tempting Australia to chase. The Kiwis left themselves three overs that evening and a full final day to bowl Australia out.",
-   "league": "Test"
-  },
-  {
-   "id": "c100",
-   "headline": "Aussies 'play it safe' but bullish Starc will return in NZ series",
-   "url": "https://www.cricket.com.au/news/4626443/mitchell-starc-australia-hamstring-injury-scans-second-test-adelaide-oval-new-zealand-bowling-depth-pat-cummins-josh-hazlewood-boxing-day",
-   "source": "cricket.com.au",
-   "date": "2026-12-20",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Australia are hopeful Mitchell Starc will play again this series after he hurt his hamstring in the first session of day four in Adelaide and went for scans. His injury adds to worries over Alex Carey's finger ahead of the third Test.",
    "league": "Test"
   },
   {

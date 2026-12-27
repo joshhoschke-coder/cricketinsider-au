@@ -1444,8 +1444,8 @@ fetch("leaders.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json
  const tnm=(c,t)=>c==="SHD"?((typeof SST!=="undefined"&&SST[t])?SST[t][0]:t):((typeof T!=="undefined"&&T[t])?(T[t].n||t):t);
  const e=x=>String(x).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[m]);
  const card=(c,L,kind)=>{if(!L||!L.length)return "";const a=L[0],run=kind==="runs";
-  const sub=run?`${a.i} inns · HS ${a.hs}${a.avg!=null?` · avg ${a.avg}`:""}`:`${a.m} matches · best ${a.bb}${a.avg!=null?` · avg ${a.avg}`:""}`;
-  return `<div class="lead-c"><h3>${run?"Top run scorer":"Top wicket taker"}</h3><div class="lead-top" style="--c:${col(c,a.t)}"><span class="lt-i"></span><span class="lt-n"><b>${e(a.n)}</b><small>${e(tnm(c,a.t))} · ${sub}</small></span><span class="lt-v"><b>${run?a.r:a.w}</b><small>${run?"runs":"wickets"}</small></span></div><ol>${L.slice(1).map((p,i)=>`<li style="--c:${col(c,p.t)}"><span class="lr">${i+2}</span><span class="ld"></span><span class="ln">${e(p.n)}<small>${e(p.t)}</small></span><span class="lv">${run?p.r:p.w}</span></li>`).join("")}</ol></div>`};
+  const sub=run?`${a.i} inns · HS ${a.hs}${a.avg!=null?` · avg ${a.avg}`:""}`:`${a.i!=null?a.i+" inns":a.m+" matches"} · best ${a.bb}${a.avg!=null?` · avg ${a.avg}`:""}`;
+  return `<div class="lead-c"><h3>${run?"Top run scorer":"Top wicket taker"}</h3><div class="lead-top" style="--c:${col(c,a.t)}"><span class="lt-i"></span><span class="lt-n"><b>${e(a.n)}</b><small>${e(tnm(c,a.t))} · ${sub}</small></span><span class="lt-v"><b>${run?a.r:a.w}</b><small>${run?"runs":"wickets"}</small></span></div><ol>${L.slice(1).map((p,i)=>`<li style="--c:${col(c,p.t)}"><span class="lr">${i+2}</span><span class="ld"></span><span class="ln">${e(p.n)}<small>${e(p.t)}${p.i!=null?` · ${p.i} inns`:""}</small></span><span class="lv">${run?p.r:p.w}</span></li>`).join("")}</ol></div>`};
  for(const c of ["BBL","SHD"]){const box=document.getElementById("lead-"+c),d=j[c];if(!box||!d)continue;
   box.querySelector("[data-la]").textContent=`${d.after}. From the ${j.source||"official scorecards"}.`;
   box.querySelector("[data-lg]").innerHTML=card(c,d.runs,"runs")+card(c,d.wk,"wk")}
@@ -1453,8 +1453,8 @@ fetch("leaders.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json
  const lastDate=c=>{if(c!=="BBL"||typeof F==="undefined"||typeof RES==="undefined")return "";const f=F.filter(x=>RES[x[0]]).pop();if(!f)return "";const[dd,mm]=f[1].split("/").map(Number);return `${mm===12?2026:2027}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`};
  const capOf=c=>{const d=j[c],comp=c==="BBL"?"BBL|16":"the Sheffield Shield";
   const L=[`Who's leading ${comp}? ${d.after} 🏏`,"","🏏 Most runs"];
-  (d.runs||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.r}`));
-  L.push("","🎯 Most wickets");(d.wk||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.w}`));
+  (d.runs||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.r}${p.i!=null?` in ${p.i} inns`:""}`));
+  L.push("","🎯 Most wickets");(d.wk||[]).forEach((p,i)=>L.push(`${i+1}. ${p.n} (${nick(c,p.t)}) · ${p.w}${p.i!=null?` in ${p.i} inns`:""}`));
   const r=(d.runs||[])[0],w=(d.wk||[])[0];L.push("");
   if(r&&w)L.push(`${r.n} leads the run-scoring with ${r.r} and ${w.n} has ${w.w} wickets.`);
   L.push("Who finishes on top? 👇","",c==="BBL"?"#BBL16 #BigBash #Cricket #BBLStats #CricketInsider":"#SheffieldShield #Cricket #ShieldCricket #AusCricket #CricketInsider");return L.join("\n")};
@@ -1466,7 +1466,7 @@ fetch("leaders.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json
  for(const c of ["BBL","SHD"]){const box=document.getElementById("lead-"+c);if(!box||!j[c])continue;const panel=box.querySelector(".ig-panel");
   box.querySelector(".lead-acts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=j[c];
    if(b.hasAttribute("data-igcap")){showCap(c,panel);return}
-   if(!window.igMake)return;const row=(p,run)=>({name:p.n,team:nick(c,p.t),color:col(c,p.t),val:String(run?p.r:p.w),sub:run?`HS ${p.hs}`:`Best ${p.bb}`});
+   if(!window.igMake)return;const row=(p,run)=>({name:p.n,team:nick(c,p.t),color:col(c,p.t),val:String(run?p.r:p.w),sub:(p.i!=null?`${p.i} inns · `:"")+(run?`HS ${p.hs}`:`Best ${p.bb}`)});
    window.igMake("leaders",b.dataset.igld,{kicker:(c==="BBL"?"BBL|16 · ":"SHIELD · ")+String(d.after||"").toUpperCase(),date:lastDate(c),headline:c==="BBL"?"Who's leading BBL|16?":"Shield leaders",
     colors:[col(c,(d.runs[0]||{}).t),col(c,(d.wk[0]||{}).t)],runs:d.runs.map(p=>row(p,true)),wk:d.wk.map(p=>row(p,false)),
     brandSub:c==="BBL"?undefined:"BBL · TESTS · SHEFFIELD SHIELD",footer:"Stats from cricket.com.au scorecards",file:`leaders-${c.toLowerCase()}-${String(d.after||"").replace(/\D+/g,"")}`,caption:capOf(c)},panel)})}

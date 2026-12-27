@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:13:07Z",
+ "updated": "2026-12-27T21:13:17Z",
  "stories": [
   {
    "id": "c137",
@@ -62,6 +62,20 @@
     "Heat"
    ],
    "summary": "The Sixers defended 169 to beat the Heat by 27 runs at the SCG on Boxing Day, but a nasty collision between fielders during the game took the shine off the result.",
+   "league": "BBL"
+  },
+  {
+   "id": "c138",
+   "headline": "Bancroft's strategic retirement inspires Thunder to key win",
+   "url": "https://www.cricket.com.au/news/4628422/sydney-thunder-v-melbourne-renegades-match-report-big-bash-league-bbl16-news-scores-highlights-cameron-bancroft-retired-out-chris-green-daniel-sams-warner",
+   "source": "cricket.com.au",
+   "date": "2026-12-27",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Renegades"
+   ],
+   "summary": "The Thunder pulled Cameron Bancroft out of the innings mid-stream and then leaned on Chris Green's spin to beat the Renegades by 35 runs at ENGIE Stadium. David Warner's 40 off 25 led the way to 7-176 before the Renegades were all out for 141.",
    "league": "BBL"
   },
   {
@@ -725,17 +739,6 @@
    ],
    "summary": "Tom Straker comes into the Strikers in place of the injured Henry Thornton for the Adelaide Oval clash. The Thunder lose Sam Konstas to Test duty and James Bazley to a groin strain, with Aidan O'Connor and Wes Agar added to the squad.",
    "league": "BBL"
-  },
-  {
-   "id": "e12",
-   "headline": "Aus vs NZ 2026 - Scott Boland surprised by New Zraland's late declaration",
-   "url": "https://www.cricinfo.com/story/aus-vs-nz-2026-scott-boland-surprised-by-new-zraland-s-late-declaration-1567801",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-20",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Scott Boland admitted he expected New Zealand to declare earlier on day four in Adelaide, while Glenn Phillips said their target was set to keep control while tempting Australia to chase. The Kiwis left themselves three overs that evening and a full final day to bowl Australia out.",
-   "league": "Test"
   },
   {
    "id": "c85",

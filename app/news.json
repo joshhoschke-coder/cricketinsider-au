@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-27T05:13:11Z",
+ "updated": "2026-12-27T07:13:00Z",
  "stories": [
+  {
+   "id": "e24",
+   "headline": "BBL 2026-27 - Jafer Chohan to undergo surgery after SCG outfield collision",
+   "url": "https://www.cricinfo.com/story/bbl-2026-27-jafer-chohan-to-undergo-surgery-after-scg-outfield-collision-1568414",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-27",
+   "date_exact": "no",
+   "teams": [
+    "Sixers"
+   ],
+   "summary": "Sixers leg-spinner Jafer Chohan needs an operation after his heavy outfield collision with team-mate Lachlan Shaw during the Boxing Day win over the Heat at the SCG.",
+   "league": "BBL"
+  },
+  {
+   "id": "e25",
+   "headline": "Aus vs NZ Boxing Day Test at MCG - Kyle Jamieson's 100th wicket - 'thrilled for him' says Matt Henry",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-boxing-day-test-at-mcg-kyle-jamieson-s-100th-wicket-thrilled-for-him-says-matt-henry-1568349",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-27",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "New Zealand quick Matt Henry praised new-ball partner Kyle Jamieson after the big paceman reached 100 Test wickets on a rain-hit opening day of the third Test at the MCG.",
+   "league": "Test"
+  },
   {
    "id": "c133",
    "headline": "Sickening on-field collision mars Sixers' win over Heat",
@@ -709,31 +733,6 @@
    "teams": [],
    "summary": "Australia lost their grip on the second Test on a tough fourth day, leaving them a record chase on the last day. Mitchell Starc and Alex Carey both picked up injuries that could keep them out beyond Adelaide, and Matt Renshaw also spent long periods off the field.",
    "league": "Test"
-  },
-  {
-   "id": "c102",
-   "headline": "Inglis replaces Carey behind stumps after finger blow",
-   "url": "https://www.cricket.com.au/news/4626410/alex-carey-finger-injury-josh-inglis-wicket-keeper-test-concern-adelaide-oval-australia-new-zealand",
-   "source": "cricket.com.au",
-   "date": "2026-12-20",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Alex Carey had his left ring finger bent back while standing up to the seamers on day four, forcing Josh Inglis to take the gloves. Inglis had been picked as a specialist batter for the second Test.",
-   "league": "Test"
-  },
-  {
-   "id": "c92",
-   "headline": "Melbourne Stars v Brisbane Heat: match preview",
-   "url": "https://www.cricket.com.au/news/4626344/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-20",
-   "date_exact": "no",
-   "teams": [
-    "Stars",
-    "Heat"
-   ],
-   "summary": "cricket.com.au's preview of Match 8, the Stars hosting the Heat at Junction Oval on 21 December, covering team news, the venue and how to watch.",
-   "league": "BBL"
   },
   {
    "id": "c85",

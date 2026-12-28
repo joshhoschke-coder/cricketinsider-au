@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:20:39Z",
+ "updated": "2026-12-28T21:18:51Z",
  "stories": [
   {
    "id": "c144",
@@ -11,6 +11,20 @@
    "teams": [],
    "summary": "A look at Tom Blundell's record-setting century at the MCG and his path from fringe keeper to New Zealand's match-winner. His hundred has the Black Caps eyeing victory in the Boxing Day Test.",
    "league": "Test"
+  },
+  {
+   "id": "c145",
+   "headline": "Heat escape with a thrilling three-run win at Gabba",
+   "url": "https://www.cricket.com.au/news/4628608/match-report-brisbane-heat-v-adelaide-strikers-bbl16-stats-highlights-latest-news-stokes-short-bartlett-vidler-labuschagne",
+   "source": "cricket.com.au",
+   "date": "2026-12-29",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Strikers"
+   ],
+   "summary": "Spencer Johnson's spell helped the Heat hold on by three runs off the final ball and go top of the ladder, despite several dropped catches. Bevon Jacobs' 58 off 27 powered the Heat to 8-198 before the Strikers fell just short.",
+   "league": "BBL"
   },
   {
    "id": "c141",
@@ -721,17 +735,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "After losing seven wickets for 50 chasing 351 in Adelaide, Australia's batting failures at key moments have become a pattern across the year. The defeat leaves them facing a possible series loss to New Zealand.",
-   "league": "Test"
-  },
-  {
-   "id": "c106",
-   "headline": "Green 'not on his own' after Test-turning run out",
-   "url": "https://www.cricket.com.au/news/4627193/cameron-green-run-out-second-test-adelaide-australia-new-zealand-andrew-mcdonald",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Coach Andrew McDonald says Cameron Green should not carry the blame alone for the run out that swung the second Test in Adelaide, which New Zealand went on to win on the final day.",
    "league": "Test"
   },
   {

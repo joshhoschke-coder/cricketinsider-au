@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-28T01:13:53Z",
+ "updated": "2026-12-28T03:08:16Z",
  "stories": [
+  {
+   "id": "c139",
+   "headline": "Spin worries resurface for Aussies as India tour looms",
+   "url": "https://www.cricket.com.au/news/4628444/australia-batting-against-spin-issues-rachin-ravindra-four-wickets-boxing-day-test-day-two-australia-new-zealand-mcg-highlights",
+   "source": "cricket.com.au",
+   "date": "2026-12-28",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Rachin Ravindra's four wickets on day two at the MCG have revived questions about how Australia's batters handle spin, with a Test tour of India coming up early in the new year.",
+   "league": "Test"
+  },
   {
    "id": "c137",
    "headline": "Brisbane Heat v Adelaide Strikers: match preview",
@@ -725,17 +736,6 @@
    ],
    "summary": "Callum Vidler's four wickets helped bowl the Stars out at Junction Oval before Hugh Weibgen's quick half-century set up the chase, giving the Heat a second straight win.",
    "league": "BBL"
-  },
-  {
-   "id": "c96",
-   "headline": "Starc out of Boxing Day Test as Aussies manage injury crisis",
-   "url": "https://www.cricket.com.au/news/4626868/mitchell-starc-ruled-out-of-boxing-day-test-australia-injury-issues-new-zealand-series-alex-carey-finger-matthew-renshaw-matt-kuhnemann-hamstring-pat-cummins-josh-hazlewood-nathan-lyon",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "A right hamstring strain ends Mitchell Starc's streak of 34 straight Tests and rules him out of the MCG, though scans were better than feared and he is an outside chance for Sydney. Alex Carey and Matthew Renshaw may still play in the last two Tests after the Adelaide loss to New Zealand.",
-   "league": "Test"
   },
   {
    "id": "c85",

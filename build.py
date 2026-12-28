@@ -44,11 +44,14 @@ def main():
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}@media(max-width:1023px){{.app{{padding-bottom:8px!important}}.site-foot{{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}}}</style>
+<style>{HIDE}.site-foot{{max-width:1100px;margin:0 auto;padding:0 0 18px;font:13px/1.5 Inter,system-ui,sans-serif;color:#A9B8CC}}.site-foot a{{color:#F5B800}}.site-upd {{ display: block; margin-bottom: 6px; }} .site-upd .lbl {{ text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: 11.5px; }} .site-upd b {{ color: #F2F5F9; font-weight: 600; font-variant-numeric: tabular-nums; }}.bar > .site-soc{{margin-left:auto}}@media(max-width:1023px){{.app{{padding-bottom:8px!important}}.site-foot{{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}}}</style>
 '''
     page = re.sub(r'<title>.*?</title>', '<title>CricketInsider.au · BBL, Tests &amp; Sheffield Shield</title>', page, count=1, flags=re.S)
     page = page.replace('</head>', head + '</head>', 1)
-    foot = ('<footer class="site-foot">CricketInsider.au is an independent fan site and isn\'t affiliated with Cricket Australia, '
+    # "News updated" moves from the header to the footer
+    page, n = re.subn(r'\s*<div class="upd"><span class="lbl">News updated</span> <b id="upd-at">.*?</b></div>', '', page, count=1, flags=re.S)
+    assert n == 1, 'header News updated not found'
+    foot = ('<footer class="site-foot"><span class="site-upd"><span class="lbl">Last updated</span> <b id="upd-at">—</b></span>CricketInsider.au is an independent fan site and isn\'t affiliated with Cricket Australia, '
             'the BBL or its clubs. Follow <a href="https://www.instagram.com/cricketinsider.au/">@cricketinsider.au</a>.</footer>\n')
     # the Insider.au network banner, linking the three Insider websites
     banner = open(os.path.join(ROOT, 'shell', 'insider-banner.html'), encoding='utf-8').read()

@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-28T05:14:22Z",
+ "updated": "2026-12-28T07:14:02Z",
  "stories": [
+  {
+   "id": "c140",
+   "headline": "Hobart Hurricanes v Melbourne Stars: match preview",
+   "url": "https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-28",
+   "date_exact": "no",
+   "teams": [
+    "Hurricanes",
+    "Stars"
+   ],
+   "summary": "cricket.com.au's guide to the Hurricanes hosting the Stars in Hobart, covering the venue, team news, how to watch and tickets ahead of the rematch of last season's knockout final.",
+   "league": "BBL"
+  },
+  {
+   "id": "e30",
+   "headline": "Murphy impresses as New Zealand grind towards parity",
+   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-3rd-test-1528713/match-report-3",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-28",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "ESPNcricinfo's latest report from the Boxing Day Test at the MCG, where offspinner Todd Murphy stood out for Australia while New Zealand kept grinding away with the bat.",
+   "league": "Test"
+  },
   {
    "id": "c139",
    "headline": "Spin worries resurface for Aussies as India tour looms",
@@ -704,34 +729,6 @@
     "Renegades"
    ],
    "summary": "cricket.com.au previews Match 9 at the SCG on 22 December: Chris Jordan comes into the Sixers' side for his first game of the season after his ILT20 campaign ended, while Michael Archer replaces Brendan Doggett for the Renegades after Doggett was called into Australia's Test squad as cover.",
-   "league": "BBL"
-  },
-  {
-   "id": "c93",
-   "headline": "Morris record haul sets stage for massive Perth win",
-   "url": "https://www.cricket.com.au/news/4626464/perth-scorchers-v-hobart-hurricanes-match-report-big-bash-league-bbl16-team-news-highlights-scores-marsh-mcdermott-turner-morris-chaudhary-david-connolly",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "no",
-   "teams": [
-    "Scorchers",
-    "Hurricanes"
-   ],
-   "summary": "Lance Morris produced record figures of 5/11 to dismiss the Hurricanes for 130 at Optus Stadium. The Scorchers then cruised home by six wickets with 36 balls to spare for their second win of the season.",
-   "league": "BBL"
-  },
-  {
-   "id": "e7",
-   "headline": "BBL - Morris' five-for guides Scorchers to thumping win over Hurricanes",
-   "url": "https://www.cricinfo.com/ci/content/story/1567814.html",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-21",
-   "date_exact": "no",
-   "teams": [
-    "Scorchers",
-    "Hurricanes"
-   ],
-   "summary": "The express quick ripped through Hobart's batting with five wickets as the injury-hit Hurricanes folded for 130 in Perth. The defending champions knocked off the target with six overs to spare.",
    "league": "BBL"
   },
   {

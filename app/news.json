@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T21:13:17Z",
+ "updated": "2026-12-28T01:13:53Z",
  "stories": [
   {
    "id": "c137",
@@ -77,6 +77,17 @@
    ],
    "summary": "The Thunder pulled Cameron Bancroft out of the innings mid-stream and then leaned on Chris Green's spin to beat the Renegades by 35 runs at ENGIE Stadium. David Warner's 40 off 25 led the way to 7-176 before the Renegades were all out for 141.",
    "league": "BBL"
+  },
+  {
+   "id": "e26",
+   "headline": "Ravindra four-for finishes Australia off after Cummins' fighting fifty",
+   "url": "https://www.espn.com.au/cricket/series/24270/report/1528713/australia-vs-new-zealand-3rd-test-24270",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-27",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Rachin Ravindra's career-best 4 for 14 wrapped up Australia's first innings for 228 on day two at the MCG, despite a gritty half-century from captain Pat Cummins.",
+   "league": "Test"
   },
   {
    "id": "c132",
@@ -725,20 +736,6 @@
    "teams": [],
    "summary": "A right hamstring strain ends Mitchell Starc's streak of 34 straight Tests and rules him out of the MCG, though scans were better than feared and he is an outside chance for Sydney. Alex Carey and Matthew Renshaw may still play in the last two Tests after the Adelaide loss to New Zealand.",
    "league": "Test"
-  },
-  {
-   "id": "c109",
-   "headline": "Adelaide Strikers v Sydney Thunder: match preview",
-   "url": "https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "Tom Straker comes into the Strikers in place of the injured Henry Thornton for the Adelaide Oval clash. The Thunder lose Sam Konstas to Test duty and James Bazley to a groin strain, with Aidan O'Connor and Wes Agar added to the squad.",
-   "league": "BBL"
   },
   {
    "id": "c85",

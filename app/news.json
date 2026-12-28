@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:08:16Z",
+ "updated": "2026-12-28T05:14:22Z",
  "stories": [
   {
    "id": "c139",
@@ -24,6 +24,31 @@
     "Strikers"
    ],
    "summary": "cricket.com.au's guide to the Heat hosting the Strikers at the Gabba in Match 15, covering team news, the venue and how to watch.",
+   "league": "BBL"
+  },
+  {
+   "id": "e27",
+   "headline": "Blundell and Mitchell hit fifties to take New Zealand into the lead",
+   "url": "https://www.espn.com/cricket/series/19430/report/1528713/day/2/australia-vs-new-zealand-3rd-test-24270",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-28",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Tom Blundell and Daryl Mitchell batted through the middle session of day three at a hot MCG, their unbroken century stand taking New Zealand past Australia's total by tea and tightening their grip on the Boxing Day Test.",
+   "league": "Test"
+  },
+  {
+   "id": "e28",
+   "headline": "Green and Sams produce starring all-round roles in Sydney Thunder victory",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/sydney-thunder-vs-melbourne-renegades-14th-match-1545511/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-28",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Renegades"
+   ],
+   "summary": "After the Thunder retired Cameron Bancroft mid-innings, spinner Chris Green led a bowling effort that knocked the Renegades over well short of 176, sealing a 35-run win at ENGIE Stadium.",
    "league": "BBL"
   },
   {
@@ -196,6 +221,20 @@
    "teams": [],
    "summary": "Kyle Jamieson removed Travis Head on day one at the MCG to reach 100 Test wickets in his 25th Test, matching Sir Richard Hadlee as New Zealand's joint-fastest to the milestone.",
    "league": "Test"
+  },
+  {
+   "id": "e29",
+   "headline": "Davies, Dwarshuis star as Sixers do the double over Heat",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/sydney-sixers-vs-brisbane-heat-12th-match-1545509/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-26",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Heat"
+   ],
+   "summary": "The Sixers defended 169/7 to beat the Heat by 27 runs at the SCG, though the night was overshadowed by a heavy outfield collision that sent spinner Jafer Chohan off in an ambulance.",
+   "league": "BBL"
   },
   {
    "id": "c127",
@@ -693,48 +732,6 @@
     "Hurricanes"
    ],
    "summary": "The express quick ripped through Hobart's batting with five wickets as the injury-hit Hurricanes folded for 130 in Perth. The defending champions knocked off the target with six overs to spare.",
-   "league": "BBL"
-  },
-  {
-   "id": "s4",
-   "headline": "Lance Morris sends message to selectors with best-ever figures as Perth scorch Hobart in BBL",
-   "url": "https://www.codesports.com.au/cricket/lance-morris-sends-message-to-selectors-with-best-ever-figures-as-perth-scorch-hobart-in-bbl/news-story/6954ba5daf0ec90e17f1b44ac64762d3",
-   "source": "CODE Sports",
-   "date": "2026-12-21",
-   "date_exact": "no",
-   "teams": [
-    "Scorchers",
-    "Hurricanes"
-   ],
-   "summary": "Lance Morris put his hand up for higher honours with the best figures of his career as the Scorchers beat the Hurricanes in Perth. His spell left Hobart well short of a competitive total and set up a comfortable chase.",
-   "league": "BBL"
-  },
-  {
-   "id": "c95",
-   "headline": "Speed demon on show as Stars wilt in BBL loss to Heat",
-   "url": "https://www.cricket.com.au/news/4626775/melbourne-stars-v-brisbane-heat-big-bash-league-bbl16-match-report-live-scores-news-highlights-maxwell-labuschagne-overton-vidler-weibgen-johnson",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [
-    "Stars",
-    "Heat"
-   ],
-   "summary": "Young Heat quick Callum Vidler, bowling at close to 150km/h, took four wickets as Brisbane beat the Stars by five wickets at Junction Oval, ending Melbourne's unbeaten start to the season.",
-   "league": "BBL"
-  },
-  {
-   "id": "e9",
-   "headline": "Vidler four-for, Weibgen's blazing fifty lead Heat to back-to-back wins",
-   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/melbourne-stars-vs-brisbane-heat-8th-match-1545505/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [
-    "Heat",
-    "Stars"
-   ],
-   "summary": "Callum Vidler's four wickets helped bowl the Stars out at Junction Oval before Hugh Weibgen's quick half-century set up the chase, giving the Heat a second straight win.",
    "league": "BBL"
   },
   {

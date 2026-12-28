@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-28T11:13:43Z",
+ "updated": "2026-12-28T13:20:39Z",
  "stories": [
+  {
+   "id": "c144",
+   "headline": "Rags to riches: Blundell puts NZ within touching distance of glory",
+   "url": "https://www.cricket.com.au/news/4628695/tom-blundell-runs-visiting-wicketkeeper-record-stats-boxing-day-test-match-australia-new-zealand-mcg-highlights-day-three",
+   "source": "cricket.com.au",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "A look at Tom Blundell's record-setting century at the MCG and his path from fringe keeper to New Zealand's match-winner. His hundred has the Black Caps eyeing victory in the Boxing Day Test.",
+   "league": "Test"
+  },
   {
    "id": "c141",
    "headline": "Towelled up: Blundell ton puts Black Caps in box seat",
@@ -88,6 +99,20 @@
    "league": "BBL"
   },
   {
+   "id": "s7",
+   "headline": "BBL, Heat v Strikers: Bevon Jacobs unleashes, Max Bryant fireworks",
+   "url": "https://www.codesports.com.au/cricket/bbl-heat-v-strikers-bevon-jacobs-unleashes-max-bryant-fireworks/news-story/12805fdd46f72566f33776d986bff08e",
+   "source": "CODE Sports",
+   "date": "2026-12-28",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Strikers"
+   ],
+   "summary": "CODE Sports' coverage of the Heat's clash with the Strikers at the Gabba, where Bevon Jacobs' big hitting and a late burst from Max Bryant powered the home side's innings.",
+   "league": "BBL"
+  },
+  {
    "id": "c142",
    "headline": "Smith and Green's uneasy union underpins Aussies' dysfunction",
    "url": "https://cricket.com.au/news/4628450/steve-smith-cameron-green-uneasy-odd-couple-partnership-boxing-day-test-match-australia-new-zealand-mcg-highlights-cricketplus",
@@ -171,6 +196,20 @@
    "teams": [],
    "summary": "Rachin Ravindra's career-best 4 for 14 wrapped up Australia's first innings for 228 on day two at the MCG, despite a gritty half-century from captain Pat Cummins.",
    "league": "Test"
+  },
+  {
+   "id": "c143",
+   "headline": "Stars marvel at their Benjamin Button skipper",
+   "url": "https://cricket.com.au/news/4628400/melbourne-stars-peter-siddle-perth-scorchers-bbl-big-bash-league-16-finn-allen",
+   "source": "cricket.com.au",
+   "date": "2026-12-27",
+   "date_exact": "yes",
+   "teams": [
+    "Stars",
+    "Scorchers"
+   ],
+   "summary": "Stars teammates heaped praise on 42-year-old Peter Siddle after his player-of-the-match spell of 2/13 helped beat the Scorchers by 31 runs. The win ended the Stars' eight-game losing run against Perth.",
+   "league": "BBL"
   },
   {
    "id": "c132",
@@ -693,39 +732,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Coach Andrew McDonald says Cameron Green should not carry the blame alone for the run out that swung the second Test in Adelaide, which New Zealand went on to win on the final day.",
-   "league": "Test"
-  },
-  {
-   "id": "c107",
-   "headline": "'Boring can work': The Kiwi playbook for 'foreign' pitches",
-   "url": "https://www.cricket.com.au/news/4627126/steve-smith-tom-latham-kiwi-playbook-batting-approach-boring-adelaide-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "New Zealand captain Tom Latham conceded his side's patient batting plan over the series sounds dull but has delivered results, and Steve Smith admitted Australia can no longer play their faster style on pitches offering so much help to bowlers.",
-   "league": "Test"
-  },
-  {
-   "id": "c97",
-   "headline": "Murphy added to Test squad, Konstas flown in as cover",
-   "url": "https://www.cricket.com.au/news/4627155/todd-murphy-sam-konstas-boxing-day-test-australia-injury-issues-new-zealand-series-mitchell-starc-alex-carey-finger-matthew-renshaw-matt-kuhnemann-pat-cummins-josh-hazlewood-mitchell-santner",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Todd Murphy has been called into Australia's squad for the Boxing Day Test as injuries mount, with Sam Konstas also brought in as cover. Nathan Lyon misses out again, with Murphy the fourth spinner chosen ahead of him this series after injuries to Corey Rocchiccioli and Matt Kuhnemann.",
-   "league": "Test"
-  },
-  {
-   "id": "c98",
-   "headline": "Kiwi quest for 'greatness' half done as Rae soaks in golden day",
-   "url": "https://www.cricket.com.au/news/4627013/michael-rae-kiwi-victory-adelaide-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Travelling New Zealand fans spent more than seven hours in Adelaide's 40-degree heat chanting for paceman Michael Rae as their side closed out a 77-run win. The victory has made Rae an unlikely cult hero of the series.",
    "league": "Test"
   },
   {

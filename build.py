@@ -60,10 +60,13 @@ def main():
         k = page.rfind('</body>')
     page = page[:k] + banner + foot + page[k:]
     # the language selector (Google Translate, loaded only once a visitor picks a language), in the header
+    # the Instagram logo link, then the language selector, at the end of the header
+    soc = open(os.path.join(ROOT, 'shell', 'socials.html'), encoding='utf-8').read().strip()
+    page = page.replace('</head>', '<style>' + open(os.path.join(ROOT, 'shell', 'socials.css'), encoding='utf-8').read() + '</style>\n</head>', 1)
     lang = open(os.path.join(ROOT, 'shell', 'translate.html'), encoding='utf-8').read().strip()
     k = page.find('</header>')
     if k >= 0:
-        page = page[:k] + lang + '\n' + page[k:]
+        page = page[:k] + soc + lang + '\n' + page[k:]
     tcss = open(os.path.join(ROOT, 'shell', 'translate.css'), encoding='utf-8').read()
     tjs = open(os.path.join(ROOT, 'shell', 'translate.js'), encoding='utf-8').read()
     page = page.replace('</head>', '<style>' + tcss + '</style>\n</head>', 1)

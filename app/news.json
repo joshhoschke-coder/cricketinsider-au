@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-28T07:14:02Z",
+ "updated": "2026-12-28T09:13:01Z",
  "stories": [
+  {
+   "id": "c141",
+   "headline": "Towelled up: Blundell ton puts Black Caps in box seat",
+   "url": "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell",
+   "source": "cricket.com.au",
+   "date": "2026-12-28",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Tom Blundell made an unbeaten 111, surviving two dropped chances, as New Zealand reached 7-346 at stumps on day three at the MCG, a lead of 118 over Australia's 228. Nathan Smith was 32 not out alongside him.",
+   "league": "Test"
+  },
   {
    "id": "c140",
    "headline": "Hobart Hurricanes v Melbourne Stars: match preview",
@@ -75,6 +86,17 @@
    ],
    "summary": "After the Thunder retired Cameron Bancroft mid-innings, spinner Chris Green led a bowling effort that knocked the Renegades over well short of 176, sealing a 35-run win at ENGIE Stadium.",
    "league": "BBL"
+  },
+  {
+   "id": "c142",
+   "headline": "Smith and Green's uneasy union underpins Aussies' dysfunction",
+   "url": "https://cricket.com.au/news/4628450/steve-smith-cameron-green-uneasy-odd-couple-partnership-boxing-day-test-match-australia-new-zealand-mcg-highlights-cricketplus",
+   "source": "cricket.com.au",
+   "date": "2026-12-27",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Louis Cameron looks at why Steve Smith and Cameron Green have struggled to bat together, a recurring weakness in an Australian side that has lost five of its last nine Tests. Their quick exits on day two helped turn 3-113 into 228 all out at the MCG.",
+   "league": "Test"
   },
   {
    "id": "c136",
@@ -705,31 +727,6 @@
    "teams": [],
    "summary": "Travelling New Zealand fans spent more than seven hours in Adelaide's 40-degree heat chanting for paceman Michael Rae as their side closed out a 77-run win. The victory has made Rae an unlikely cult hero of the series.",
    "league": "Test"
-  },
-  {
-   "id": "c99",
-   "headline": "Relentless Kiwis storm to famous Test win late on day five",
-   "url": "https://www.cricket.com.au/news/4626772/match-report-australia-v-new-zealand-day-five-second-test-adelaide-oval-stats-highlights-scores-news-renshaw-steve-smith-runs-cameron-green-run-out-phillips-rae-injuries-starc-carey-hamstrings",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "New Zealand levelled the series with one of their greatest Test wins, bowling Australia out for 273 late on the final day in Adelaide. Rookie quick Matt Fisher took 4/48 and Glenn Phillips starred in the field as Australia gave up their 1-0 lead.",
-   "league": "Test"
-  },
-  {
-   "id": "c94",
-   "headline": "Sydney Sixers v Melbourne Renegades: match preview",
-   "url": "https://www.cricket.com.au/news/4626749/copy-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-21",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Renegades"
-   ],
-   "summary": "cricket.com.au previews Match 9 at the SCG on 22 December: Chris Jordan comes into the Sixers' side for his first game of the season after his ILT20 campaign ended, while Michael Archer replaces Brendan Doggett for the Renegades after Doggett was called into Australia's Test squad as cover.",
-   "league": "BBL"
   },
   {
    "id": "c85",

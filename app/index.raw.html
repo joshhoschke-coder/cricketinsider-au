@@ -434,7 +434,7 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .ts-no{color:var(--gold);font-weight:900;margin-left:1px}
 .ts-key{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .abbr{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);opacity:.8}.abbr b{font-weight:800;color:var(--fg);opacity:.75}
-.ts-nm .sn{display:none}
+.ts-nm .sn{display:none}.ts-nm .pbtn{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
 @media(max-width:520px){.ts-tiles{gap:6px}.ts-tile{padding:9px 10px}.ts-tile small{letter-spacing:.03em;font-size:10.5px}.ts-chips{gap:5px}.ts-g{padding:6px 10px}.ts-table{font-size:13px}.ts-table td{padding:8px 4px}.ts-table td:first-child,.ts-table th:first-child .ts-sort{padding-left:10px}.ts-table td:first-child{max-width:34vw}.ts-sort{padding:9px 4px;font-size:11px;letter-spacing:0}.ts-nm .ln{display:none}.ts-nm .sn{display:inline}}
 @media(max-width:600px){.tg-row{grid-template-columns:94px 1fr auto;gap:4px 8px}}
 .tfeed{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}@media(max-width:860px){.tfeed{grid-template-columns:1fr;gap:0}}
@@ -1439,7 +1439,8 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   const B=[...bat.values()],W=[...bowl.values()],mx=(a,f,ok)=>Math.max(0,...a.filter(ok||(()=>1)).map(p=>p[f]));
   const bt={r:mx(B,"r"),f:mx(B,"f"),s:mx(B,"s"),sr:mx(B,"sr",p=>p.b>=10)},wtp={w:mx(W,"w"),d:mx(W,"d"),ec:Math.min(99,...W.filter(p=>p.bl>=12).map(p=>p.ec))};
   const top=(v,t)=>t>0&&v===t?' class="top"':"";
-  const nm=n=>{const a=n.split(" ");return `<td class="ts-nm"><span class="ln">${esc(n)}</span><span class="sn">${esc(a.length>1?a[0][0]+" "+a.slice(1).join(" "):n)}</span></td>`};
+  const nm=n=>{const a=n.split(" "),bn=k==="THU"&&n==="Matthew Gilkes"?"Matt Gilkes":n,lab=`<span class="ln">${esc(n)}</span><span class="sn">${esc(a.length>1?a[0][0]+" "+a.slice(1).join(" "):n)}</span>`;
+   return `<td class="ts-nm">${window.PB15&&PB15.b[k+"|"+bn]?`<button type="button" class="pbtn" data-pn="${esc(bn)}" aria-haspopup="dialog" title="Bio and BBL|15 stats">${lab}</button>`:lab}</td>`};
   const bcell=(p,c,t)=>c==="n"?nm(p.n):c==="r"?`<td${top(p.r,t.r)}>${p.r}${!all&&p.no?'<span class="ts-no">*</span>':""}</td>`:c==="sr"?`<td${p.b>=10?top(p.sr,t.sr):""}>${p.b?p.sr.toFixed(1):"–"}</td>`:`<td${c in t?top(p[c],t[c]):""}>${p[c]}</td>`;
   const wcell=(p,c,t)=>c==="n"?nm(p.n):c==="bl"?`<td>${ovs(p.bl)}</td>`:c==="ec"?`<td${p.bl>=12&&p.ec===t.ec?' class="top"':""}>${p.ec.toFixed(2)}</td>`:`<td${c in t?top(p[c],t[c]):""}>${p[c]}</td>`;
   box.innerHTML=`<div class="ts-chips" role="group" aria-label="Pick a game">${chips.join("")}</div>${line}${tiles}

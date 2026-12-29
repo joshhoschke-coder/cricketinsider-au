@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-29T13:19:14Z",
+ "updated": "2026-12-29T21:13:32Z",
  "stories": [
+  {
+   "id": "c149",
+   "headline": "Spoors, Wright and Rogers: Unsung Stars shoot past 'Canes",
+   "url": "https://www.cricket.com.au/news/4628902/match-report-hobart-hurricanes-v-melbourne-stars-bbl16-stats-highlights-latest-news-maxwell-hope-ellis-harper",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [
+    "Stars",
+    "Hurricanes"
+   ],
+   "summary": "Lesser-known names did the damage in Hobart as Matthew Spoors, Macalister Wright and Tom Rogers starred in the Stars' 62-run thrashing of the Hurricanes, a result that lifted Melbourne to the top of the ladder.",
+   "league": "BBL"
+  },
+  {
+   "id": "s8",
+   "headline": "Melbourne Stars blow away Hobart Hurricanes to go top of BBL table",
+   "url": "https://www.codesports.com.au/cricket/melbourne-stars-blow-away-hobart-hurricanes-to-go-top-of-bbl-table/news-story/e95341e2609f1cf3096d7cb0532132c1",
+   "source": "CODE Sports",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [
+    "Stars",
+    "Hurricanes"
+   ],
+   "summary": "The Stars posted 204/4 at Ninja Stadium and then bowled the Hurricanes out for 142 to claim a big win and first place on the BBL|16 table.",
+   "league": "BBL"
+  },
+  {
+   "id": "e37",
+   "headline": "Aus vs NZ MCG Cameron Green frustrated by promising starts that deliver little",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-mcg-cameron-green-frustrated-by-promising-starts-that-deliver-little-1568742",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Cameron Green admits his frustration at repeatedly getting set at the MCG without turning those starts into the big scores Australia need.",
+   "league": "Test"
+  },
   {
    "id": "c148",
    "headline": "'Lapses in concentration' prove costly as Green eyes remedies",
@@ -698,42 +737,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "A guide to the Boxing Day Test against New Zealand at the MCG, covering team news, session start times and where to watch.",
-   "league": "Test"
-  },
-  {
-   "id": "e17",
-   "headline": "Aus v NZ 2026-27 - Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
-   "url": "https://www.cricinfo.com/story/santner-joins-new-zealand-squad-for-melbourne-patel-heads-to-super-smash-1567955",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "New Zealand have brought spinner Mitchell Santner into their squad for the Boxing Day Test against Australia at the MCG, with Ajaz Patel released to play in the Super Smash.",
-   "league": "Test"
-  },
-  {
-   "id": "c110",
-   "headline": "Renegades silence Sixers, record-breaking Fraser-McGurk explodes",
-   "url": "https://www.cricket.com.au/news/4627315/match-report-jake-fraser-mcgurk-record-breaking-fastest-century-sydney-sixers-scg-bbl-big-bash-league-16-melbourne-renegades",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [
-    "Renegades",
-    "Sixers"
-   ],
-   "summary": "Match report from the SCG, where Jake Fraser-McGurk's record 32-ball hundred powered the Renegades to 228/9 and a 25-run win over the Sixers, their first victory of BBL|16.",
-   "league": "BBL"
-  },
-  {
-   "id": "e13",
-   "headline": "Aus v NZ 3rd Tests 2026-27 - Murphy called up for Boxing Day, Konstas flown in as batting cover",
-   "url": "https://www.cricinfo.com/story/murphy-called-up-for-boxing-day-konstas-flown-in-as-batting-cover-1567956",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "With injuries piling up after the Adelaide loss, offspinner Todd Murphy has been added to Australia's squad for the Boxing Day Test against New Zealand, and Sam Konstas joins the group as batting cover.",
    "league": "Test"
   },
   {

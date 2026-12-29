@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:18:51Z",
+ "updated": "2026-12-29T01:18:40Z",
  "stories": [
   {
    "id": "c144",
@@ -24,6 +24,20 @@
     "Strikers"
    ],
    "summary": "Spencer Johnson's spell helped the Heat hold on by three runs off the final ball and go top of the ladder, despite several dropped catches. Bevon Jacobs' 58 off 27 powered the Heat to 8-198 before the Strikers fell just short.",
+   "league": "BBL"
+  },
+  {
+   "id": "e31",
+   "headline": "Johnson and Jacobs star for Heat in Gabba thriller",
+   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/brisbane-heat-vs-adelaide-strikers-15th-match-1545512/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [
+    "Heat",
+    "Strikers"
+   ],
+   "summary": "ESPNcricinfo's report on the Heat's three-run escape against the Strikers at the Gabba, where Bevon Jacobs' rapid half-century and Spencer Johnson's three wickets proved the difference.",
    "league": "BBL"
   },
   {
@@ -725,17 +739,6 @@
    ],
    "summary": "Fraser-McGurk took the Sixers attack apart at the SCG to reach three figures in 32 balls, seven quicker than the previous BBL record. His 136 off 50 drove the Renegades to 228/9.",
    "league": "BBL"
-  },
-  {
-   "id": "e11",
-   "headline": "Australia's year of batting collapses leaves their Test ambitions in tatters",
-   "url": "https://www.cricinfo.com/story/australia-s-year-of-batting-collapses-leaves-their-test-ambitions-in-tatters-1567922",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-22",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "After losing seven wickets for 50 chasing 351 in Adelaide, Australia's batting failures at key moments have become a pattern across the year. The defeat leaves them facing a possible series loss to New Zealand.",
-   "league": "Test"
   },
   {
    "id": "c85",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:12:59Z",
+ "updated": "2026-12-29T11:13:24Z",
  "stories": [
   {
    "id": "e32",
@@ -107,6 +107,20 @@
    "teams": [],
    "summary": "Steve Smith was unbeaten on 64 at stumps on day four at the MCG, giving Australia a slender second-innings lead after New Zealand were dismissed for 374 thanks to Tom Blundell's marathon knock. The Black Caps still took four wickets, leaving the result in the balance heading into the final day.",
    "league": "Test"
+  },
+  {
+   "id": "c147",
+   "headline": "Perth Scorchers v Sydney Thunder: match preview",
+   "url": "https://www.cricket.com.au/news/4628918/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-29",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers",
+    "Thunder"
+   ],
+   "summary": "Perth are unchanged from the squad beaten by the Stars on Boxing Day as they look to bounce back, with Mitch Marsh firing at the top. Thunder recall batter William Bosisto in place of off-spinner Reiley Mark, setting up a possible debut against his old club.",
+   "league": "BBL"
   },
   {
    "id": "c141",
@@ -720,17 +734,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "ESPNcricinfo's report on New Zealand's late final-day win in the second Test in Adelaide, with Rachin Ravindra and Michael Rae among those who starred as the Kiwis went 1-0 up in the series.",
-   "league": "Test"
-  },
-  {
-   "id": "e15",
-   "headline": "Aus vs NZ 2nd Test 2026-27 - Mitchell Starc, Alex Carey and Matt Renshaw fitness updates",
-   "url": "https://www.cricinfo.com/story/aus-vs-nz-2nd-test-2026-27-mitchell-starc-alex-carey-and-matt-renshaw-fitness-updates-1567903",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
    "league": "Test"
   },
   {

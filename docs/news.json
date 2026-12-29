@@ -1,6 +1,63 @@
 {
- "updated": "2026-12-29T03:16:33Z",
+ "updated": "2026-12-29T05:13:35Z",
  "stories": [
+  {
+   "id": "e32",
+   "headline": "BBL news - Six on shortlist for Melbourne Renegades sale, 'high likelihood' of IPL ownership",
+   "url": "https://www.cricinfo.com/story/bbl-news-six-on-shortlist-for-melbourne-renegades-sale-high-likelihood-of-ipl-ownership-1568628",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [
+    "Renegades"
+   ],
+   "summary": "Six parties have made the shortlist to buy the Melbourne Renegades, and an IPL franchise owner is seen as the likely winner of the sale.",
+   "league": "BBL"
+  },
+  {
+   "id": "e33",
+   "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Green impresses to wrap up New Zealand, but visitors lead by 146",
+   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-3rd-test-1528713/match-report-4",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Cameron Green's bowling helped Australia finally finish off New Zealand's first innings at the MCG, though the visitors still carry a 146-run lead into Australia's second dig.",
+   "league": "Test"
+  },
+  {
+   "id": "e34",
+   "headline": "Aus vs NZ 2026 - Tom Blundell outlasts Australia with an MCG Test hundred to savour",
+   "url": "https://www.cricinfo.com/story/tom-blundell-outlasts-australia-with-an-mcg-test-hundred-to-savour-1568635",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "A look at Tom Blundell's patient century in the Boxing Day Test, an innings that wore down Australia's attack and put New Zealand on top.",
+   "league": "Test"
+  },
+  {
+   "id": "e35",
+   "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Blundell century gives New Zealand chance of famous series victory",
+   "url": "https://www.cricinfo.com/ci/content/story/1568596.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Blundell's hundred at the MCG left New Zealand well placed to complete a rare Test series win in Australia.",
+   "league": "Test"
+  },
+  {
+   "id": "e36",
+   "headline": "Aus vs NZ 3rd Test - Steven Smith and Cameron Green are getting starts but not doing too much more",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-steven-smith-and-cameron-green-are-getting-starts-but-not-doing-too-much-more-1568513",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-29",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Steve Smith and Cameron Green keep getting set without going on to big scores, a pattern that is hurting Australia's middle order this series.",
+   "league": "Test"
+  },
   {
    "id": "c144",
    "headline": "Rags to riches: Blundell puts NZ within touching distance of glory",
@@ -675,70 +732,6 @@
    "teams": [],
    "summary": "A year after being called up for an MCG Test he ended up not playing, Todd Murphy says he has learned not to get ahead of himself before the third Test against New Zealand. He notes this time Mitchell Swepson is also in the squad.",
    "league": "Test"
-  },
-  {
-   "id": "c117",
-   "headline": "Page turned: MCG curator believes 2025 pitch an 'anomaly'",
-   "url": "https://www.cricket.com.au/news/4627251/matt-page-mcg-melbourne-cricket-ground-technology-pitch-boxing-day-test-new-zealand-third",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "MCG curator Matt Page says last year's two-day Ashes Test surface was a one-off and he is aiming to reproduce the 2024 pitch that delivered a final-day finish against India.",
-   "league": "Test"
-  },
-  {
-   "id": "c113",
-   "headline": "Hussey to help mastermind Olympic, World Cup runs",
-   "url": "https://www.cricket.com.au/news/4627241/big-bash-league-michael-hussey-the-surge-australia-olympics-world-cup-t20-ashes-test",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Michael Hussey is set to play a key part in planning Australia's upcoming T20 World Cup and Olympic campaigns.",
-   "league": "BBL"
-  },
-  {
-   "id": "e16",
-   "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
-   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/sydney-sixers-vs-melbourne-renegades-9th-match-1545506/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Renegades"
-   ],
-   "summary": "ESPNcricinfo's report on Match 9 at the SCG, where Jake Fraser-McGurk's record-breaking century powered the Renegades to a big total that the Sixers fell 25 runs short of chasing.",
-   "league": "BBL"
-  },
-  {
-   "id": "c108",
-   "headline": "JFM annihilates BBL record with 32-ball century",
-   "url": "https://www.cricket.com.au/news/4627277/jfm-annihilates-bbl-record-with-32-ball-century-melbourne-renegades-big-bash-league-16-sydney-sixers-scg",
-   "source": "cricket.com.au",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Sixers"
-   ],
-   "summary": "Jake Fraser-McGurk brought up the fastest hundred in Big Bash history off just 32 balls for the Renegades against the Sixers at the SCG, smashing the old mark of 39. He went on to 136 from 50 balls before Ben Dwarshuis removed him in the 13th over.",
-   "league": "BBL"
-  },
-  {
-   "id": "e10",
-   "headline": "SS vs MR - Jake Fraser-McGurk smashes 32-ball century, the fastest in BBL history",
-   "url": "https://www.cricinfo.com/story/ss-vs-mr-jake-fraser-mcgurk-smashes-32-ball-century-the-fastest-in-bbl-history-1567991",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-22",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Renegades"
-   ],
-   "summary": "Fraser-McGurk took the Sixers attack apart at the SCG to reach three figures in 32 balls, seven quicker than the previous BBL record. His 136 off 50 drove the Renegades to 228/9.",
-   "league": "BBL"
   },
   {
    "id": "c85",

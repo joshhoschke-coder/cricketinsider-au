@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-29T11:13:24Z",
+ "updated": "2026-12-29T13:19:14Z",
  "stories": [
+  {
+   "id": "c148",
+   "headline": "'Lapses in concentration' prove costly as Green eyes remedies",
+   "url": "https://www.cricket.com.au/news/4628993/cameron-green-allrounder-batting-leadership-bowling-running-between-wickets-australia-v-new-zealand-test-series-mcg",
+   "source": "cricket.com.au",
+   "date": "2026-12-29",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Cameron Green says he wants to take on more of a leadership role in Australia's Test team, especially with the ball, and rejected suggestions he has a problem running between the wickets. He conceded he has been wasting good starts, with his latest dismissal to a Nathan Smith bouncer extending a run of scores between 18 and 67.",
+   "league": "Test"
+  },
   {
    "id": "e32",
    "headline": "BBL news - Six on shortlist for Melbourne Renegades sale, 'high likelihood' of IPL ownership",
@@ -723,17 +734,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "With injuries piling up after the Adelaide loss, offspinner Todd Murphy has been added to Australia's squad for the Boxing Day Test against New Zealand, and Sam Konstas joins the group as batting cover.",
-   "league": "Test"
-  },
-  {
-   "id": "e14",
-   "headline": "Ravindra, Fisher, Rae conjure famous NZ win in dramatic finish",
-   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-2nd-test-1528712/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "ESPNcricinfo's report on New Zealand's late final-day win in the second Test in Adelaide, with Rachin Ravindra and Michael Rae among those who starred as the Kiwis went 1-0 up in the series.",
    "league": "Test"
   },
   {

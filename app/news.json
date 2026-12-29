@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:08:38Z",
+ "updated": "2026-12-29T09:12:59Z",
  "stories": [
   {
    "id": "e32",
@@ -96,6 +96,17 @@
    ],
    "summary": "ESPNcricinfo's report on the Heat's three-run escape against the Strikers at the Gabba, where Bevon Jacobs' rapid half-century and Spencer Johnson's three wickets proved the difference.",
    "league": "BBL"
+  },
+  {
+   "id": "c146",
+   "headline": "Smith weathers Kiwi heat to hold key to Aussie Test fortunes",
+   "url": "https://www.cricket.com.au/news/4628897/match-report-day-four-australia-v-new-zealand-test-series-mcg-stats-highlights-latest-news-head-smith-blundell",
+   "source": "cricket.com.au",
+   "date": "2026-12-29",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Steve Smith was unbeaten on 64 at stumps on day four at the MCG, giving Australia a slender second-innings lead after New Zealand were dismissed for 374 thanks to Tom Blundell's marathon knock. The Black Caps still took four wickets, leaving the result in the balance heading into the final day.",
+   "league": "Test"
   },
   {
    "id": "c141",
@@ -720,17 +731,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "An update on the injuries Australia picked up in the second Test, covering Mitchell Starc's hamstring, Alex Carey's finger and Matt Renshaw's fitness ahead of Boxing Day.",
-   "league": "Test"
-  },
-  {
-   "id": "e22",
-   "headline": "AUS vs NZ 3rd Test - Todd Murphy stays grounded as he steps into Australia's spin merry-go-round",
-   "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-todd-murphy-stays-grounded-as-he-steps-into-australia-s-spin-merry-go-round-1568116",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "A year after being called up for an MCG Test he ended up not playing, Todd Murphy says he has learned not to get ahead of himself before the third Test against New Zealand. He notes this time Mitchell Swepson is also in the squad.",
    "league": "Test"
   },
   {

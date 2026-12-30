@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-30T07:13:41Z",
+ "updated": "2026-12-30T09:13:03Z",
  "stories": [
+  {
+   "id": "c152",
+   "headline": "Adelaide Strikers v Melbourne Stars: match preview",
+   "url": "https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [
+    "Strikers",
+    "Stars"
+   ],
+   "summary": "A look ahead to the New Year's Eve meeting of the Strikers and the table-topping Stars at Adelaide Oval, covering team news, the venue and how to watch.",
+   "league": "BBL"
+  },
+  {
+   "id": "c151",
+   "headline": "Stars embrace adaptability as injury issues persist",
+   "url": "https://www.cricket.com.au/news/4629260/melbourne-stars-embrace-adaptability-as-injury-issues-persist-bbl16-sam-harper-spoors-rogers-wright",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [
+    "Stars"
+   ],
+   "summary": "With injuries still disrupting their line-up, the Stars are leaning on squad depth and a flexible approach, after lesser-known players such as Matthew Spoors, Macalister Wright and Tom Rogers drove their big win in Hobart.",
+   "league": "BBL"
+  },
   {
    "id": "c150",
    "headline": "Rain ruins final day as Aussies lose chance to win series",
@@ -708,31 +735,6 @@
    ],
    "summary": "Liam Scott starred with ball and bat at Adelaide Oval, taking three cheap wickets to restrict the Thunder to 133/9 and then making 45 as the Strikers chased down the target with plenty to spare.",
    "league": "BBL"
-  },
-  {
-   "id": "c118",
-   "headline": "Thunder's Scott problems: Strikers cruise to BBL|16 victory",
-   "url": "https://www.cricket.com.au/news/4627582/match-report-adelaide-strikers-sydney-thunder-big-bash-league-bbl-16-adelaide-oval-nathan-mcandrew-daniel-sams",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "Liam Scott starred with bat and ball, taking a career-best 3-15 and making 45, as the Strikers chased down the Thunder's 9-133 with 14 balls to spare at Adelaide Oval. It was the Strikers' second win over the Thunder in a week.",
-   "league": "BBL"
-  },
-  {
-   "id": "c116",
-   "headline": "Aussies sweat on injuries as new openers, spinner enter the mix",
-   "url": "https://www.cricket.com.au/news/4627543/australia-test-team-injury-news-sam-konstas-matt-renshaw-jake-weatherald-new-zealand-melbourne-boxing-day-mcg-todd-murphy",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Australia could again be forced into several changes for the Boxing Day Test, with Mitchell Starc already out and Matt Renshaw and Alex Carey racing to prove their fitness. The side has made 10 changes across its last three Tests.",
-   "league": "Test"
   },
   {
    "id": "c85",

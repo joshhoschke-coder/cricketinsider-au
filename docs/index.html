@@ -2045,6 +2045,7 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
      const g=document.createElement("optgroup");g.label=r?GRP[r]:"Role not listed";
      for(const p of list){const o=document.createElement("option");o.value=p.k;o.dataset.label=p.n+(all?" · "+T[p.t].s:"")+(p.os?" · Overseas":"");
       if(p.role){o.dataset.tag=p.role;o.dataset.tagKind=p.role.toLowerCase()}
+      {const at=Object.keys(T1).find(k=>T1[k]===p.k&&+k!==n);if(at){o.disabled=true;o.dataset.label+=" · picked at "+at}}
       o.textContent=o.dataset.label+(p.role?" · "+ONE[p.role]:"");g.append(o)}
      s.append(g)}
     s.value=cur?cur.k:"";
@@ -2664,6 +2665,7 @@ details > summary { -webkit-tap-highlight-color: transparent; }
     return null;
   };
   document.addEventListener('mousedown', function (e) { var s = target(e); if (s && e.button === 0) { e.preventDefault(); open(s); } }, true);
+  document.addEventListener('click', function (e) { if (target(e)) e.preventDefault(); }, true);
   var tStart = null;
   document.addEventListener('touchstart', function (e) { lastTouch = Date.now(); var s = target(e); if (!s) return; e.preventDefault(); var t = e.touches[0]; tStart = { s: s, x: t.clientX, y: t.clientY }; }, { capture: true, passive: false });
   document.addEventListener('touchend', function (e) { if (!tStart) return; var t = e.changedTouches[0], s = tStart.s, moved = Math.abs(t.clientX - tStart.x) > 10 || Math.abs(t.clientY - tStart.y) > 10; tStart = null; if (!moved) { e.preventDefault(); open(s); } }, { capture: true, passive: false });

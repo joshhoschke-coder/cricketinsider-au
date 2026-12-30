@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-29T21:13:32Z",
+ "updated": "2026-12-30T01:18:58Z",
  "stories": [
+  {
+   "id": "e38",
+   "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Weatherald falls but positive morning lifts Australia's spirits",
+   "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-3rd-test-1528713/match-report",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "ESPNcricinfo's report from the final day at the MCG: Australia lost Jake Weatherald but otherwise had a productive morning session as they push to get on top of New Zealand in the deciding Test.",
+   "league": "Test"
+  },
   {
    "id": "c149",
    "headline": "Spoors, Wright and Rogers: Unsung Stars shoot past 'Canes",
@@ -726,17 +737,6 @@
    "date_exact": "no",
    "teams": [],
    "summary": "The MCG's curator says he is aiming for a pitch like the one used in 2024 so the Boxing Day Test against New Zealand runs deep, after a previous Test at the ground ended inside two days.",
-   "league": "Test"
-  },
-  {
-   "id": "c111",
-   "headline": "Australia v New Zealand, third Test: match preview",
-   "url": "https://www.cricket.com.au/news/4627469/australia-v-new-zealand-third-test-match-preview-guide-ayntkg-melbourne-boxing-day-mcg-broadcast-details-how-to-watch-team-news-session-start-times-2026",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "A guide to the Boxing Day Test against New Zealand at the MCG, covering team news, session start times and where to watch.",
    "league": "Test"
   },
   {

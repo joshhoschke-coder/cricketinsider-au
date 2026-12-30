@@ -198,6 +198,10 @@ body { top: 0 !important; }
   <p class="sub">Every BBL game, Australia men's Test day and Sheffield Shield day this week, in Sydney time (AEDT). Tap one to open it in Fixtures.</p>
   <div class="cal st-cal" id="st-cal"></div>
  </section>
+ <section class="panel" id="st-game">
+  <div class="st-h"><h2>Daily game</h2></div>
+  <a class="mlink st-gm" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Type any player in a BBL squad, and each guess tells you how close you are on club, role, country, batting, bowling, age and BBL|15 runs and wickets. You get 8 guesses, and a result to share.</span><span class="st-gm-st" id="st-gm-st">Play today's game ›</span></span><i aria-hidden="true">›</i></a>
+ </section>
  <div class="st-duo">
   <div class="st-col">
    <section class="panel st-newsp" id="st-news">
@@ -883,7 +887,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  document.getElementById("fb-x").addEventListener("click",close);dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
  dlg.addEventListener("close",()=>open.focus());
  const f=document.getElementById("fb-form"),nm=document.getElementById("fb-name"),msg=document.getElementById("fb-msg"),pg=document.getElementById("fb-page"),from=document.getElementById("fb-from"),note=document.getElementById("fb-note");
- const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",news:"News",signings:"Signings",more:"More",compare:"Compare players",guess:"Guess the player"};
+ const MAP={start:"Home",home:"Upcoming",clubs:"Clubs",fixtures:"Fixtures",ladder:"Ladder",news:"News",signings:"Signings",more:"More",compare:"Compare players",guess:"Guess the player",pickxi:"Pick your XI"};
  const sync=()=>{const h=(location.hash||"#start").slice(1);if(MAP[h])pg.value=MAP[h]};sync();window.addEventListener("hashchange",sync);
  const send=document.getElementById("fb-send"),hp=document.getElementById("fb-hp");
  const mailto=(t)=>`mailto:leagueinsiderau@gmail.com?subject=${encodeURIComponent("CricketInsider.au: feedback on the "+pg.value+" page")}&body=${encodeURIComponent(t+"\n\nName: "+nm.value.trim()+"\nPage: "+pg.value)}`;
@@ -904,6 +908,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
  <div class="mgrid">
   <a class="mlink" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/></svg><span class="ml-txt"><b>Compare players</b><span>Any two Big Bash players side by side, this season or last.</span></span><i aria-hidden="true">›</i></a>
   <a class="mlink" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Eight guesses to get him.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#pickxi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"/><circle cx="12" cy="12" r="2.5"/></svg><span class="ml-txt"><b>Pick your XI</b><span>Choose an XI from any club's BBL squad, or a dream team from every club, and save it as an image.</span></span><i aria-hidden="true">›</i></a>
  </div>
 </section>
 <section class="page" id="compare" hidden aria-labelledby="nav-more">
@@ -930,6 +935,16 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
   <div class="gp-list" id="gp-list"></div>
   <div class="gp-end" id="gp-end" hidden></div>
   <p class="abbr"><b>Green</b> a match · <b>Gold</b> close (age within 2, runs within 75, wickets within 3) · <b>↑ ↓</b> the mystery player's number is higher or lower. Stats are BBL|15 (2025–26). A new player every day at midnight, Sydney time.</p>
+ </section>
+</section>
+<section class="page" id="pickxi" hidden aria-labelledby="nav-more">
+ <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
+ <div class="ptitle"><span class="kick">More</span><h2>Pick your XI</h2><p>Choose a club to pick an XI from its BBL squad, or pick a dream team from every club. Your team stays on this device, and you can save it as an image to share.</p></div>
+ <section class="panel" id="xi">
+  <div class="xi-bar"><label class="xi-club"><span>Club</span><select class="sel" id="xi-club" aria-label="Club"></select></label><button type="button" class="gp-btn ghost" id="xi-fill">Fill empty spots</button><button type="button" class="gp-btn ghost" id="xi-clear">Clear</button><button type="button" class="gp-btn" id="xi-save">Save as image</button></div>
+  <p class="xi-msg" id="xi-msg" aria-live="polite"></p>
+  <div class="xi-field" id="xi-field"></div>
+  <p class="abbr"><b>BAT</b> batter · <b>WK</b> wicketkeeper · <b>AR</b> all-rounder · <b>BWL</b> bowler. "Fill empty spots" picks the squad's best BBL|15 performers for each role. Squads as listed on the Clubs page.</p>
  </section>
 </section>
 </main>
@@ -1684,20 +1699,28 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   list.innerHTML=G.slice().reverse().map((g,i)=>`<div class="gp-g"><div class="gp-gh"><i style="background:${T[g.t].c}"></i>${esc(g.n)}<em>#${G.length-i}</em></div><div class="gp-cells">${cells(g).map(([l,v,k])=>`<div class="gp-c ${k}"><small>${l}</small><b>${esc(String(v))}</b></div>`).join("")}</div></div>`).join("");
   inp.disabled=go.disabled=!!over;
   if(over){const a=ANS;end.hidden=false;
-   end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You got it in ${G.length} ${G.length===1?"guess":"guesses"}. `:"The mystery player was "}<b style="color:var(--fg)">${esc(a.n)}</b> · ${esc(T[a.t].n)}, ${esc(a.role.toLowerCase())}. BBL|15: ${a.runs} runs, ${a.wk} wickets.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="gp-share">Copy result</button>`:""}<button type="button" class="gp-btn${MODE==="daily"?" ghost":""}" id="gp-new">Play a practice round</button>${MODE==="practice"?`<button type="button" class="gp-btn ghost" id="gp-day">Back to today's player</button>`:""}</div>`;
+   end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You got it in ${G.length} ${G.length===1?"guess":"guesses"}. `:"The mystery player was "}<b style="color:var(--fg)">${esc(a.n)}</b> · ${esc(T[a.t].n)}, ${esc(a.role.toLowerCase())}. BBL|15: ${a.runs} runs, ${a.wk} wickets.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="gp-share">Copy result</button><button type="button" class="gp-btn ghost" id="gp-story">Share to story</button>`:""}<button type="button" class="gp-btn${MODE==="daily"?" ghost":""}" id="gp-new">Play a practice round</button>${MODE==="practice"?`<button type="button" class="gp-btn ghost" id="gp-day">Back to today's player</button>`:""}</div>`;
    msg.textContent=""}
   else{end.hidden=true;end.innerHTML=""}};
  $("gp-form").addEventListener("submit",e=>{e.preventDefault();if(!ANS||ST.done)return;const v=inp.value.trim().toLowerCase();if(!v)return;
   const g=POOL.find(p=>p.lab.toLowerCase()===v)||POOL.find(p=>p.n.toLowerCase()===v);
   if(!g){msg.textContent="Pick a name from the list as it appears.";return}
   if(ST.g.includes(g.k)){msg.textContent="You've already guessed "+g.n+".";return}
-  ST.g.push(g.k);inp.value="";msg.textContent=g.k===ANS.k?"":MAX-ST.g.length>0?`Not him. ${MAX-ST.g.length} to go.`:"";draw();save()});
+  ST.g.push(g.k);inp.value="";setTimeout(()=>window.gpHome&&window.gpHome(),0);msg.textContent=g.k===ANS.k?"":MAX-ST.g.length>0?`Not him. ${MAX-ST.g.length} to go.`:"";draw();save()});
  end.addEventListener("click",async e=>{const id=e.target.id;
+  if(id==="gp-story"){const G=ST.g.map(k=>POOL.find(p=>p.k===k)).filter(Boolean),won=G.length&&G[G.length-1].k===ANS.k;
+   let note=end.querySelector(".gp-note");if(!note){note=document.createElement("p");note.className="gp-note";note.setAttribute("aria-live","polite");end.append(note)}
+   const[y,m,d]=ST.day.split("-").map(Number);
+   window.insStory({mark:document.querySelector(".mark svg"),brand:["Cricket","Insider"],tag:"BBL  ·  DAILY GAME",title:"GUESS THE PLAYER",sub:new Date(y,m-1,d).toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}),won:!!won,n:G.length,max:MAX,
+    cols:["Club","Role","Country","Bats","Bowls","Age","Runs","Wkts"],rows:G.map(g=>cells(g).map(c=>[c[2]==="ok"?"g":c[2]==="near"?"y":"n",/↑/.test(String(c[1]))?"↑":/↓/.test(String(c[1]))?"↓":""])),
+    stats:[],cta:"Can you beat me? Play at cricketinsider.au",handle:"@cricketinsider.au",file:"cricketinsider-guess-"+ST.day+".png",note});return}
   if(id==="gp-new")start("practice",true);
   else if(id==="gp-day")start("daily");
   else if(id==="gp-share"){const G=ST.g.map(k=>POOL.find(p=>p.k===k)),won=G[G.length-1].k===ANS.k;
    const txt=`CricketInsider.au · Guess the player · ${ST.day}\n${won?G.length:"X"}/${MAX}\n`+G.map(g=>cells(g).map(sq).join("")).join("\n")+"\ncricketinsider.au";
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
+ window.gpHome=()=>{const el=document.getElementById("st-gm-st");if(!el)return;let o={};try{o=JSON.parse(localStorage.getItem("bbl-guess")||"{}")||{}}catch(e){}const d=o.daily,n=d&&d.day===syd()?d.g.length:0;
+  el.textContent=!n?"Play today's game ›":d.done===1?`Solved today in ${n} ${n===1?"guess":"guesses"}. Back tomorrow!`:d.done===2?"Today's player beat you. A new one at midnight.":`Keep going: ${MAX-n} guesses left today ›`};
  window.gpShow=()=>{if(!ANS||(MODE==="daily"&&ST.day!==syd()))start(MODE==="practice"&&ANS?"practice":"daily");else draw()};
  setTimeout(()=>{if(!document.getElementById("guess").hidden)window.gpShow()},0);
 }
@@ -1963,12 +1986,13 @@ window.drawCal();
 }
 
 /* pages */
-const PAGES=["start","home","clubs","fixtures","ladder","news","more","compare","guess"];
+const PAGES=["start","home","clubs","fixtures","ladder","news","more","compare","guess","pickxi"];
 addEventListener("load",()=>{if(PAGES.includes(location.hash.slice(1)))setTimeout(()=>scrollTo(0,0),0)});
 const route=()=>{let p=location.hash.slice(1),sg=p==="signings";if(sg)p="news";if(!PAGES.includes(p))p="start";
- const cur=p==="compare"||p==="guess"?"more":p;
+ const cur=p==="compare"||p==="guess"||p==="pickxi"?"more":p;
  for(const id of PAGES){document.getElementById(id).hidden=id!==p;const n=document.getElementById("nav-"+id);if(!n)continue;if(id===cur)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current")}
  if(p==="guess"&&window.gpShow)window.gpShow();
+ if(p==="start"&&window.gpHome)window.gpHome();
  if(window.navPill)window.navPill();
  try{if(sg)setTimeout(()=>{const el=document.getElementById("signings");if(el)el.scrollIntoView()},30);else window.scrollTo(0,0)}catch(e){}};
 /* always open on Home: a fresh visit or reload starts there, whatever tab was open last */
@@ -1985,6 +2009,66 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
  for(const d of document.querySelectorAll("details[open]"))d.open=false;
  if(location.hash&&location.hash!=="#start")location.hash="start";else route();
 });
+/* More: Pick your XI (an XI from one club's BBL squad, or a dream team from every club) */
+{const KEY="cricketinsider-pickxi",$=id=>document.getElementById(id),field=$("xi-field"),msg=$("xi-msg"),sel=$("xi-club");
+ if(field&&sel){
+ const SLOTS=[[1,"Opener","BAT"],[2,"Opener","BAT"],[3,"No. 3","BAT"],[4,"No. 4","BAT"],[5,"No. 5","BAT"],[6,"Keeper","WK"],[7,"All-rounder","AR"],[8,"All-rounder","AR"],[9,"Bowler","BWL"],[10,"Bowler","BWL"],[11,"Bowler","BWL"]];
+ const LINES=[["Top order",[1,2,3]],["Middle order",[4,5,6]],["All-rounders",[7,8]],["Bowlers",[9,10,11]]];
+ const ROLES=["BAT","WK","AR","BWL"],GRP={BAT:"Batters",WK:"Keepers",AR:"All-rounders",BWL:"Bowlers"},ONE={BAT:"Batter",WK:"Keeper",AR:"All-rounder",BWL:"Bowler"};
+ let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+ st.teams=st.teams||{};if(!st.club||(st.club!=="*"&&!SQ[st.club]))st.club="*";
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ const team=()=>st.teams[st.club]||(st.teams[st.club]={});
+ const pool=()=>{const out=[];for(const[t,ps]of Object.entries(SQ)){if(st.club!=="*"&&t!==st.club)continue;
+   for(const q of ps){const f=q[2]||"";if(f.includes("x"))continue;out.push({k:t+"|"+q[0],n:q[0],t,role:q[1]||"",os:f.includes("o")})}}
+  return out.sort((a,b)=>a.n.localeCompare(b.n)||a.t.localeCompare(b.t))};
+ // BBL|15 numbers, to fill empty spots with each role's best performers
+ const value=p=>{const P=window.PB15,b=P&&P.b[p.k];if(!b)return 0;const bt=P.bat[b[0]],bw=P.bowl[b[0]],r=bt?+bt[4]||0:0,w=bw?+bw[5]||0:0;
+  return p.role==="BWL"?w*25+r/4:p.role==="AR"?r+w*20:r};
+ sel.innerHTML=`<option value="*">Dream team (every club)</option>`+Object.keys(SQ).sort((a,b)=>T[a].n.localeCompare(T[b].n)).map(k=>`<option value="${k}">${esc(T[k].n)}</option>`).join("");
+ sel.value=st.club;
+ sel.addEventListener("change",()=>{st.club=sel.value;save();msg.textContent="";draw()});
+ const draw=()=>{
+  const P=pool(),byK=new Map(P.map(p=>[p.k,p])),T1=team(),all=st.club==="*";
+  for(const n of Object.keys(T1))if(!byK.has(T1[n]))delete T1[n];
+  field.innerHTML="";
+  for(const[head,nums]of LINES){
+   const h=document.createElement("h3");h.className="xi-h";h.textContent=head;field.append(h);
+   const line=document.createElement("div");line.className="xi-line";
+   for(const n of nums){const[,lab,role]=SLOTS[n-1],cur=T1[n]?byK.get(T1[n]):null;
+    const card=document.createElement("label");card.className="xi-slot";if(cur)card.style.setProperty("--tc",T[cur.t].c);
+    card.innerHTML=`<span class="xi-top"><b class="xi-no">${n}</b><span class="xi-pos">${lab}</span></span>`;
+    const s=document.createElement("select");s.className="sel";s.dataset.ddMin="330";s.setAttribute("aria-label",n+" "+lab);
+    const o0=document.createElement("option");o0.value="";o0.textContent="Pick a player";s.append(o0);
+    // the role that suits this spot first, then the others; each player tagged with his role
+    for(const r of [role,...ROLES.filter(x=>x!==role),""]){const list=P.filter(p=>p.role===r);if(!list.length)continue;
+     const g=document.createElement("optgroup");g.label=r?GRP[r]:"Role not listed";
+     for(const p of list){const o=document.createElement("option");o.value=p.k;o.dataset.label=p.n+(all?" · "+T[p.t].s:"")+(p.os?" · Overseas":"");
+      if(p.role){o.dataset.tag=p.role;o.dataset.tagKind=p.role.toLowerCase()}
+      o.textContent=o.dataset.label+(p.role?" · "+ONE[p.role]:"");g.append(o)}
+     s.append(g)}
+    s.value=cur?cur.k:"";
+    s.addEventListener("change",()=>{const v=s.value;
+     if(v)for(const k of Object.keys(T1))if(T1[k]===v&&+k!==n){delete T1[k];msg.textContent=byK.get(v).n+" moved to number "+n+"."}
+     if(v)T1[n]=v;else delete T1[n];save();draw()});
+    card.append(s);
+    if(cur&&all){const c=document.createElement("span");c.className="xi-club-tag";c.textContent=T[cur.t].n;card.append(c)}
+    line.append(card)}
+   field.append(line)}
+  const os=Object.values(T1).filter(k=>byK.get(k)&&byK.get(k).os).length;
+  const note=document.createElement("p");note.className="xi-msg";note.textContent=`${Object.keys(T1).length} of 11 picked · ${os} overseas ${os===1?"player":"players"}`;field.append(note)};
+ $("xi-fill").addEventListener("click",()=>{const P=pool(),T1=team(),used=new Set(Object.values(T1));let filled=0;
+  const best=list=>list.filter(p=>!used.has(p.k)).sort((a,b)=>value(b)-value(a)||a.n.localeCompare(b.n))[0];
+  for(const[n,,role]of SLOTS){if(T1[n])continue;const p=best(P.filter(x=>x.role===role))||best(P);if(p){T1[n]=p.k;used.add(p.k);filled++}}
+  save();msg.textContent=filled?`Filled ${filled} ${filled===1?"spot":"spots"} with the best BBL|15 performers for each role. Change any of them.`:"Every spot is already picked.";draw()});
+ $("xi-clear").addEventListener("click",()=>{st.teams[st.club]={};save();msg.textContent="Cleared.";draw()});
+ $("xi-save").addEventListener("click",()=>{const P=pool(),byK=new Map(P.map(p=>[p.k,p])),T1=team(),all=st.club==="*";
+  if(Object.keys(T1).length<11){msg.textContent=`Pick all 11 players first (${Object.keys(T1).length} of 11 so far). "Fill empty spots" can do the rest.`;return}
+  window.insTeamImage({mark:document.querySelector(".mark svg"),brand:["Cricket","Insider"],tag:"BBL  ·  PICK YOUR XI",kicker:"MY BBL XI",title:all?"Dream team":T[st.club].n,
+   rows:SLOTS.map(([n,lab])=>{const p=byK.get(T1[n]);return{no:n,name:p.n,sub:lab+(all?" · "+T[p.t].s:"")+(p.os?" · Overseas":""),color:all?T[p.t].c:"#12804A"}}),
+   cta:"Pick yours at cricketinsider.au",handle:"@cricketinsider.au",file:"my-bbl-xi.png",note:msg})});
+ draw()}}
+
 }
 </script>
 <script>
@@ -2415,6 +2499,14 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
 .ins-dd-opt.is-active { background: rgba(255,255,255,0.07); }
 .ins-dd-opt[aria-selected="true"] { color: #F5B800; font-weight: 700; }
 .ins-dd-opt[aria-selected="true"]::after { content: ""; flex: none; width: 6px; height: 11px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+.ins-dd-grp { position: sticky; top: -6px; z-index: 1; margin: 0 -6px; padding: 9px 18px 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #F5B800; background: #10243F; border-bottom: 1px solid #24406A; }
+.ins-dd-opt:has(.ins-dd-tag) { gap: 10px; }
+.ins-dd-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ins-dd-tag { flex: none; min-width: 30px; text-align: center; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 900; letter-spacing: .04em; font-style: normal; background: rgba(43,168,224,.22); color: #8FD3F2; }
+.ins-dd-tag.is-wk { background: rgba(167,139,250,.24); color: #C9B8FF; }
+.ins-dd-tag.is-ar { background: rgba(245,184,0,.22); color: #FFD866; }
+.ins-dd-tag.is-bwl, .ins-dd-tag.is-fwd { background: rgba(18,128,74,.34); color: #7FE0A8; }
+.ins-dd-opt[aria-selected="true"]:has(.ins-dd-tag)::after { display: none; }
 .ins-dd-opt[aria-disabled="true"] { opacity: .45; cursor: default; }
 select[data-dd-open] { border-color: #F5B800 !important; }
 details > summary { -webkit-tap-highlight-color: transparent; }
@@ -2519,9 +2611,13 @@ details > summary { -webkit-tap-highlight-color: transparent; }
     var menu = document.createElement('div'); menu.className = 'ins-dd'; menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
     menu.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Options');
     var active = Math.max(0, sel.selectedIndex);
+    var grp = null;
     var items = [].map.call(sel.options, function (o, i) {
+      var g = o.parentElement && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement : null;
+      if (g && g !== grp) { var hd = document.createElement('div'); hd.className = 'ins-dd-grp'; hd.setAttribute('role', 'presentation'); hd.textContent = g.label; menu.append(hd); }
+      grp = g;
       var it = document.createElement('div'); it.className = 'ins-dd-opt'; it.setAttribute('role', 'option'); it.id = 'ins-dd-' + i;
-      it.textContent = o.textContent; it.setAttribute('aria-selected', String(i === sel.selectedIndex)); if (o.disabled) it.setAttribute('aria-disabled', 'true');
+      if (o.dataset.tag) { var nm = document.createElement('span'); nm.className = 'ins-dd-txt'; nm.textContent = o.dataset.label || o.textContent; var tg = document.createElement('span'); tg.className = 'ins-dd-tag' + (o.dataset.tagKind ? ' is-' + o.dataset.tagKind : ''); tg.textContent = o.dataset.tag; if (o.dataset.tagBg) { tg.style.background = o.dataset.tagBg; tg.style.color = o.dataset.tagFg || '#fff'; } it.append(nm, tg); it.setAttribute('aria-label', o.textContent); } else it.textContent = o.textContent; it.setAttribute('aria-selected', String(i === sel.selectedIndex)); if (o.disabled) it.setAttribute('aria-disabled', 'true');
       it.addEventListener('click', function () { if (!o.disabled) pick(sel, o.value); });
       it.addEventListener('pointermove', function () { setActive(i, false); });
       menu.append(it); return it;
@@ -2534,7 +2630,7 @@ details > summary { -webkit-tap-highlight-color: transparent; }
     for (var n = document.elementFromPoint(vw / 2, 4); n && n !== document.body; n = n.parentElement) { var ps = getComputedStyle(n).position; if ((ps === 'sticky' || ps === 'fixed') && n !== menu) { ceil = Math.max(0, n.getBoundingClientRect().bottom); break; } }
     var below = floor - r.bottom - gap - pad, above = r.top - gap - pad - ceil;
     var natural = Math.min(menu.scrollHeight, 380), down = below >= natural || below >= above;
-    var h = Math.max(120, Math.min(natural, down ? below : above)), w = Math.min(vw - 2 * pad, Math.max(r.width, 200)), left = Math.max(pad, Math.min(r.left, vw - pad - w));
+    var h = Math.max(120, Math.min(natural, down ? below : above)), w = Math.min(vw - 2 * pad, Math.max(r.width, +sel.dataset.ddMin || 200)), left = Math.max(pad, Math.min(r.left, vw - pad - w));
     Object.assign(menu.style, { left: left + 'px', width: w + 'px', maxHeight: h + 'px', top: down ? (r.bottom + gap) + 'px' : '', bottom: down ? '' : (vh - r.top + gap) + 'px' });
     menu.style.transformOrigin = Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left)) + 'px ' + (down ? 'top' : 'bottom');
     menu.dataset.side = down ? 'below' : 'above';
@@ -2610,6 +2706,150 @@ details > summary { -webkit-tap-highlight-color: transparent; }
     document.addEventListener('cancel', function (e) { var d = e.target; if (d && d.matches && d.matches(POP) && !reduce()) { e.preventDefault(); d.close(); } }, true);
   }
 })();
+</script>
+<style>
+.st-gm{background:var(--panel2)}.st-gm .ml-txt{display:flex;flex-direction:column;gap:6px}.st-gm-st{font-weight:800;color:var(--gold)}
+.gp-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.xi-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.xi-club{display:flex;flex-direction:column;gap:5px;flex:1 1 220px;max-width:320px}.xi-club>span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.xi-club .sel{flex:none;width:100%}
+.xi-msg{min-height:18px;margin:8px 0;font-size:13px;color:var(--muted)}
+.xi-field{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,128,74,.18),var(--panel))}
+.xi-line{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.xi-h{margin:6px 0 0;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.xi-slot{--tc:var(--line);flex:0 1 230px;min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--tc);background:var(--panel2)}
+.xi-top{display:flex;align-items:center;gap:8px}.xi-no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#06121f;font-size:13px;font-weight:900;flex:none}
+.xi-pos{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.xi-slot .sel{flex:none;width:100%;font-size:14px;min-height:40px}
+.xi-club-tag{font-size:12px;font-weight:700;color:var(--muted)}
+@media(max-width:640px){.xi-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.xi-field{padding:10px}}
+</style>
+<script>
+/* Share to story: a 1080×1920 picture of a finished daily game. Coloured squares and arrows only, so it never gives away the answer. */
+window.insStory = function (o) {
+  var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  function rr(px, py, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(px, py, w, h, r); else x.rect(px, py, w, h); }
+  function paint(logo) {
+    x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W, 160, 0, W, 160, 900); g.addColorStop(0, 'rgba(18,128,74,.34)'); g.addColorStop(1, 'rgba(18,128,74,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, H - 700, 0, H); g.addColorStop(0, 'rgba(12,54,54,0)'); g.addColorStop(1, '#0C3636'); x.fillStyle = g; x.fillRect(0, H - 700, W, 700);
+    [['#F5B800', 783, 385], ['#12804A', 839, 302], ['#F5B800', 895, 219]].forEach(function (s) { x.fillStyle = s[0]; x.globalAlpha = .92; x.beginPath(); x.moveTo(s[1], 0); x.lineTo(s[1] + 37, 0); x.lineTo(W, s[2]); x.lineTo(W, s[2] + 55); x.closePath(); x.fill(); });
+    x.globalAlpha = 1;
+    if (logo) x.drawImage(logo, 88, 110, 106, 125);
+    x.font = '800 58px ' + F; x.fillStyle = '#F4F6F8'; x.fillText(o.brand[0], 224, 182); var w = x.measureText(o.brand[0]).width;
+    x.fillStyle = '#F5B800'; x.fillText(o.brand[1], 224 + w, 182); w += x.measureText(o.brand[1]).width;
+    x.fillStyle = '#12804A'; rr(224 + w + 14, 146, 64, 44, 10); x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 30px ' + F; x.fillText('.au', 224 + w + 26, 178);
+    x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText(o.tag, 226, 220);
+    x.font = '800 30px ' + F; var tw = x.measureText(o.title).width;
+    x.fillStyle = '#F5B800'; rr(88, 330, tw + 44, 58, 29); x.fill();
+    x.fillStyle = '#0A1A2F'; x.fillText(o.title, 110, 370);
+    x.fillStyle = '#A9B8CC'; x.font = '700 32px ' + F; x.fillText(o.sub, 88 + tw + 70, 370);
+    x.fillStyle = o.won ? '#F5B800' : '#F4F6F8'; x.font = 'italic 900 170px ' + F; x.fillText((o.won ? o.n : 'X') + '/' + o.max, 80, 560);
+    x.fillStyle = '#F4F6F8'; x.font = 'italic 900 56px ' + F;
+    x.fillText(o.won ? (o.n <= 2 ? 'Genius!' : o.n <= 4 ? 'Got him!' : o.n <= 6 ? 'Nice work!' : 'Phew, just!') : 'Stumped me today', 88, 640);
+    var cols = o.cols.length, gap = 12, sz = Math.min(92, Math.floor((W - 176 - (cols - 1) * gap) / cols)), gw = cols * sz + (cols - 1) * gap, gx = (W - gw) / 2, gy = 724;
+    x.font = '800 16px ' + F; x.fillStyle = '#A9B8CC'; x.textAlign = 'center';
+    o.cols.forEach(function (h, i) { x.fillText(h.toUpperCase(), gx + i * (sz + gap) + sz / 2, gy - 18); });
+    for (var r = 0; r < o.max; r++) for (var c = 0; c < cols; c++) {
+      var cell = o.rows[r] && o.rows[r][c], v = cell ? cell[0] : '', px = gx + c * (sz + gap), py = gy + r * (sz + gap);
+      rr(px, py, sz, sz, 16);
+      if (v) { x.fillStyle = v === 'g' ? '#12804A' : v === 'y' ? '#F5B800' : '#1B3355'; x.fill(); if (v === 'n') { x.strokeStyle = '#2C4A75'; x.lineWidth = 2; x.stroke(); } }
+      else { x.strokeStyle = 'rgba(169,184,204,.22)'; x.lineWidth = 2; x.setLineDash([8, 8]); x.stroke(); x.setLineDash([]); }
+      if (v && cell[1]) { x.fillStyle = v === 'y' ? '#3A2A00' : '#FFFFFF'; x.font = '900 ' + Math.round(sz * .46) + 'px ' + F; x.fillText(cell[1], px + sz / 2, py + sz / 2 + sz * .16); }
+      if (v === 'g') { var k = sz / 92; x.strokeStyle = '#FFFFFF'; x.lineWidth = 9 * k; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(px + 28 * k, py + 48 * k); x.lineTo(px + 41 * k, py + 61 * k); x.lineTo(px + 66 * k, py + 35 * k); x.stroke(); }
+    }
+    x.textAlign = 'left';
+    var by = gy + o.max * (sz + gap) + 24;
+    o.stats.forEach(function (s, i) {
+      var bx = 88 + i * 232; x.fillStyle = '#10243F'; x.strokeStyle = '#24406A'; x.lineWidth = 2; rr(bx, by, 212, 104, 20); x.fill(); x.stroke();
+      x.fillStyle = '#F5B800'; x.font = 'italic 900 54px ' + F; x.fillText(String(s[1]), bx + 24, by + 58); x.fillStyle = '#A9B8CC'; x.font = '800 20px ' + F; x.fillText(s[0], bx + 24, by + 88);
+    });
+    if (!o.stats.length) by -= 128;
+    x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, by + 136); x.lineTo(W - 88, by + 136); x.stroke();
+    x.fillStyle = '#F4F6F8'; x.font = '800 36px ' + F; x.fillText(o.cta, 88, by + 196);
+    x.fillStyle = '#F5B800'; x.font = '800 30px ' + F; x.fillText(o.handle, 88, by + 242);
+    cv.toBlob(function (b) {
+      if (!b) { o.note.textContent = 'Could not make the image here.'; return; }
+      var file = new File([b], o.file, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var plain = function () {
+        var ln = document.createElement('a'); ln.href = URL.createObjectURL(b); ln.download = o.file; document.body.append(ln); ln.click(); ln.remove();
+        setTimeout(function () { URL.revokeObjectURL(ln.href); }, 4000);
+        o.note.textContent = 'Saved ' + o.file + '. Add it to your story from your photos.';
+      };
+      if (typeof claude !== 'undefined' && claude.use) claude.use('downloads').then(function (dl) {
+        if (!dl) { plain(); return; }
+        return dl.save({ filename: o.file, data: b }).then(function () { o.note.textContent = 'Saved ' + o.file + '. Add it to your story from your photos.'; }, function (e) { o.note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Could not save here.'; });
+      }).catch(plain);
+      else plain();
+    }, 'image/png');
+  }
+  var svg = o.mark && o.mark.cloneNode(true);
+  if (!svg) { paint(null); return; }
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', '132'); svg.setAttribute('height', '156');
+  var img = new Image();
+  img.onload = function () { paint(img); };
+  img.onerror = function () { paint(null); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+};
+
+/* Pick your team: a 1080×1350 picture of a picked team, to save or share */
+window.insTeamImage = function (o) {
+  var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  function rr(px, py, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(px, py, w, h, r); else x.rect(px, py, w, h); }
+  function ink(hex) { var m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#FFFFFF'; var n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6 ? '#0A1A2F' : '#FFFFFF'; }
+  function paint(logo) {
+    x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W, 130, 0, W, 130, 780); g.addColorStop(0, 'rgba(18,128,74,.31)'); g.addColorStop(1, 'rgba(18,128,74,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, 1000, 0, 1240); g.addColorStop(0, 'rgba(12,54,54,0)'); g.addColorStop(1, '#0C3636'); x.fillStyle = g; x.fillRect(0, 1000, W, H - 1000);
+    [['#F5B800', 783, 385], ['#12804A', 839, 302], ['#F5B800', 895, 219]].forEach(function (s) { x.fillStyle = s[0]; x.globalAlpha = .92; x.beginPath(); x.moveTo(s[1], 0); x.lineTo(s[1] + 37, 0); x.lineTo(W, s[2]); x.lineTo(W, s[2] + 55); x.closePath(); x.fill(); });
+    x.globalAlpha = 1;
+    if (logo) x.drawImage(logo, 88, 53, 106, 125);
+    x.font = '800 58px ' + F; x.fillStyle = '#F4F6F8'; x.fillText(o.brand[0], 224, 125); var w = x.measureText(o.brand[0]).width;
+    x.fillStyle = '#F5B800'; x.fillText(o.brand[1], 224 + w, 125); w += x.measureText(o.brand[1]).width;
+    x.fillStyle = '#12804A'; rr(224 + w + 14, 89, 64, 44, 10); x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 30px ' + F; x.fillText('.au', 224 + w + 26, 121);
+    x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText(o.tag, 226, 163);
+    x.fillStyle = '#F5B800'; x.font = '800 30px ' + F; x.fillText(o.kicker, 88, 262);
+    x.fillStyle = '#F4F6F8'; x.font = 'italic 900 76px ' + F; x.fillText(String(o.title).toUpperCase(), 84, 338);
+    var y = 392, rh = o.rows.length > 10 ? 72 : 82;
+    o.rows.forEach(function (r) {
+      if (r.head) { x.fillStyle = '#F5B800'; x.font = '800 24px ' + F; x.fillText(r.head.toUpperCase(), 88, y + 30); y += 46; return; }
+      x.fillStyle = r.color || '#12804A'; x.beginPath(); x.arc(114, y + rh / 2 - 4, 26, 0, Math.PI * 2); x.fill();
+      x.fillStyle = ink(r.color || '#12804A'); x.font = '800 24px ' + F; x.textAlign = 'center'; x.fillText(String(r.no), 114, y + rh / 2 + 4); x.textAlign = 'left';
+      x.fillStyle = '#F4F6F8'; x.font = '800 32px ' + F; x.fillText(r.name, 160, y + rh / 2 - 6);
+      x.fillStyle = '#A9B8CC'; x.font = '600 21px ' + F; x.fillText(r.sub, 160, y + rh / 2 + 22);
+      y += rh;
+    });
+    x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, 1250); x.lineTo(992, 1250); x.stroke();
+    x.fillStyle = '#A9B8CC'; x.font = '600 28px ' + F; x.fillText(o.cta, 88, 1300);
+    x.fillStyle = '#F5B800'; x.font = '800 28px ' + F; x.textAlign = 'right'; x.fillText(o.handle, 992, 1300); x.textAlign = 'left';
+    cv.toBlob(function (b) {
+      if (!b) { o.note.textContent = 'Could not make the image here.'; return; }
+      var file = new File([b], o.file, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var plain = function () {
+        var ln = document.createElement('a'); ln.href = URL.createObjectURL(b); ln.download = o.file; document.body.append(ln); ln.click(); ln.remove();
+        setTimeout(function () { URL.revokeObjectURL(ln.href); }, 4000);
+        o.note.textContent = 'Saved ' + o.file + '.';
+      };
+      if (typeof claude !== 'undefined' && claude.use) claude.use('downloads').then(function (dl) {
+        if (!dl) { plain(); return; }
+        return dl.save({ filename: o.file, data: b }).then(function () { o.note.textContent = 'Saved ' + o.file + '.'; }, function (e) { o.note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Could not save here.'; });
+      }).catch(plain);
+      else plain();
+    }, 'image/png');
+  }
+  var svg = o.mark && o.mark.cloneNode(true);
+  if (!svg) { paint(null); return; }
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', '132'); svg.setAttribute('height', '156');
+  var img = new Image();
+  img.onload = function () { paint(img); };
+  img.onerror = function () { paint(null); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+};
+
+
 </script>
 <script>// Language selector: Google Translate, loaded only once a visitor picks a language.
 (function () {

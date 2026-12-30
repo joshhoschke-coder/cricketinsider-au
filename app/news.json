@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:13:20Z",
+ "updated": "2026-12-30T21:13:14Z",
  "stories": [
   {
    "id": "e42",
@@ -14,6 +14,31 @@
    ],
    "summary": "Matt Gilkes' near-century set up a big Thunder total in Perth before their bowlers dismantled the Scorchers' chase for a lopsided win.",
    "league": "BBL"
+  },
+  {
+   "id": "c154",
+   "headline": "Gilkes' 99 problems leave Scorchers Thunder struck",
+   "url": "https://www.cricket.com.au/news/4629246/match-report-perth-scorchers-v-sydney-thunder-bbl16-stats-highlights-latest-news-warner-marsh-sams-green-morris-connolly",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers",
+    "Thunder"
+   ],
+   "summary": "Matthew Gilkes made 99 off 60 balls as the Thunder posted 7-195 and then rolled Perth for 112 to win by 83 runs at Perth Stadium. It was the Scorchers' second straight home loss, with the two sides meeting again in Sydney on Saturday.",
+   "league": "BBL"
+  },
+  {
+   "id": "c153",
+   "headline": "'Ten more years': Cummins keen for 'unsure' Smith to play on",
+   "url": "https://www.cricket.com.au/news/4629412/smith-unsure-if-wednesdays-84-was-his-mcg-goodbye",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "After Steve Smith's 84 from 199 balls on the final day at the MCG, the veteran said he wasn't sure whether he would play there again. Captain Pat Cummins said he would like Smith to keep going for another decade.",
+   "league": "Test"
   },
   {
    "id": "c152",
@@ -710,30 +735,6 @@
     "Renegades"
    ],
    "summary": "Jake Fraser-McGurk has revealed he was battling illness and leaning on cold and flu tablets, honey tea and energy drinks before his record 32-ball BBL century at the SCG. The Renegades opener said it isn't a routine he plans to repeat, but he was relieved to end his T20 hundred drought with 136 off 50 balls.",
-   "league": "BBL"
-  },
-  {
-   "id": "c122",
-   "headline": "'I'll never forget': Kiwi star reflects on famous Adelaide win",
-   "url": "https://www.cricket.com.au/news/4627878/rachin-ravindra-test-victory-second-third-mcg-boxing-day-australia-tom-latham-100-matches-new-zealand",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "New Zealand's Rachin Ravindra looks back on the late day-five wicket, taken as a part-time bowler, that sealed the Black Caps' Test win in Adelaide, as the tourists turn to the Boxing Day Test at the MCG.",
-   "league": "Test"
-  },
-  {
-   "id": "c123",
-   "headline": "'100 per cent ready': Ex-Test opener backs Morris for Baggy Green",
-   "url": "https://www.cricket.com.au/news/4627869/zak-crawley-lance-morris-glowing-endorsement-perth-scorchers-bbl-16-australia-test-baggy-green-big-bash-league",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers"
-   ],
-   "summary": "With Mitchell Starc out of the Boxing Day Test and Pat Cummins and Josh Hazlewood racing the clock, a former Test opener says Scorchers express Lance Morris is ready for a Baggy Green. Australia's other available quicks lack his raw pace.",
    "league": "BBL"
   },
   {

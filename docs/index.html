@@ -846,6 +846,50 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 <style>.sg-in-news{display:flex;flex-direction:column;gap:24px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}</style>
 
 
+<section class="page" id="more" hidden aria-labelledby="nav-more">
+ <div class="ptitle"><span class="kick">More</span><h2>More from CricketInsider.au</h2><p>Player tools and games for the Big Bash.</p></div>
+ <div class="mgrid">
+  <a class="mlink" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/></svg><span class="ml-txt"><b>Compare players</b><span>Any two Big Bash players side by side, this season or last.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Eight guesses to get him.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#pickxi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"/><circle cx="12" cy="12" r="2.5"/></svg><span class="ml-txt"><b>Pick your XI</b><span>Choose an XI from any club's BBL squad, or a dream team from every club, and save it as an image.</span></span><i aria-hidden="true">›</i></a>
+ </div>
+</section>
+<section class="page" id="compare" hidden aria-labelledby="nav-more">
+ <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
+ <div class="ptitle"><span class="kick">More</span><h2>Compare players</h2><p>Pick any two Big Bash players to see their numbers side by side, this season or last.</p></div>
+ <section class="panel" id="cmp">
+  <div class="cmp-seas" role="group" aria-label="Season"><button type="button" data-cs="16" aria-pressed="true">BBL|16 so far</button><button type="button" data-cs="15" aria-pressed="false">BBL|15</button></div>
+  <div class="cmp-pick">
+   <label class="cmp-field is-a"><span>Player 1</span><input type="search" id="cmp-a" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
+   <button type="button" class="cmp-swap" id="cmp-swap" aria-label="Swap players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
+   <label class="cmp-field is-b"><span>Player 2</span><input type="search" id="cmp-b" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
+   <datalist id="cmp-names"></datalist>
+  </div>
+  <div class="cmp-out" id="cmp-out" aria-live="polite"></div>
+ </section>
+</section>
+<section class="page" id="guess" hidden aria-labelledby="nav-more">
+ <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
+ <div class="ptitle"><span class="kick">More</span><h2>Guess the player</h2><p>One mystery Big Bash player a day. Type a name to guess: each guess shows how close you are on club, role, country, batting, bowling, age and BBL|15 numbers. Eight guesses.</p></div>
+ <section class="panel" id="gp">
+  <div class="gp-top"><span id="gp-mode"></span><span id="gp-count"></span></div>
+  <form class="gp-form" id="gp-form" autocomplete="off"><label class="sr" for="gp-in">Your guess</label><input type="search" id="gp-in" list="gp-names" placeholder="Type a player's name" spellcheck="false"><button type="submit" id="gp-go">Guess</button><datalist id="gp-names"></datalist></form>
+  <p class="gp-msg" id="gp-msg" aria-live="polite"></p>
+  <div class="gp-list" id="gp-list"></div>
+  <div class="gp-end" id="gp-end" hidden></div>
+  <p class="abbr"><b>Green</b> a match · <b>Gold</b> close (age within 2, runs within 75, wickets within 3) · <b>↑ ↓</b> the mystery player's number is higher or lower. Stats are BBL|15 (2025–26). A new player every day at midnight, Sydney time.</p>
+ </section>
+</section>
+<section class="page" id="pickxi" hidden aria-labelledby="nav-more">
+ <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
+ <div class="ptitle"><span class="kick">More</span><h2>Pick your XI</h2><p>Choose a club to pick an XI from its BBL squad, or pick a dream team from every club. Your team stays on this device, and you can save it as an image to share.</p></div>
+ <section class="panel" id="xi">
+  <div class="xi-bar"><label class="xi-club"><span>Club</span><select class="sel" id="xi-club" aria-label="Club"></select></label><button type="button" class="gp-btn ghost" id="xi-fill">Fill empty spots</button><button type="button" class="gp-btn ghost" id="xi-clear">Clear</button><button type="button" class="gp-btn" id="xi-save">Save as image</button></div>
+  <p class="xi-msg" id="xi-msg" aria-live="polite"></p>
+  <div class="xi-field" id="xi-field"></div>
+  <p class="abbr"><b>BAT</b> batter · <b>WK</b> wicketkeeper · <b>AR</b> all-rounder · <b>BWL</b> bowler. "Fill empty spots" picks the squad's best BBL|15 performers for each role. Squads as listed on the Clubs page.</p>
+ </section>
+</section>
 <p class="fb-link"><button type="button" id="fb-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Spotted a mistake or got feedback? Let me know</button></p>
 <dialog class="pp fbk" id="feedback" aria-labelledby="fb-h"><div class="pp-box">
  <div class="pp-head"><div><h2 id="fb-h">Spotted a mistake or got feedback?</h2></div><button type="button" class="pp-x" id="fb-x" aria-label="Close">×</button></div>
@@ -903,50 +947,6 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 }
 </script>
 
-<section class="page" id="more" hidden aria-labelledby="nav-more">
- <div class="ptitle"><span class="kick">More</span><h2>More from CricketInsider.au</h2><p>Player tools and games for the Big Bash.</p></div>
- <div class="mgrid">
-  <a class="mlink" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/></svg><span class="ml-txt"><b>Compare players</b><span>Any two Big Bash players side by side, this season or last.</span></span><i aria-hidden="true">›</i></a>
-  <a class="mlink" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Eight guesses to get him.</span></span><i aria-hidden="true">›</i></a>
-  <a class="mlink" href="#pickxi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"/><circle cx="12" cy="12" r="2.5"/></svg><span class="ml-txt"><b>Pick your XI</b><span>Choose an XI from any club's BBL squad, or a dream team from every club, and save it as an image.</span></span><i aria-hidden="true">›</i></a>
- </div>
-</section>
-<section class="page" id="compare" hidden aria-labelledby="nav-more">
- <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
- <div class="ptitle"><span class="kick">More</span><h2>Compare players</h2><p>Pick any two Big Bash players to see their numbers side by side, this season or last.</p></div>
- <section class="panel" id="cmp">
-  <div class="cmp-seas" role="group" aria-label="Season"><button type="button" data-cs="16" aria-pressed="true">BBL|16 so far</button><button type="button" data-cs="15" aria-pressed="false">BBL|15</button></div>
-  <div class="cmp-pick">
-   <label class="cmp-field is-a"><span>Player 1</span><input type="search" id="cmp-a" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
-   <button type="button" class="cmp-swap" id="cmp-swap" aria-label="Swap players"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
-   <label class="cmp-field is-b"><span>Player 2</span><input type="search" id="cmp-b" list="cmp-names" placeholder="Start typing a name" autocomplete="off" spellcheck="false"></label>
-   <datalist id="cmp-names"></datalist>
-  </div>
-  <div class="cmp-out" id="cmp-out" aria-live="polite"></div>
- </section>
-</section>
-<section class="page" id="guess" hidden aria-labelledby="nav-more">
- <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
- <div class="ptitle"><span class="kick">More</span><h2>Guess the player</h2><p>One mystery Big Bash player a day. Type a name to guess: each guess shows how close you are on club, role, country, batting, bowling, age and BBL|15 numbers. Eight guesses.</p></div>
- <section class="panel" id="gp">
-  <div class="gp-top"><span id="gp-mode"></span><span id="gp-count"></span></div>
-  <form class="gp-form" id="gp-form" autocomplete="off"><label class="sr" for="gp-in">Your guess</label><input type="search" id="gp-in" list="gp-names" placeholder="Type a player's name" spellcheck="false"><button type="submit" id="gp-go">Guess</button><datalist id="gp-names"></datalist></form>
-  <p class="gp-msg" id="gp-msg" aria-live="polite"></p>
-  <div class="gp-list" id="gp-list"></div>
-  <div class="gp-end" id="gp-end" hidden></div>
-  <p class="abbr"><b>Green</b> a match · <b>Gold</b> close (age within 2, runs within 75, wickets within 3) · <b>↑ ↓</b> the mystery player's number is higher or lower. Stats are BBL|15 (2025–26). A new player every day at midnight, Sydney time.</p>
- </section>
-</section>
-<section class="page" id="pickxi" hidden aria-labelledby="nav-more">
- <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
- <div class="ptitle"><span class="kick">More</span><h2>Pick your XI</h2><p>Choose a club to pick an XI from its BBL squad, or pick a dream team from every club. Your team stays on this device, and you can save it as an image to share.</p></div>
- <section class="panel" id="xi">
-  <div class="xi-bar"><label class="xi-club"><span>Club</span><select class="sel" id="xi-club" aria-label="Club"></select></label><button type="button" class="gp-btn ghost" id="xi-fill">Fill empty spots</button><button type="button" class="gp-btn ghost" id="xi-clear">Clear</button><button type="button" class="gp-btn" id="xi-save">Save as image</button></div>
-  <p class="xi-msg" id="xi-msg" aria-live="polite"></p>
-  <div class="xi-field" id="xi-field"></div>
-  <p class="abbr"><b>BAT</b> batter · <b>WK</b> wicketkeeper · <b>AR</b> all-rounder · <b>BWL</b> bowler. "Fill empty spots" picks the squad's best BBL|15 performers for each role. Squads as listed on the Clubs page.</p>
- </section>
-</section>
 </main>
 
 <style>

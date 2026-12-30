@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-30T01:18:58Z",
+ "updated": "2026-12-30T03:14:14Z",
  "stories": [
+  {
+   "id": "e39",
+   "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Smith gets Smith as New Zealand chip away, Australia edge lead to 177",
+   "url": "https://www.cricinfo.com/ci/content/story/1568814.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Nathan Smith claimed the key wicket of Steve Smith as New Zealand kept picking off Australia's batters on the last day at the MCG, with Pat Cummins and Todd Murphy stretching the lead to 177.",
+   "league": "Test"
+  },
+  {
+   "id": "e40",
+   "headline": "Aus vs NZ - New Zealand cricket fans take over Australian cricket summer as party spreads to MCG",
+   "url": "https://www.cricinfo.com/story/aus-vs-nz-new-zealand-cricket-fans-take-over-australian-cricket-summer-as-party-spreads-to-mcg-1568784",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Travelling Black Caps supporters have been a loud presence all summer, and their celebrations carried into the MCG as New Zealand pushed for a rare series win in Australia.",
+   "league": "Test"
+  },
   {
    "id": "e38",
    "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Weatherald falls but positive morning lifts Australia's spirits",
@@ -714,30 +736,6 @@
    ],
    "summary": "The Renegades host the winless Hurricanes at Junction Oval on Christmas Eve, with Mustafizur Rahman set for his BBL debut and Chris Lynn sidelined by a shoulder injury. Hobart are unchanged as they chase their first win of the season.",
    "league": "BBL"
-  },
-  {
-   "id": "c112",
-   "headline": "'Catch Vid while you can': Bryant on young Heat quick",
-   "url": "https://www.cricket.com.au/news/4627263/callum-vidler-hugh-weibgen-max-bryant-queensland-brisbane-heat-bbl-big-bash-league-16-australia",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [
-    "Heat"
-   ],
-   "summary": "Callum Vidler has finally made his Big Bash debut for the Heat after a back injury cost him much of 2025. Teammate Max Bryant reckons fans should enjoy watching the young quick now, as national selection may not be far away.",
-   "league": "BBL"
-  },
-  {
-   "id": "e18",
-   "headline": "Aus v NZ 3rd Test 2026-27 - 'Trying to replicate 2024' - MCG curator hopes for five-day thriller after two-day disaster",
-   "url": "https://cricinfo.com/ci/content/story/1567979.html",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "The MCG's curator says he is aiming for a pitch like the one used in 2024 so the Boxing Day Test against New Zealand runs deep, after a previous Test at the ground ended inside two days.",
-   "league": "Test"
   },
   {
    "id": "c85",

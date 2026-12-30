@@ -2636,7 +2636,7 @@ details > summary { -webkit-tap-highlight-color: transparent; }
 .xi-pos{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .xi-slot .sel{flex:none;width:100%;font-size:14px;min-height:40px}
 .xi-club-tag{font-size:12px;font-weight:700;color:var(--muted)}
-@media(max-width:640px){.xi-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.xi-field{padding:10px}}
+@media(max-width:640px){.xi-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.xi-line>.xi-slot:last-child:nth-child(odd){grid-column:1/-1}.xi-field{padding:10px}}
 </style>
 <script>
 /* Share to story: a 1080×1920 picture of a finished daily game. Coloured squares and arrows only, so it never gives away the answer. */
@@ -2727,7 +2727,7 @@ window.insTeamImage = function (o) {
     x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText(o.tag, 226, 163);
     x.fillStyle = '#F5B800'; x.font = '800 30px ' + F; x.fillText(o.kicker, 88, 262);
     x.fillStyle = '#F4F6F8'; x.font = 'italic 900 76px ' + F; x.fillText(String(o.title).toUpperCase(), 84, 338);
-    var y = 392, rh = o.rows.length > 10 ? 72 : 82;
+    var y = 392, heads = o.rows.filter(function (r) { return r.head; }).length, rh = Math.min(110, Math.floor((808 - heads * 46) / Math.max(1, o.rows.length - heads)));
     o.rows.forEach(function (r) {
       if (r.head) { x.fillStyle = '#F5B800'; x.font = '800 24px ' + F; x.fillText(r.head.toUpperCase(), 88, y + 30); y += 46; return; }
       x.fillStyle = r.color || '#12804A'; x.beginPath(); x.arc(114, y + rh / 2 - 4, 26, 0, Math.PI * 2); x.fill();

@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-30T05:12:47Z",
+ "updated": "2026-12-30T07:13:41Z",
  "stories": [
+  {
+   "id": "c150",
+   "headline": "Rain ruins final day as Aussies lose chance to win series",
+   "url": "https://www.cricket.com.au/news/4629240/match-report-australia-v-new-zealand-day-five-mcg-boxing-day-test-series-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Rain wiped out most of the last day at the MCG, leaving the third Test drawn with New Zealand 1-27 chasing 201 after Australia reached 346 behind Steve Smith's 84. The Black Caps stay 1-0 up, so Australia can only square the series in Sydney.",
+   "league": "Test"
+  },
   {
    "id": "e41",
    "headline": "Aus v NZ 3rd Test 2026-27 - Steven Smith quashes retirement rumours but unsure about MCG return",
@@ -721,17 +732,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Australia could again be forced into several changes for the Boxing Day Test, with Mitchell Starc already out and Matt Renshaw and Alex Carey racing to prove their fitness. The side has made 10 changes across its last three Tests.",
-   "league": "Test"
-  },
-  {
-   "id": "c114",
-   "headline": "Murphy tempering Boxing Day dreams after Ashes false start",
-   "url": "https://www.cricket.com.au/news/4627548/todd-murphy-spin-boxing-day-test-recall-mitchell-swepson-australia-new-zealand-mcg-ashes",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Off-spinner Todd Murphy is keeping his hopes of a home Test debut at the MCG in check after a green pitch cost him a spot last summer. With Nathan Lyon out, selectors are weighing his off-spin against Mitchell Swepson's leg-spin to target New Zealand's left-handers.",
    "league": "Test"
   },
   {

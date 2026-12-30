@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-30T03:14:14Z",
+ "updated": "2026-12-30T05:12:47Z",
  "stories": [
+  {
+   "id": "e41",
+   "headline": "Aus v NZ 3rd Test 2026-27 - Steven Smith quashes retirement rumours but unsure about MCG return",
+   "url": "https://www.cricinfo.com/story/steven-smith-quashes-retirement-rumours-but-unsure-about-mcg-return-1568835",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-30",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Steven Smith has played down talk that he is about to retire from Test cricket, though he is not sure whether he will be back for another Test at the MCG.",
+   "league": "Test"
+  },
   {
    "id": "e39",
    "headline": "AUS vs NZ 2026/27, AUS vs NZ 3rd Test Match Report, December 26 - 30, 2026 - Smith gets Smith as New Zealand chip away, Australia edge lead to 177",
@@ -722,20 +733,6 @@
    "teams": [],
    "summary": "Off-spinner Todd Murphy is keeping his hopes of a home Test debut at the MCG in check after a green pitch cost him a spot last summer. With Nathan Lyon out, selectors are weighing his off-spin against Mitchell Swepson's leg-spin to target New Zealand's left-handers.",
    "league": "Test"
-  },
-  {
-   "id": "c115",
-   "headline": "Melbourne Renegades v Hobart Hurricanes: match preview",
-   "url": "https://www.cricket.com.au/news/4627547/melbourne-renegades-v-hobart-hurricanes-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Hurricanes"
-   ],
-   "summary": "The Renegades host the winless Hurricanes at Junction Oval on Christmas Eve, with Mustafizur Rahman set for his BBL debut and Chris Lynn sidelined by a shoulder injury. Hobart are unchanged as they chase their first win of the season.",
-   "league": "BBL"
   },
   {
    "id": "c85",

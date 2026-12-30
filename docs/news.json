@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-30T11:19:03Z",
+ "updated": "2026-12-30T13:13:20Z",
  "stories": [
+  {
+   "id": "e42",
+   "headline": "BBL 2026/27, PS vs ST 17th Match Match Report, December 30, 2026 - GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
+   "url": "https://www.cricinfo.com/ci/content/story/1568879.html",
+   "source": "ESPNcricinfo",
+   "date": "2026-12-31",
+   "date_exact": "no",
+   "teams": [
+    "Thunder",
+    "Scorchers"
+   ],
+   "summary": "Matt Gilkes' near-century set up a big Thunder total in Perth before their bowlers dismantled the Scorchers' chase for a lopsided win.",
+   "league": "BBL"
+  },
   {
    "id": "c152",
    "headline": "Adelaide Strikers v Melbourne Stars: match preview",
@@ -720,20 +734,6 @@
     "Scorchers"
    ],
    "summary": "With Mitchell Starc out of the Boxing Day Test and Pat Cummins and Josh Hazlewood racing the clock, a former Test opener says Scorchers express Lance Morris is ready for a Baggy Green. Australia's other available quicks lack his raw pace.",
-   "league": "BBL"
-  },
-  {
-   "id": "e19",
-   "headline": "Liam Scott too good as Strikers steamroll Thunder",
-   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/adelaide-strikers-vs-sydney-thunder-10th-match-1545507/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-23",
-   "date_exact": "yes",
-   "teams": [
-    "Strikers",
-    "Thunder"
-   ],
-   "summary": "Liam Scott starred with ball and bat at Adelaide Oval, taking three cheap wickets to restrict the Thunder to 133/9 and then making 45 as the Strikers chased down the target with plenty to spare.",
    "league": "BBL"
   },
   {

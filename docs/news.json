@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-31T05:14:02Z",
+ "updated": "2026-12-31T07:13:16Z",
  "stories": [
+  {
+   "id": "c157",
+   "headline": "'One big push': NZ still chugging as history awaits in Sydney",
+   "url": "https://www.cricket.com.au/news/4629632/a-lot-of-gas-new-zealand-have-plenty-left-in-the-tank-for-sydney-test-australia-test-series-stats-highlights-latest-news-predicted-xi-tom-latham",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Tom Latham insists his New Zealand side still has the energy to clinch a rare series win in Australia at the SCG, after rain on day five in Melbourne robbed them of a chance to seal the Trans-Tasman Trophy.",
+   "league": "Test"
+  },
   {
    "id": "e42",
    "headline": "BBL 2026/27, PS vs ST 17th Match Match Report, December 30, 2026 - GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
@@ -723,19 +734,6 @@
    "teams": [],
    "summary": "Matt Renshaw has been ruled out of the third Test with his hamstring injury, opening the door for Jake Weatherald or Sam Konstas to partner Travis Head at the MCG. Alex Carey trained well as Australia prepare to try to level the series.",
    "league": "Test"
-  },
-  {
-   "id": "s5",
-   "headline": "BBL 2026: Jake Fraser-McGurk addresses critics after record century",
-   "url": "https://www.codesports.com.au/sport/monkey-off-the-back-jake-frasermcgurk-silences-critics-with-historic-bbl-century/news-story/9aa854b1cb4d09560e0f4649840954f6",
-   "source": "CODE Sports",
-   "date": "2026-12-24",
-   "date_exact": "no",
-   "teams": [
-    "Renegades"
-   ],
-   "summary": "Renegades opener Jake Fraser-McGurk responded to those who had doubted him after his record-breaking BBL century against the Sixers at the SCG.",
-   "league": "BBL"
   },
   {
    "id": "c85",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:13:42Z",
+ "updated": "2026-12-31T05:14:02Z",
  "stories": [
   {
    "id": "e42",
@@ -14,6 +14,17 @@
    ],
    "summary": "Matt Gilkes' near-century set up a big Thunder total in Perth before their bowlers dismantled the Scorchers' chase for a lopsided win.",
    "league": "BBL"
+  },
+  {
+   "id": "c156",
+   "headline": "Kiwi belief grows as Black Caps ride the tide into Sydney",
+   "url": "https://www.cricket.com.au/news/4629429/australia-new-zealand-series-set-for-sydney-showdown-pat-cummins-tom-latham-fourth-test-decider-scg-fan-support-beige-brigade",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia fought back from a poor first innings at the MCG but the washed-out final day means they must now avoid defeat in Sydney to save the series. New Zealand's players celebrated with their travelling fans in the rain, with captain Tom Latham crediting the support.",
+   "league": "Test"
   },
   {
    "id": "c154",
@@ -725,17 +736,6 @@
    ],
    "summary": "Renegades opener Jake Fraser-McGurk responded to those who had doubted him after his record-breaking BBL century against the Sixers at the SCG.",
    "league": "BBL"
-  },
-  {
-   "id": "s6",
-   "headline": "Stand-in skipper Steve Smith refuses to break his silence on sandpaper saga after Test defeat",
-   "url": "https://www.codesports.com.au/sport/standin-skipper-steve-smith-refuses-to-break-his-silence-on-sandpaper-saga-after-test-defeat/news-story/663c3bb603b6b217f094e42d66571bf0",
-   "source": "CODE Sports",
-   "date": "2026-12-24",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "Acting captain Steve Smith declined to discuss the sandpaper affair when he faced the media after Australia's second Test loss to New Zealand in Adelaide.",
-   "league": "Test"
   },
   {
    "id": "c85",

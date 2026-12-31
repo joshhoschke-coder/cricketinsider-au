@@ -106,8 +106,8 @@ body { top: 0 !important; }
 @media(max-width:600px){.app{padding:12px 12px 0;gap:16px}.mark{width:40px;height:48px}.bar{gap:10px}.bar h1{font-size:22px}.tag{font-size:10px;letter-spacing:.12em}.upd{margin-left:0;width:100%;text-align:left}}
 </style>
 <header class="bar">
- <div class="mark" aria-hidden="true"><svg viewBox="0 0 132 156"><path d="M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z" fill="#12804A" stroke="#F5B800" stroke-width="7"/><rect x="40" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="61" y="56" width="10" height="62" rx="2" fill="#F5B800"/><rect x="82" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="38" y="48" width="56" height="6" rx="3" fill="#FFFFFF"/><circle cx="66" cy="30" r="11" fill="#F5B800"/></svg></div>
- <div><h1>Cricket<span>Insider</span><span class="pill">.au</span></h1><div class="tag">BBL · <span>Tests · Sheffield Shield</span></div></div>
+ <a class="mark" href="#start" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 132 156"><path d="M66 4 L124 22 V78 C124 114 98 138 66 152 C34 138 8 114 8 78 V22 Z" fill="#12804A" stroke="#F5B800" stroke-width="7"/><rect x="40" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="61" y="56" width="10" height="62" rx="2" fill="#F5B800"/><rect x="82" y="56" width="10" height="62" rx="2" fill="#FFFFFF"/><rect x="38" y="48" width="56" height="6" rx="3" fill="#FFFFFF"/><circle cx="66" cy="30" r="11" fill="#F5B800"/></svg></a>
+ <a class="brand" href="#start" title="Go to Home"><h1>Cricket<span>Insider</span><span class="pill">.au</span></h1><div class="tag">BBL · <span>Tests · Sheffield Shield</span></div></a>
  <button type="button" class="rst" id="reset-btn" title="Clear saved choices and go back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
 <div class="site-soc"><a class="site-soc-ico" href="https://www.instagram.com/cricketinsider.au/" target="_blank" rel="noopener" aria-label="@cricketinsider.au on Instagram" title="Instagram @cricketinsider.au"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a></div><div class="site-lang notranslate" translate="no"><label for="site-lang-select" class="site-lang-lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"></path></svg><span class="site-lang-sr">Language</span><span class="site-lang-code" aria-hidden="true">EN</span></label><select id="site-lang-select" class="site-lang-select" aria-label="Translate this page">
 <option value="en">English</option>
@@ -131,6 +131,7 @@ body { top: 0 !important; }
 
 <style>
 .page{display:flex;flex-direction:column;gap:24px}.page[hidden]{display:none}
+a.mark{display:block;cursor:pointer}a.brand{display:block;color:inherit;text-decoration:none;border-radius:10px;cursor:pointer}a.brand:hover h1,a.mark:hover+a.brand h1{opacity:.88}a.brand:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .ptitle{display:flex;flex-direction:column;gap:4px}
 .ptitle h2{font-size:clamp(24px,5vw,32px);font-weight:900;font-style:italic;text-transform:uppercase;margin:0}.ptitle h2::before{display:none}
 .ptitle p{margin:0;color:var(--muted);max-width:62ch}
@@ -1858,6 +1859,9 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const fb=document.getElementById("more-fb");if(fb)fb.addEventListener("click",()=>{const o=document.getElementById("fb-open");if(o)o.click()});
  setTimeout(()=>{window.hmGames();if(window.cpHome)window.cpHome()},0);
 }
+
+/* Header logo: back to Home (scrolls to the top when already there) */
+document.querySelectorAll("header.bar a.mark, header.bar a.brand").forEach(a=>a.addEventListener("click",e=>{if(location.hash==="#start"||location.hash===""){e.preventDefault();try{scrollTo({top:0,behavior:"smooth"})}catch(err){scrollTo(0,0)}}}));
 
 /* Clubs page: Sheffield Shield state section */
 {const grid=document.getElementById("sh-grid"),ORD=Object.keys(SST).sort((a,b)=>sName(a).localeCompare(sName(b)));

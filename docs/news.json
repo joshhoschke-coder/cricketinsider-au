@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-31T07:13:16Z",
+ "updated": "2026-12-31T09:13:38Z",
  "stories": [
+  {
+   "id": "c158",
+   "headline": "Renshaw, Starc 'touch and go' ahead of SCG Test finale",
+   "url": "https://www.cricket.com.au/news/4629653/andrew-mcdonald-talks-matthew-renshaw-fitness-mitchell-starc-hamstring-fourth-test-new-zealand-sydney-scg-india-tour-squad-announcement",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Hamstring concerns hang over Mitchell Starc and Matt Renshaw for the series-deciding fourth Test in Sydney. Andrew McDonald says it is too close to call whether either will be fit after both missed the drawn MCG Test.",
+   "league": "Test"
+  },
+  {
+   "id": "c159",
+   "headline": "McDonald wants Smith, Lyon for India tour",
+   "url": "https://www.cricket.com.au/news/4629578/andrew-mcdonald-wants-steve-smith-nathan-lyon-for-india-tour-australia-v-new-zealand-test-series-predicted-xi-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Australia's coach hopes Steve Smith puts off any Sydney farewell to anchor the batting in India, and says Nathan Lyon is in line for a recall. The touring squad is due soon, with a Bengaluru camp from January 9 ahead of the first Test in Nagpur on January 21.",
+   "league": "Test"
+  },
   {
    "id": "c157",
    "headline": "'One big push': NZ still chugging as history awaits in Sydney",
@@ -712,28 +734,6 @@
    ],
    "summary": "Matt Hennig's 3-23 and a rapid 35 off 11 balls from Jake Fraser-McGurk carried the Renegades to a six-wicket win over the still-winless Hurricanes at Junction Oval on Christmas Eve. Shai Hope's 74 lifted Hobart to 8-153, and the Renegades chased a rain-revised 131 with nine balls to spare.",
    "league": "BBL"
-  },
-  {
-   "id": "c120",
-   "headline": "Clayton swaps Christmas leftovers for Boxing Day stage",
-   "url": "https://www.cricket.com.au/news/4627827/jack-clayton-boxing-day-test-australia-new-zealand-mcg-ashes",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "Jack Clayton, who made a century on Test debut and has settled in at No.3, says he can't wait for his first Boxing Day Test at the MCG. Australia need a win in Melbourne to draw level in the series against New Zealand.",
-   "league": "Test"
-  },
-  {
-   "id": "c121",
-   "headline": "Weatherald, Konstas in Boxing Day mix after Renshaw ruled out",
-   "url": "https://www.cricket.com.au/news/4627820/matt-renshaw-alex-carey-australia-selection-fitness-cummins-hazlewood-murphy-australia-new-zealand-mcg-ashes",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "Matt Renshaw has been ruled out of the third Test with his hamstring injury, opening the door for Jake Weatherald or Sam Konstas to partner Travis Head at the MCG. Alex Carey trained well as Australia prepare to try to level the series.",
-   "league": "Test"
   },
   {
    "id": "c85",

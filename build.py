@@ -78,6 +78,9 @@ def main():
     for n in os.listdir(APP):
         if n.endswith('.json'):
             shutil.copy(os.path.join(APP, n), os.path.join(OUT, n))
+    # images for the Instagram posts gallery on the More page
+    if os.path.isdir(os.path.join(ROOT, 'ig')):
+        shutil.copytree(os.path.join(ROOT, 'ig'), os.path.join(OUT, 'ig'))
     # visitor counts: Cloudflare Web Analytics
     tag = open(os.path.join(ROOT, 'shell', 'analytics.html'), encoding='utf-8').read().strip()
     k = page.rfind('</body>')

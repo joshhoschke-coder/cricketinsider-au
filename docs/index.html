@@ -3060,3 +3060,187 @@ window.insTeamImage = function (o) {
 </html>
 
 
+<script>
+/* Instagram posts gallery for the Insider.au sites.
+   insIG(el, { posts, url, handle }) draws every saved post, newest first,
+   with its slides, the date it was made, its caption and a copy button. */
+(function () {
+  if (window.insIG) return;
+  var CSS = '\
+.igp{display:flex;flex-direction:column;gap:14px}\
+.igp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}\
+.igp-head p{margin:0;color:#A9B8CC;font-size:13.5px;line-height:1.45}\
+.igp-head a{color:#F5B800;font-weight:700;text-decoration:none}\
+.igp-filt{display:flex;flex-wrap:wrap;gap:6px}\
+.igp-filt button{font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#DCE4EE;cursor:pointer}\
+.igp-filt button[aria-pressed="true"]{background:#F5B800;border-color:#F5B800;color:#0A1A2F}\
+.igp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}\
+.igp-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#0F2238;border:1px solid rgba(255,255,255,.09)}\
+.igp-media{position:relative;aspect-ratio:4/5;background:#061222;overflow:hidden}\
+.igp-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}\
+.igp-track::-webkit-scrollbar{display:none}\
+.igp-track img,.igp-media video{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;display:block;background:#061222}\
+.igp-nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,26,47,.78);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}\
+.igp-nav[disabled]{opacity:0;pointer-events:none}\
+.igp-prev{left:8px}.igp-next{right:8px}\
+.igp-count{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:999px;background:rgba(10,26,47,.8);color:#fff;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}\
+.igp-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}\
+.igp-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}\
+.igp-dots i.on{background:#F5B800}\
+.igp-body{display:flex;flex-direction:column;gap:7px;padding:12px 14px 14px;flex:1}\
+.igp-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#A9B8CC}\
+.igp-tag{padding:2px 8px;border-radius:6px;background:rgba(245,184,0,.14);color:#F5B800;font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase}\
+.igp-date{font-weight:600;font-variant-numeric:tabular-nums}\
+.igp-title{margin:0;font-size:16px;font-weight:800;line-height:1.25;color:#F4F6F8}\
+.igp-cap{margin:0;font-size:13.5px;line-height:1.5;color:#DCE4EE;white-space:pre-line;overflow-wrap:anywhere}\
+.igp-cap.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}\
+.igp-cap .ht{color:#F5B800}\
+.igp-acts{display:flex;gap:8px;margin-top:auto;padding-top:4px}\
+.igp-acts button{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F4F6F8;cursor:pointer}\
+.igp-acts .igp-copy{background:#F5B800;border-color:#F5B800;color:#0A1A2F}\
+.igp-more{align-self:center;font:inherit;font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#0F2238;color:#F4F6F8;cursor:pointer}\
+@media(max-width:600px){.igp-grid{grid-template-columns:1fr}}';
+
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var KIND = { post: 'Post', carousel: 'Carousel', story: 'Story', reel: 'Reel' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtDate(at) {
+    var p = at.split(/[- :]/).map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return DAYS[d.getUTCDay()] + ' ' + p[2] + ' ' + MONTHS[p[1] - 1] + ' ' + p[0];
+  }
+  function capHTML(c) {
+    return esc(c).replace(/(^|\s)(#[A-Za-z0-9_]+)/g, '$1<span class="ht">$2</span>');
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); }
+      ta.remove();
+    });
+  }
+
+  function card(p, url) {
+    var el = document.createElement('article');
+    el.className = 'igp-card';
+    var n = p.slides ? p.slides.length : 1;
+    var tag = KIND[p.kind] + (p.kind === 'carousel' ? ' · ' + n : '');
+    var media;
+    if (p.video) {
+      media = '<video controls playsinline preload="none" poster="' + esc(url(p.poster)) + '" src="' + esc(url(p.video)) + '" aria-label="' + esc(p.title) + '"></video>';
+    } else {
+      media = '<div class="igp-track">' + p.slides.map(function (s, i) {
+        return '<img loading="lazy" decoding="async" src="' + esc(url(s)) + '" alt="' + esc(p.title + (n > 1 ? ', slide ' + (i + 1) + ' of ' + n : '')) + '">';
+      }).join('') + '</div>';
+      if (n > 1) {
+        media += '<button type="button" class="igp-nav igp-prev" aria-label="Previous slide" disabled>‹</button>' +
+          '<button type="button" class="igp-nav igp-next" aria-label="Next slide">›</button>' +
+          '<span class="igp-count">1/' + n + '</span>' +
+          '<span class="igp-dots" aria-hidden="true">' + p.slides.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span>';
+      }
+    }
+    el.innerHTML = '<div class="igp-media">' + media + '</div>' +
+      '<div class="igp-body">' +
+      '<div class="igp-meta"><span class="igp-tag">' + tag + '</span><span class="igp-date">Made ' + fmtDate(p.at) + '</span></div>' +
+      '<h4 class="igp-title">' + esc(p.title) + '</h4>' +
+      '<p class="igp-cap clamp">' + capHTML(p.caption) + '</p>' +
+      '<div class="igp-acts"><button type="button" class="igp-copy">Copy caption</button><button type="button" class="igp-full" hidden>Show all</button></div>' +
+      '</div>';
+
+    var track = el.querySelector('.igp-track');
+    if (track && n > 1) {
+      var prev = el.querySelector('.igp-prev'), next = el.querySelector('.igp-next');
+      var count = el.querySelector('.igp-count'), dots = el.querySelectorAll('.igp-dots i');
+      var cur = 0;
+      var go = function (i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); };
+      prev.addEventListener('click', function () { go(Math.max(0, cur - 1)); });
+      next.addEventListener('click', function () { go(Math.min(n - 1, cur + 1)); });
+      track.addEventListener('scroll', function () {
+        var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (i === cur) return;
+        cur = i;
+        count.textContent = (i + 1) + '/' + n;
+        prev.disabled = i === 0; next.disabled = i === n - 1;
+        for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
+      }, { passive: true });
+    }
+    var cap = el.querySelector('.igp-cap'), full = el.querySelector('.igp-full');
+    // long captions start folded to four lines, with a button to open them
+    if (p.caption.length > 150 || p.caption.split('\n').length > 4) full.hidden = false;
+    else cap.classList.remove('clamp');
+    full.addEventListener('click', function () {
+      var open = cap.classList.toggle('clamp');
+      full.textContent = open ? 'Show all' : 'Show less';
+    });
+    var cp = el.querySelector('.igp-copy');
+    cp.addEventListener('click', function () {
+      copyText(p.caption).then(function () { cp.textContent = 'Copied ✓'; }, function () { cp.textContent = 'Copy failed'; });
+      setTimeout(function () { cp.textContent = 'Copy caption'; }, 1800);
+    });
+    return el;
+  }
+
+  window.insIG = function (el, opt) {
+    if (!el || el.dataset.igpReady) return;
+    el.dataset.igpReady = '1';
+    if (!document.getElementById('igp-css')) {
+      var st = document.createElement('style'); st.id = 'igp-css'; st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    var posts = opt.posts.slice(), url = opt.url, STEP = 9, shown = 0, filter = 'all';
+    var kinds = ['all'].concat(['post', 'carousel', 'story', 'reel'].filter(function (k) {
+      return posts.some(function (p) { return p.kind === k; });
+    }));
+    el.classList.add('igp');
+    el.innerHTML = '<div class="igp-head"><p>Every post made for <a href="https://www.instagram.com/' + esc(opt.handle) + '/" target="_blank" rel="noopener">@' + esc(opt.handle) + '</a>, newest first, with the date it was made and its caption.</p>' +
+      '<div class="igp-filt" role="group" aria-label="Show">' + kinds.map(function (k) {
+        return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === 'all') + '">' + (k === 'all' ? 'All ' + posts.length : KIND[k] + 's') + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="igp-grid"></div><button type="button" class="igp-more" hidden>Show more posts</button>';
+    var grid = el.querySelector('.igp-grid'), more = el.querySelector('.igp-more');
+    var list = function () { return posts.filter(function (p) { return filter === 'all' || p.kind === filter; }); };
+    var draw = function () {
+      var l = list(), upto = Math.min(l.length, shown + STEP);
+      for (var i = shown; i < upto; i++) grid.appendChild(card(l[i], url));
+      shown = upto;
+      more.hidden = shown >= l.length;
+      more.textContent = 'Show more posts (' + (l.length - shown) + ' more)';
+    };
+    more.addEventListener('click', draw);
+    el.querySelector('.igp-filt').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]');
+      if (!b) return;
+      filter = b.dataset.k;
+      el.querySelectorAll('.igp-filt button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      grid.innerHTML = ''; shown = 0; draw();
+    });
+    draw();
+  };
+})();
+
+/* the Instagram posts section at the bottom of the More page */
+(function () {
+  var D = {"handle":"cricketinsider.au","posts":[{"id":"stars-scorchers","title":"Stars v Scorchers","kind":"post","at":"2026-12-27 08:10","slides":["stars-scorchers-1.jpg"],"tall":false,"caption":"Stars shine in Perth ⭐ The Melbourne Stars made 179/9 and beat the Scorchers by 31 runs. Finn Allen hit 52 on debut, and Glenn Maxwell took 3-17.\n\n#BBL16 #BigBash #MelbourneStars #PerthScorchers #CricketInsider"},{"id":"t2-nz-win","title":"New Zealand win the 2nd Test","kind":"post","at":"2026-12-21 19:00","slides":["t2-nz-win-1.jpg"],"tall":false,"caption":"The Black Caps win in Adelaide 🇳🇿 Australia were bowled out for 273, and New Zealand won by 77 runs to lead the series 1-0. Matthew Fisher took 4-48 and Rachin Ravindra 3-28.\n\n#AUSvNZ #TestCricket #BlackCaps #Cricket #CricketInsider"},{"id":"t2-d5-tea","title":"2nd Test, Day 5 tea","kind":"story","at":"2026-12-21 16:30","slides":["t2-d5-tea-1.jpg"],"tall":true,"caption":"Tea, Day 5 🏏 163 needed with seven wickets in hand. Steve Smith is 49 not out and Cameron Green 22 not out, with at least 34 overs left.\n\n#AUSvNZ #TestCricket #Cricket #SteveSmith #CricketInsider"},{"id":"t2-d5-lunch","title":"2nd Test, Day 5 lunch","kind":"story","at":"2026-12-21 14:00","slides":["t2-d5-lunch-1.jpg"],"tall":true,"caption":"Lunch, Day 5 🏏 Australia are 2-102 chasing 351. Travis Head's quick 55 got the chase going, and they need 249 more with two sessions left.\n\n#AUSvNZ #TestCricket #Cricket #TravisHead #CricketInsider"},{"id":"t2-d4-stumps","title":"2nd Test, Day 4 stumps","kind":"post","at":"2026-12-20 19:20","slides":["t2-d4-stumps-1.jpg"],"tall":false,"caption":"Stumps, Day 4 🏏 351 to win. New Zealand declared at 8-329 and Australia are 0-9, needing 342 more on the final day.\n\nCan they chase it?\n\n#AUSvNZ #TestCricket #Cricket #AdelaideOval #CricketInsider"},{"id":"t2-compare","title":"First innings compared","kind":"post","at":"2026-12-19 18:30","slides":["t2-compare-1.jpg"],"tall":false,"caption":"First innings, side by side. New Zealand batted five sessions for 384, Australia four for 363. The Black Caps lead by 21.\n\nWho's in front from here?\n\n#AUSvNZ #TestCricket #Cricket #AdelaideOval #CricketInsider"},{"id":"t2-aus-1st","title":"Australia 1st innings","kind":"post","at":"2026-12-19 18:00","slides":["t2-aus-1st-1.jpg"],"tall":false,"caption":"Head's 151 💯 Australia are all out for 363, 21 behind New Zealand. Travis Head made 151 and Josh Inglis fell one short of a hundred, while Nathan Smith took 5-45.\n\n#AUSvNZ #TestCricket #Cricket #TravisHead #CricketInsider"},{"id":"t2-d2-stumps","title":"2nd Test, Day 2 stumps","kind":"post","at":"2026-12-18 19:00","slides":["t2-d2-stumps-1.jpg"],"tall":false,"caption":"Stumps, Day 2 🏏 Travis Head hits back with 65 not out as Australia reach 2-108, still 276 behind New Zealand's 384.\n\n#AUSvNZ #TestCricket #Cricket #TravisHead #CricketInsider"},{"id":"t2-nz-1st","title":"New Zealand 1st innings","kind":"post","at":"2026-12-18 16:00","slides":["t2-nz-1st-1.jpg"],"tall":false,"caption":"New Zealand post 384 after batting for five sessions. Tom Latham top-scored with 82, and Mitchell Starc and Mitch Swepson took three wickets each.\n\n#AUSvNZ #TestCricket #Cricket #BlackCaps #CricketInsider"},{"id":"t2-d2-lunch","title":"2nd Test, Day 2 lunch","kind":"story","at":"2026-12-18 14:00","slides":["t2-d2-lunch-1.jpg"],"tall":true,"caption":"Lunch, Day 2 🏏 The Black Caps pass 300 and go in at 7-310. Australia took three wickets in the morning, with Mitchell Starc leading the attack.\n\n#AUSvNZ #TestCricket #Cricket #BlackCaps #CricketInsider"},{"id":"t2-d1-lunch","title":"2nd Test, Day 1 lunch","kind":"story","at":"2026-12-17 14:00","slides":["t2-d1-lunch-1.jpg"],"tall":true,"caption":"Lunch, Day 1 in Adelaide 🏏 No wicket before the break. New Zealand went to lunch 0-71 after Devon Conway and Tom Latham batted through the first session.\n\n#AUSvNZ #TestCricket #Cricket #AdelaideOval #CricketInsider"}],"blobs":null};
+  var art = /claude/i.test(location.hostname);
+  var url = function (n) { return art && D.blobs && D.blobs[n] ? '/_blob/' + D.blobs[n] : "ig/" + n; };
+  var start = function () {
+    var menu = document.querySelector("section#more");
+    if (!menu || document.getElementById('igp-feed')) return;
+    var h = document.createElement('h3');
+    h.className = "mhead"; h.id = 'igp-head'; h.textContent = 'Instagram posts';
+    var box = document.createElement('div'); box.id = 'igp-feed';
+    menu.appendChild(h); menu.appendChild(box);
+    window.insIG(box, { posts: D.posts, url: url, handle: D.handle });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>

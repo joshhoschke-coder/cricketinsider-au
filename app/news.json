@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:12:49Z",
+ "updated": "2026-12-31T03:13:42Z",
  "stories": [
   {
    "id": "e42",
@@ -160,6 +160,19 @@
    "teams": [],
    "summary": "Cameron Green admits his frustration at repeatedly getting set at the MCG without turning those starts into the big scores Australia need.",
    "league": "Test"
+  },
+  {
+   "id": "c155",
+   "headline": "Turner 'urges patience' for Morris, backs misfiring imports",
+   "url": "https://www.cricket.com.au/news/4629210/ashton-turner-urges-patience-for-lance-morris-backs-aneurin-donald-and-zak-crawley-to-improve-stats-highlights-latest-news-perth-scorchers-bbl16",
+   "source": "cricket.com.au",
+   "date": "2026-12-30",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers"
+   ],
+   "summary": "Scorchers captain Ashton Turner says Lance Morris is destined for bigger things but has asked fans to give the fast bowler time as he rebuilds after a long lay-off. Turner also backed his struggling overseas players Aneurin Donald and Zak Crawley to come good.",
+   "league": "BBL"
   },
   {
    "id": "c148",
@@ -723,19 +736,6 @@
    "teams": [],
    "summary": "Acting captain Steve Smith declined to discuss the sandpaper affair when he faced the media after Australia's second Test loss to New Zealand in Adelaide.",
    "league": "Test"
-  },
-  {
-   "id": "c119",
-   "headline": "Honey tea, Red Bulls: JFM's pre-game diet signals new ethos",
-   "url": "https://www.cricket.com.au/news/4627570/jake-fraser-mcgurk-melbourne-renegades-scg-record-breaking-century-ipl-australia-big-bash-league-16-bbl",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades"
-   ],
-   "summary": "Jake Fraser-McGurk has revealed he was battling illness and leaning on cold and flu tablets, honey tea and energy drinks before his record 32-ball BBL century at the SCG. The Renegades opener said it isn't a routine he plans to repeat, but he was relieved to end his T20 hundred drought with 136 off 50 balls.",
-   "league": "BBL"
   },
   {
    "id": "c85",

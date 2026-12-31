@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-31T13:13:01Z",
+ "updated": "2026-12-31T21:13:06Z",
  "stories": [
+  {
+   "id": "c161",
+   "headline": "Stokes steers Strikers to New Year's Eve Stars stampede",
+   "url": "https://www.cricket.com.au/news/4629621/match-report-adelaide-strikers-v-melbourne-stars-bbl16-stats-highlights-latest-news-short-stokes-rauf-maxwell-overton-siddle",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [
+    "Strikers",
+    "Stars"
+   ],
+   "summary": "Ben Stokes made 59 and then took three wickets as Adelaide thumped the Stars by 64 runs in front of a big Adelaide Oval crowd. Haris Rauf's 4-17 helped roll Melbourne for 103 and lift the Strikers to the top of the ladder.",
+   "league": "BBL"
+  },
+  {
+   "id": "c160",
+   "headline": "Melbourne Renegades v Sydney Sixers: match preview",
+   "url": "https://www.cricket.com.au/news/4629638/melbourne-renegades-sydney-sixers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [
+    "Renegades",
+    "Sixers"
+   ],
+   "summary": "Team news and broadcast details for the New Year's Day clash at the MCG. Chris Lynn misses again with his shoulder problem, while the Sixers lose Jafer Chohan to a facial fracture and call in Bryce Jackson.",
+   "league": "BBL"
+  },
   {
    "id": "c158",
    "headline": "Renshaw, Starc 'touch and go' ahead of SCG Test finale",
@@ -706,34 +734,6 @@
    "teams": [],
    "summary": "Opener Matt Renshaw will miss the Boxing Day Test against New Zealand, but Australia got better news on Alex Carey, Pat Cummins and Josh Hazlewood, who all came through training at the MCG.",
    "league": "Test"
-  },
-  {
-   "id": "c126",
-   "headline": "Sydney Sixers v Brisbane Heat: match preview",
-   "url": "https://www.cricket.com.au/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-25",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "The Sixers name an unchanged squad for their Boxing Day clash at the SCG after the rain-hit Sydney Smash. Tom Curran is set for his Heat debut, while Callum Vidler is being managed and Usman Khawaja misses for family reasons.",
-   "league": "BBL"
-  },
-  {
-   "id": "c124",
-   "headline": "Chook and Rooster guide 'Gades to victory over 'Canes",
-   "url": "https://www.cricket.com.au/news/4627898/match-report-melbourne-renegades-shai-hope-hobart-hurricanes-matt-hennig-bbl-16-big-bash-league",
-   "source": "cricket.com.au",
-   "date": "2026-12-24",
-   "date_exact": "yes",
-   "teams": [
-    "Renegades",
-    "Hurricanes"
-   ],
-   "summary": "Matt Hennig's 3-23 and a rapid 35 off 11 balls from Jake Fraser-McGurk carried the Renegades to a six-wicket win over the still-winless Hurricanes at Junction Oval on Christmas Eve. Shai Hope's 74 lifted Hobart to 8-153, and the Renegades chased a rain-revised 131 with nine balls to spare.",
-   "league": "BBL"
   },
   {
    "id": "c85",

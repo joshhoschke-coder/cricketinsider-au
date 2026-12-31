@@ -109,6 +109,7 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
 <main>
 <section class="page" id="start" aria-labelledby="nav-start">
  <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">This week's BBL games and Tests, your team and the latest news, all in one place.</p></div>
+ <section class="panel hm-gamebox" id="st-game" aria-label="Daily games"><div class="hm-games" id="hm-games"></div></section>
  <div class="st-duo st-toprow">
   <div class="next st-next" id="st-next">
    <div class="cdtop"><span class="kick" id="st-nx-k">Next game</span><span class="cdwhen" id="st-nx-when">—</span></div>
@@ -127,10 +128,9 @@ h2::before{content:"";width:4px;height:1.1em;border-radius:2px;background:var(--
   <p class="sub">Every BBL game, Australia men's Test day and Sheffield Shield day this week, in Sydney time (AEDT). Tap one to open it in Fixtures.</p>
   <div class="cal st-cal" id="st-cal"></div>
  </section>
- <section class="panel" id="st-game">
-  <div class="st-h"><h2>Daily games</h2></div>
-  <a class="mlink st-gm" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Type any player in a BBL squad, and each guess tells you how close you are on club, role, country, batting, bowling, age and BBL|15 runs and wickets. You get 8 guesses, and a result to share.</span><span class="st-gm-st" id="st-gm-st">Play today's game ›</span></span><i aria-hidden="true">›</i></a>
-  <a class="mlink st-gm" href="#career"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="14" r="2"/><path d="M6.2 16.4 10.8 7.6M13.4 7.4l4.4 5.1"/></svg><span class="ml-txt"><b>Career path</b><span>Name today's mystery player from every team he has played for. Each wrong guess reveals a clue: role, debut, country and more. You get 8 guesses.</span><span class="st-gm-st" id="st-cp-st">Play today's game ›</span></span><i aria-hidden="true">›</i></a>
+ <section class="panel" id="st-tools">
+  <div class="st-h"><h2>Play and explore</h2><a class="st-more" href="#more">More →</a></div>
+  <div class="hm-tools" id="hm-tools"></div>
  </section>
  <div class="st-duo">
   <div class="st-col">
@@ -414,6 +414,24 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
 .cp-clues li.lock{opacity:.55;border-style:dashed}.cp-clues li.lock::before{background:var(--line);color:var(--muted)}.cp-clues li.lock b{color:var(--muted);font-weight:600}
 .cp-clues li.new{animation:gpIn .35s ease both;border-color:var(--gold)}
 @media(max-width:520px){.cp-clues li{grid-template-columns:24px 1fr;row-gap:2px}.cp-clues li b{grid-column:2}.cp-teams{gap:6px}.cp-teams li{padding:8px 11px}.cp-teams b{font-size:14px}}
+.mhead{margin:18px 0 10px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.mhead:first-of-type{margin-top:4px}
+button.mlink{font:inherit;text-align:left;width:100%;cursor:pointer}
+#st-game.hm-gamebox{padding:0;overflow:hidden;border-color:rgba(245,184,0,.55);background:linear-gradient(110deg,rgba(245,184,0,.16),rgba(18,128,74,.1) 60%,rgba(0,0,0,.1))}
+.hm-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hm-games .hm-game2+.hm-game2{border-left:1px solid rgba(245,184,0,.35)}
+.hm-game2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px}
+.hm-g-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#0E1E35;background:var(--gold);box-shadow:0 6px 18px rgba(245,184,0,.35)}.hm-g-ico.is-won{background:#2FBF71;color:#fff}
+.hm-g-txt{display:flex;flex-direction:column;gap:3px;min-width:0}.hm-g-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hm-g-t{font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.1}.hm-g-s{font-size:13.5px;color:var(--muted)}
+.hm-g-dots{display:flex;gap:5px;margin-top:6px}.hm-g-dots i{width:22px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}.hm-g-dots i.is-used{background:#8A97A8}.hm-g-dots i.is-win{background:#2FBF71}
+.hm-g-side{display:flex;align-items:center;gap:16px}.hm-g-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;min-height:44px}
+.hm-game2.is-done .hm-g-btn{background:var(--panel2);color:var(--fg);border:1px solid var(--line)}
+#hm-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#hm-tools .hm-tool{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:10px;padding:16px 8px;min-height:0}
+#hm-tools .hm-tool>svg{width:64px;height:64px;padding:15px;border-radius:18px}#hm-tools .hm-tool>i,#hm-tools .hm-tool .ml-txt span{display:none}
+#hm-tools .hm-tool .ml-txt{align-items:center}#hm-tools .hm-tool .ml-txt b{font-size:13px;line-height:1.25}
+@media(max-width:900px){.hm-games{grid-template-columns:1fr}.hm-games .hm-game2+.hm-game2{border-left:0;border-top:1px solid rgba(245,184,0,.35)}}
+@media(max-width:700px){.hm-game2{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:12px}.hm-g-ico{width:46px;height:46px;font-size:24px;border-radius:13px}.hm-g-t{font-size:19px}.hm-g-side{grid-column:1/-1}.hm-g-btn{flex:1 1 auto}
+ #hm-tools{gap:6px}#hm-tools .hm-tool{padding:10px 2px;gap:7px;border-radius:12px}#hm-tools .hm-tool>svg{width:44px;height:44px;padding:10px;border-radius:13px}#hm-tools .hm-tool .ml-txt b{font-size:10px;letter-spacing:-.01em}}
 .sr-chip{font-size:11.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em}.sr-chip.old{color:var(--muted);font-weight:700}.sr-chip small{font-size:9.5px;font-weight:700;margin-left:3px;letter-spacing:.04em}
 .cmp-seas{display:flex;gap:6px;margin:4px 0 14px}.cmp-seas button{font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer}.cmp-seas button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#06121f}
 .cmp-pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-bottom:14px}
@@ -790,12 +808,23 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 
 
 <section class="page" id="more" hidden aria-labelledby="nav-more">
- <div class="ptitle"><span class="kick">More</span><h2>More from CricketInsider.au</h2><p>Player tools and games for the Big Bash.</p></div>
+ <div class="ptitle"><span class="kick">More</span><h2>More from CricketInsider.au</h2><p>Daily games, player tools and the rest of the site.</p></div>
+ <h3 class="mhead">Daily games</h3>
  <div class="mgrid">
-  <a class="mlink" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/></svg><span class="ml-txt"><b>Compare players</b><span>Any two Big Bash players side by side, this season or last.</span></span><i aria-hidden="true">›</i></a>
   <a class="mlink" href="#guess"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 4M12 17.3v.2"/></svg><span class="ml-txt"><b>Guess the player</b><span>A new mystery Big Bash player every day. Eight guesses to get him.</span></span><i aria-hidden="true">›</i></a>
   <a class="mlink" href="#career"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="14" r="2"/><path d="M6.2 16.4 10.8 7.6M13.4 7.4l4.4 5.1"/></svg><span class="ml-txt"><b>Career path</b><span>Name the player from the teams he has played for. Every wrong guess reveals a clue.</span></span><i aria-hidden="true">›</i></a>
+ </div>
+ <h3 class="mhead">Play and explore</h3>
+ <div class="mgrid">
   <a class="mlink" href="#pickxi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h16M12 4v4M12 16v4"/><circle cx="12" cy="12" r="2.5"/></svg><span class="ml-txt"><b>Pick your XI</b><span>Choose an XI from any club's BBL squad, or a dream team from every club, and save it as an image.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M14 20v-7M20 20V8"/></svg><span class="ml-txt"><b>Compare players</b><span>Any two Big Bash players side by side, this season or last.</span></span><i aria-hidden="true">›</i></a>
+ </div>
+ <h3 class="mhead">Stats and info</h3>
+ <div class="mgrid">
+  <a class="mlink" href="#ladder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg><span class="ml-txt"><b>Ladders and leaders</b><span>BBL and Shield ladders, plus the top run scorers and wicket takers.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#fixtures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="ml-txt"><b>Fixtures and results</b><span>Every BBL, Test and Shield game, with scores and match summaries.</span></span><i aria-hidden="true">›</i></a>
+  <a class="mlink" href="#clubs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span class="ml-txt"><b>Clubs and squads</b><span>Each club's squad, player bios, last 3 games stats and news.</span></span><i aria-hidden="true">›</i></a>
+  <button type="button" class="mlink" id="more-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ml-txt"><b>Spotted a mistake?</b><span>Tell me about anything wrong or missing on the site, and I'll fix it.</span></span><i aria-hidden="true">›</i></button>
  </div>
 </section>
 <section class="page" id="compare" hidden aria-labelledby="nav-more">
@@ -1665,8 +1694,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   else if(id==="gp-share"){const G=ST.g.map(k=>POOL.find(p=>p.k===k)),won=G[G.length-1].k===ANS.k;
    const txt=`CricketInsider.au · Guess the player · ${ST.day}\n${won?G.length:"X"}/${MAX}\n`+G.map(g=>cells(g).map(sq).join("")).join("\n")+"\ncricketinsider.au";
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
- window.gpHome=()=>{const el=document.getElementById("st-gm-st");if(!el)return;let o={};try{o=JSON.parse(localStorage.getItem("bbl-guess")||"{}")||{}}catch(e){}const d=o.daily,n=d&&d.day===syd()?d.g.length:0;
-  el.textContent=!n?"Play today's game ›":d.done===1?`Solved today in ${n} ${n===1?"guess":"guesses"}. Back tomorrow!`:d.done===2?"Today's player beat you. A new one at midnight.":`Keep going: ${MAX-n} guesses left today ›`};
+ window.gpHome=()=>{if(window.hmGames)window.hmGames()};
  window.gpShow=()=>{if(!ANS||(MODE==="daily"&&ST.day!==syd()))start(MODE==="practice"&&ANS?"practice":"daily");else draw()};
  setTimeout(()=>{if(!document.getElementById("guess").hidden)window.gpShow()},0);
 }
@@ -1723,9 +1751,27 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
    const txt=`CricketInsider.au · Career path · ${ST.day}\n${won?ST.g.length:"X"}/${MAX} ${row}\ncricketinsider.au`;
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
  window.cpShow=()=>{if(!CAREER){ready.then(()=>window.cpShow());return}if(!ANS||(MODE==="daily"&&ST.day!==syd()))start(MODE==="practice"&&ANS?"practice":"daily");else draw()};
- window.cpHome=()=>{const el=$("st-cp-st");if(!el)return;if(!CAREER){ready.then(()=>window.cpHome());return}const d=load().daily;if(!d||d.day!==syd()||!d.g.length){el.textContent="Play today's game ›";return}
-  build();if(!POOL)return;const ok=POOL.filter(p=>p.ok);if(!ok.length)return;const a=ok[hash("career|"+d.day)%ok.length];el.textContent=d.g.includes(a.k)?`Solved in ${d.g.length} · come back tomorrow`:d.g.length>=MAX?"Out of guesses · come back tomorrow":`${d.g.length} of ${MAX} guesses used · keep going ›`};
+ window.cpStat=()=>{if(!CAREER)return null;const d=load().daily;if(!d||d.day!==syd()||!d.g.length)return{n:0};build();if(!POOL)return null;const ok=POOL.filter(p=>p.ok);if(!ok.length)return null;const a=ok[hash("career|"+d.day)%ok.length],won=d.g.includes(a.k);return{n:d.g.length,won,over:won||d.g.length>=MAX}};
+ window.cpHome=()=>{if(!CAREER){ready.then(()=>window.cpHome());return}if(window.hmGames)window.hmGames()};
  setTimeout(()=>{if(!$("career").hidden)window.cpShow();if(!$("start").hidden)window.cpHome()},0);
+}
+
+/* Home: Daily games box (top) and Play and explore tiles (lower), like SMXInsider.au */
+{const syd=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const G=[{key:"bbl-guess",start:Date.UTC(2026,11,29),max:8,title:"Guess the player",go:"#guess",ico:"?",blurb:"A new mystery Big Bash player every day. Each guess shows how close you are. 8 guesses."},
+          {key:"bbl-career",start:Date.UTC(2026,11,31),max:8,title:"Career path",go:"#career",ico:"⇢",blurb:"Name the player from the teams he has played for. Every wrong guess reveals a clue. 8 guesses."}];
+ window.hmGames=()=>{const box=document.getElementById("hm-games");if(!box)return;const day=syd();
+  box.innerHTML=G.map(g=>{let st={};try{st=(JSON.parse(localStorage.getItem(g.key)||"{}")||{}).daily||{}}catch(e){}
+   const no=Math.round((Date.parse(day+"T00:00:00Z")-g.start)/864e5)+1,today=st.day===day,n=today?(st.g||[]).length:0;
+   let won=false,over=false;
+   if(today&&n){if(g.key==="bbl-guess"){won=st.done===1;over=!!st.done}else{const c=window.cpStat&&window.cpStat();if(c){won=!!c.won;over=!!c.over}}}
+   const sub=won?`✓ Solved in ${n}`:over?"✗ Not today. A new player at midnight.":n?`${g.max-n} of ${g.max} guesses left`:g.blurb;
+   const dots=Array.from({length:g.max},(_,i)=>`<i class="${i<n?(won&&i===n-1?"is-win":"is-used"):""}"></i>`).join("");
+   return `<div class="hm-game2${over?" is-done":""}"><div class="hm-g-ico${won?" is-won":""}" aria-hidden="true">${won?"✓":g.ico}</div><div class="hm-g-txt"><span class="hm-g-k">Daily game · #${no}</span><b class="hm-g-t">${g.title}</b><span class="hm-g-s">${sub}</span><div class="hm-g-dots" aria-label="${n} of ${g.max} guesses used">${dots}</div></div><div class="hm-g-side"><a class="gp-btn hm-g-btn" href="${g.go}">${over?"Result":n?"Keep playing":"Play"}</a></div></div>`}).join("")};
+ const tools=document.getElementById("hm-tools");
+ if(tools)document.querySelectorAll('#more .mlink[href="#pickxi"],#more .mlink[href="#compare"],#more .mlink[href="#ladder"],#more .mlink[href="#fixtures"],#more .mlink[href="#clubs"]').forEach(m=>{const c=m.cloneNode(true);c.classList.add("hm-tool");const b=c.querySelector(".ml-txt b");if(b&&c.getAttribute("href")==="#ladder")b.textContent="Ladders and leaders";tools.appendChild(c)});
+ const fb=document.getElementById("more-fb");if(fb)fb.addEventListener("click",()=>{const o=document.getElementById("fb-open");if(o)o.click()});
+ setTimeout(()=>{window.hmGames();if(window.cpHome)window.cpHome()},0);
 }
 
 /* Clubs page: Sheffield Shield state section */

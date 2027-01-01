@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-31T21:13:06Z",
+ "updated": "2027-01-01T01:18:26Z",
  "stories": [
+  {
+   "id": "c163",
+   "headline": "Brisbane Heat v Hobart Hurricanes: match preview",
+   "url": "https://www.cricket.com.au/news/4629640/big-bash-league-bbl16-match-preview-brisbane-heat-hobart-hurricanes-the-gabba-team-news-how-to-watch-broadcast-get-tickets-predicted-xi",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Hurricanes"
+   ],
+   "summary": "Usman Khawaja is back for the Heat after two games away for family reasons, while the winless Hurricanes bring in Iain Carlisle and welcome back captain Nathan Ellis for the New Year's Day clash at the Gabba.",
+   "league": "BBL"
+  },
+  {
+   "id": "c162",
+   "headline": "Blowtorch turns on Scorchers imports, new signing announced",
+   "url": "https://www.cricket.com.au/news/4629574/blowtorch-turns-on-perth-scorchers-imports-after-latest-flops-aneurin-donald-zak-crawley-ashton-turner-bbl16-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [
+    "Scorchers"
+   ],
+   "summary": "Captain Ashton Turner is standing by English import Aneurin Donald after he and Zak Crawley failed again in Perth's 83-run loss to the Thunder, the biggest defeat by runs in Scorchers history.",
+   "league": "BBL"
+  },
   {
    "id": "c161",
    "headline": "Stokes steers Strikers to New Year's Eve Stars stampede",
@@ -711,28 +738,6 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Australia have made four changes for the Boxing Day Test, bringing back Jake Weatherald and Todd Murphy while Pat Cummins and Josh Hazlewood return to the attack. Mitchell Swepson and Michael Neser make way, with Matt Renshaw and Mitchell Starc sidelined by hamstring injuries as Australia trail the series 1-0.",
-   "league": "Test"
-  },
-  {
-   "id": "e21",
-   "headline": "Pat Cummins, Josh Hazlewood, Todd Murphy in Australia XI for Boxing Day Test",
-   "url": "https://www.cricinfo.com/story/pat-cummins-josh-hazlewood-todd-murphy-in-australia-xi-for-boxing-day-test-1568269",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-25",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "Captain Pat Cummins and Josh Hazlewood are back in Australia's XI for the third Test against New Zealand at the MCG, with spinner Todd Murphy also recalled.",
-   "league": "Test"
-  },
-  {
-   "id": "e20",
-   "headline": "Aus v NZ 3rd Test 2026-27 - Matt Renshaw ruled out but Alex Carey, Pat Cummins, Josh Hazlewood train well",
-   "url": "https://www.cricinfo.com/story/aus-v-nz-3rd-test-2026-27-matt-renshaw-ruled-out-but-alex-carey-pat-cummins-josh-hazlewood-train-well-1568191",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-25",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "Opener Matt Renshaw will miss the Boxing Day Test against New Zealand, but Australia got better news on Alex Carey, Pat Cummins and Josh Hazlewood, who all came through training at the MCG.",
    "league": "Test"
   },
   {

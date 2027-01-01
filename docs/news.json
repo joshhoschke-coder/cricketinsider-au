@@ -1,6 +1,28 @@
 {
- "updated": "2027-01-01T09:13:05Z",
+ "updated": "2027-01-01T11:24:17Z",
  "stories": [
+  {
+   "id": "c165",
+   "headline": "Personality lost? Starc wants Aussie pitches to retain character",
+   "url": "https://www.cricket.com.au/news/4629920/mitchell-starc-pitches-talks-latest-news-australia-test-series-new-zealand-scg-sydney",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "no",
+   "teams": [],
+   "summary": "Mitchell Starc says this summer's Test pitches have lost some of the pace, bounce and carry Australian surfaces were known for. He is not asking for green seamers, but hopes the SCG again offers a good early deck that turns later.",
+   "league": "Test"
+  },
+  {
+   "id": "c166",
+   "headline": "Starc gives selectors 'risk v reward' equation in Sydney push",
+   "url": "https://www.cricket.com.au/news/4629931/mitchell-starc-fitness-white-ball-future-australia-test-series-india-new-zealand-world-cup-scg-sydney-hamstring-injury-latest",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Starc is pushing to return from his hamstring issue for the series-deciding SCG Test against New Zealand, without letting the India tour weigh on the call. Nearing 37, he has committed to the heavy Test schedule ahead and says this year's World Cup will be his white-ball farewell.",
+   "league": "Test"
+  },
   {
    "id": "c163",
    "headline": "Brisbane Heat v Hobart Hurricanes: match preview",
@@ -714,34 +736,6 @@
    "teams": [],
    "summary": "Kyle Jamieson removed Travis Head on day one at the MCG to reach 100 Test wickets in his 25th Test, matching Sir Richard Hadlee as New Zealand's joint-fastest to the milestone.",
    "league": "Test"
-  },
-  {
-   "id": "e29",
-   "headline": "Davies, Dwarshuis star as Sixers do the double over Heat",
-   "url": "https://www.cricinfo.com/series/big-bash-league-2026-27-1545470/sydney-sixers-vs-brisbane-heat-12th-match-1545509/match-report",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "The Sixers defended 169/7 to beat the Heat by 27 runs at the SCG, though the night was overshadowed by a heavy outfield collision that sent spinner Jafer Chohan off in an ambulance.",
-   "league": "BBL"
-  },
-  {
-   "id": "c127",
-   "headline": "Perth Scorchers v Melbourne Stars: match preview",
-   "url": "https://www.cricket.com.au/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-25",
-   "date_exact": "yes",
-   "teams": [
-    "Scorchers",
-    "Stars"
-   ],
-   "summary": "The Scorchers name an unchanged side for their Boxing Day night clash at Perth Stadium, keeping their pace trio of Lance Morris, Mahli Beardman and Jhye Richardson together. The Stars bring in former Scorcher Finn Allen and Austin Anlezark, with Todd Murphy away on Test duty.",
-   "league": "BBL"
   },
   {
    "id": "c85",

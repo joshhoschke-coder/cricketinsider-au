@@ -1,6 +1,75 @@
 {
- "updated": "2027-01-01T11:24:17Z",
+ "updated": "2027-01-01T13:15:11Z",
  "stories": [
+  {
+   "id": "c167",
+   "headline": "Weibgen, Curran star in Brisbane on sour New Year's Day for 'Canes",
+   "url": "https://www.cricket.com.au/news/4629843/match-report-brisbane-heat-v-hobart-hurricanes-bbl16-stats-highlights-latest-news-hope-johnson-bartlett-webster-vidler-labuschagne",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [
+    "Heat",
+    "Hurricanes"
+   ],
+   "summary": "Hugh Weibgen's unbeaten 76 steered the Heat to an eight-wicket win over the Hurricanes at the Gabba, after Tom Curran and Callum Vidler helped restrict Hobart to 155/7. The Hurricanes remain winless.",
+   "league": "BBL"
+  },
+  {
+   "id": "c168",
+   "headline": "Hurricanes lose Chaudhary to injury as rough BBL|16 continues",
+   "url": "https://www.cricket.com.au/news/4629985/hurricanes-lose-another-star-to-injury-as-rough-bbl16-continues-big-bash-nikhil-chaudhary-hobart-gabba-brisbane-heat-match-news-latest",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [
+    "Hurricanes",
+    "Heat"
+   ],
+   "summary": "Nikhil Chaudhary was stretchered off at the Gabba after his left knee buckled while fielding on the boundary, joining Mitch Owen and Riley Meredith on Hobart's growing injury list.",
+   "league": "BBL"
+  },
+  {
+   "id": "c169",
+   "headline": "Heist at the 'G: Sixers steal last ball New Year's Day win from 'Gades",
+   "url": "https://www.cricket.com.au/news/4629842/match-report-melbourne-renegades-v-sydney-sixers-bbl16-stats-highlights-latest-news-sutherland-fraser-mcgurk-edwards-philippe",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [
+    "Sixers",
+    "Renegades"
+   ],
+   "summary": "The Sixers edged the Renegades by one run at the MCG, with Chris Jordan taking the final wicket off the last ball after the home side's chase of 165 fell just short.",
+   "league": "BBL"
+  },
+  {
+   "id": "c170",
+   "headline": "Sydney Thunder v Perth Scorchers: match preview",
+   "url": "https://www.cricket.com.au/news/4629844/big-bash-league-bbl16-match-preview-sydney-thunder-v-perth-scorchers-engie-stadium-team-news-how-to-watch-broadcast-get-tickets-final-xi-morris-sams-beardman-warner",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Scorchers"
+   ],
+   "summary": "James Bazley returns from injury for the Thunder in place of Will Bosisto, while the Scorchers rest Jhye Richardson and bring back Joel Paris for Saturday night's clash at ENGIE Stadium.",
+   "league": "BBL"
+  },
+  {
+   "id": "c171",
+   "headline": "Why Heat's stacked pace attack holds keys to finals push",
+   "url": "https://www.cricket.com.au/news/4629863/why-heats-stacked-pace-attack-holds-keys-to-finals-push-brisbane-heat-v-hobart-hurricanes-bbl16-stats-highlights-latest-news-james-hopes-matt-kuhnemann-injury-xavier-bartlett-khawaja-vidler",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [
+    "Heat"
+   ],
+   "summary": "Coach James Hopes believes the Heat's deep group of quicks, led by Spencer Johnson and backed by Callum Vidler, Tom Balkin, Tom Curran and Xavier Bartlett, could decide their finals hopes.",
+   "league": "BBL"
+  },
   {
    "id": "c165",
    "headline": "Personality lost? Starc wants Aussie pitches to retain character",
@@ -678,64 +747,6 @@
    ],
    "summary": "The Thunder have left out Nic Maddinson and called up Reiley Mark for Sunday night's clash, with David Warner and Cameron Bancroft set to lead the batting. Harry Manenti joins the Renegades squad with Caleb Jewell hurt, while Chris Lynn returns.",
    "league": "BBL"
-  },
-  {
-   "id": "c129",
-   "headline": "Head stands apart again in his search for a Robin",
-   "url": "https://www.cricket.com.au/news/4628146/travis-head-opener-partner-search-boxing-day-test-day-one-australia-new-zealand-mcg-renshaw-weatherald-konstas-latham-cricketplus",
-   "source": "cricket.com.au",
-   "date": "2026-12-26",
-   "date_exact": "no",
-   "teams": [],
-   "summary": "An analysis of Australia's opening problem after day one of the Boxing Day Test, with Travis Head again the standout at the top while the search for a settled partner goes on after Matt Renshaw's injury and Jake Weatherald's early exit.",
-   "league": "Test"
-  },
-  {
-   "id": "c128",
-   "headline": "Head-ache for Aussies as Kiwis make most of rain-affected day",
-   "url": "https://www.cricket.com.au/news/4628118/boxing-day-test-match-report-day-one-australia-new-zealand-mcg-toss-teams-news-highlights-scores-smith-head-jamieson-henry",
-   "source": "cricket.com.au",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Rain limited the first day at the MCG to 29 overs, with Australia 3-81 at stumps after Kyle Jamieson removed Travis Head for his 100th Test wicket. Steve Smith and Cameron Green will resume after Jake Weatherald and Jack Clayton fell cheaply.",
-   "league": "Test"
-  },
-  {
-   "id": "e23",
-   "headline": "Jamieson, Henry return as New Zealand opt to bowl on green tinged MCG pitch",
-   "url": "https://www.cricinfo.com/story/jamieson-henry-return-as-new-zealand-opt-to-bowl-on-green-tinged-mcg-pitch-1568328",
-   "source": "ESPNcricinfo",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "New Zealand won the toss and chose to bowl first on a grassy MCG surface for the Boxing Day Test, recalling Kyle Jamieson and Matt Henry. Australia made four changes, with Jake Weatherald, Pat Cummins, Josh Hazlewood and Todd Murphy coming in.",
-   "league": "Test"
-  },
-  {
-   "id": "c134",
-   "headline": "Sixer's injury confirmed after shocking collision at the SCG",
-   "url": "https://www.cricket.com.au/news/4628177/sixers-pair-involved-in-shocking-collision-at-the-scg-jafer-chohan-injury-update-lachlan-shaw-sydney-sixers-v-brisbane-heat-bbl-16",
-   "source": "cricket.com.au",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [
-    "Sixers",
-    "Heat"
-   ],
-   "summary": "Jafer Chohan was taken from the SCG by ambulance after clashing heavily with Sixers teammate Lachlan Shaw while both chased a skied pull from the Heat's Max Bryant. Shaw's shoulder struck Chohan's face and carried him over the rope for six, with the club since giving an update on Chohan's injury.",
-   "league": "BBL"
-  },
-  {
-   "id": "c135",
-   "headline": "Equalling Hadlee no tall order for giant NZ paceman",
-   "url": "https://www.cricket.com.au/news/4628156/equalling-sir-richard-hadlee-no-tall-order-for-giant-nz-paceman-kyle-jamieson-day-one-mcg-test-boxing-day-australia-v-new-zealand",
-   "source": "cricket.com.au",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Kyle Jamieson removed Travis Head on day one at the MCG to reach 100 Test wickets in his 25th Test, matching Sir Richard Hadlee as New Zealand's joint-fastest to the milestone.",
-   "league": "Test"
   },
   {
    "id": "c85",

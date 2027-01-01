@@ -1888,7 +1888,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   $("cp-clues").innerHTML=C.map(([l,v],i)=>i<shown?`<li class="${!over&&i===shown-1&&fresh?"new":""}"><small>${l}</small><b>${esc(String(v))}</b></li>`:`<li class="lock"><small>${l}</small><b>Revealed after ${i+1} wrong ${i?"guesses":"guess"}</b></li>`).join("");
   inp.disabled=go.disabled=!!over;
   if(over){end.hidden=false;
-   end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You named him in ${ST.g.length} ${ST.g.length===1?"guess":"guesses"}. `:"Today's player was "}<b style="color:var(--fg)">${esc(ANS.n)}</b> · ${esc(T[ANS.t].n)}.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="cp-share">Copy result</button>`:""}<button type="button" class="gp-btn${MODE==="daily"?" ghost":""}" id="cp-new">Play a practice round</button>${MODE==="practice"?`<button type="button" class="gp-btn ghost" id="cp-day">Back to today's player</button>`:""}</div>`;msg.textContent=""}
+   end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You named him in ${ST.g.length} ${ST.g.length===1?"guess":"guesses"}. `:"Today's player was "}<b style="color:var(--fg)">${esc(ANS.n)}</b> · ${esc(T[ANS.t].n)}.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="cp-share">Copy result</button><button type="button" class="gp-btn" id="cp-story">Share to story</button>`:""}<button type="button" class="gp-btn${MODE==="daily"?" ghost":""}" id="cp-new">Play a practice round</button>${MODE==="practice"?`<button type="button" class="gp-btn ghost" id="cp-day">Back to today's player</button>`:""}</div>`;msg.textContent=""}
   else{end.hidden=true;end.innerHTML=""}};
  $("cp-form").addEventListener("submit",e=>{e.preventDefault();if(!ANS||ST.g.includes(ANS.k)||ST.g.length>=MAX)return;const v=inp.value.trim().toLowerCase();if(!v)return;
   const g=POOL.find(p=>p.lab.toLowerCase()===v)||POOL.find(p=>p.n.toLowerCase()===v);
@@ -1897,8 +1897,9 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   ST.g.push(g.k);inp.value="";msg.textContent=g.k===ANS.k?"":ST.g.length<MAX?`Not him. Here's another clue.`:"";save();draw(true)});
  end.addEventListener("click",async e=>{const id=e.target.id;
   if(id==="cp-new")start("practice",true);else if(id==="cp-day")start("daily");
-  else if(id==="cp-share"){const won=ST.g.includes(ANS.k),row=ST.g.map(k=>k===ANS.k?"🟩":"🟥").join("");
+  else if(id==="cp-share"||id==="cp-story"){const won=ST.g.includes(ANS.k),row=ST.g.map(k=>k===ANS.k?"🟩":"🟥").join("");
    const txt=`CricketInsider.au · Career path · ${ST.day}\n${won?ST.g.length:"X"}/${MAX} ${row}\ncricketinsider.au`;
+   if(id==="cp-story"){window.ciTextStory(txt,e.currentTarget);return}
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
  window.cpShow=()=>{if(!CAREER){ready.then(()=>window.cpShow());return}if(!ANS||(MODE==="daily"&&ST.day!==syd()))start(MODE==="practice"&&ANS?"practice":"daily");else draw()};
  window.cpStat=()=>{if(!CAREER)return null;const d=load().daily;if(!d||d.day!==syd()||!d.g.length)return{n:0};build();if(!POOL)return null;const ok=POOL.filter(p=>p.ok);if(!ok.length)return null;const a=ok[hash("career|"+d.day)%ok.length],won=d.g.includes(a.k);return{n:d.g.length,won,over:won||d.g.length>=MAX}};
@@ -1948,15 +1949,16 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   const end=$("hl-end");
   if(over&&reveal==null){end.hidden=false;const perfect=right===max();
    const sum=ST.c.slice(0,ST.a.length+1).map((c,k)=>`<li><b>${esc(c[0])}</b><span>${esc((T[c[1]]||{s:c[1]}).s)}</span><em>${fmt(ST.s,c[3])}</em></li>`).join("");
-   end.innerHTML=`<h3>${MODE==="daily"?(perfect?"Perfect ten!":right>=7?"Great run":right>=4?"Not bad":"Tough one"):"Run over"}</h3><p>${MODE==="daily"?`You scored <b style="color:var(--fg)">${right} out of ${ROUNDS}</b> on ${esc(st.long.toLowerCase())}.`:`Your streak: <b style="color:var(--fg)">${right}</b>. Best: ${load().best||right}.`}</p><ol class="hl-sum">${sum}</ol><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="hl-share">Copy result</button><button type="button" class="gp-btn ghost" id="hl-prac">Endless practice</button>`:`<button type="button" class="gp-btn" id="hl-prac">Go again</button><button type="button" class="gp-btn ghost" id="hl-day">Back to today's game</button>`}</div>`;
+   end.innerHTML=`<h3>${MODE==="daily"?(perfect?"Perfect ten!":right>=7?"Great run":right>=4?"Not bad":"Tough one"):"Run over"}</h3><p>${MODE==="daily"?`You scored <b style="color:var(--fg)">${right} out of ${ROUNDS}</b> on ${esc(st.long.toLowerCase())}.`:`Your streak: <b style="color:var(--fg)">${right}</b>. Best: ${load().best||right}.`}</p><ol class="hl-sum">${sum}</ol><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="hl-share">Copy result</button><button type="button" class="gp-btn" id="hl-story">Share to story</button><button type="button" class="gp-btn ghost" id="hl-prac">Endless practice</button>`:`<button type="button" class="gp-btn" id="hl-prac">Go again</button><button type="button" class="gp-btn ghost" id="hl-day">Back to today's game</button>`}</div>`;
    $("hl-msg").textContent=""}else{end.hidden=true;end.innerHTML=""}};
  $("hl-acts").addEventListener("click",e=>{const b=e.target.closest("[data-hl]");if(!b||BUSY||!ST)return;const i=ST.a.length;if(ST.a.includes(0)||i>=max())return;
   const A=ST.c[i],B=ST.c[i+1],hi=b.dataset.hl==="1",ok=hi?B[3]>A[3]:B[3]<A[3];ST.a.push(ok?1:0);if(MODE==="practice"&&!ok)ST.end=1;save();BUSY=true;draw(ok);
   setTimeout(()=>{BUSY=false;draw();if(window.hmGames)window.hmGames()},1100)});
  $("hl-end").addEventListener("click",async e=>{const id=e.target.id;
   if(id==="hl-prac")start("practice",true);else if(id==="hl-day")start("daily");
-  else if(id==="hl-share"){const st=STATS.find(x=>x.id===ST.s),r=ST.a.filter(Boolean).length;
+  else if(id==="hl-share"||id==="hl-story"){const st=STATS.find(x=>x.id===ST.s),r=ST.a.filter(Boolean).length;
    const txt=`CricketInsider.au · Higher or lower · ${ST.day}\n${st.lab}: ${r}/${ROUNDS}\n`+Array.from({length:ROUNDS},(_,k)=>k<ST.a.length?(ST.a[k]?"🟩":"🟥"):"⬛").join("")+"\ncricketinsider.au";
+   if(id==="hl-story"){window.ciTextStory(txt,e.currentTarget);return}
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
  window.hlStat=()=>{const d=load().daily;if(!d||d.day!==syd()||!d.a||!d.a.length)return null;const r=d.a.filter(Boolean).length,over=d.a.includes(0)||d.a.length>=ROUNDS;
   return{n:d.a.length,won:over&&r===ROUNDS,over,sub:over?(r===ROUNDS?"✓ Perfect 10 out of 10":`Scored ${r} out of ${ROUNDS} today`):`${r} right so far · keep going`,dots:Array.from({length:ROUNDS},(_,k)=>k<d.a.length?(d.a[k]?"is-win":"is-miss"):"")}};
@@ -1997,7 +1999,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   $("ms-clues").innerHTML=C.map(([l,v],k)=>k<shown?`<li class="${!over&&k===shown-1&&FRESH?"new":""}"><small>${l}</small><b>${esc(String(v))}</b></li>`:`<li class="lock"><small>${l}</small><b>Revealed after ${k+1} wrong ${k?"guesses":"guess"}</b></li>`).join("");FRESH=false;
   $("ms-wrong").innerHTML=ST.g.filter(k=>k!==ans).map(k=>{const p=NAMES.find(q=>q.k===k);return p?`<span>${esc(p.lab)}</span>`:""}).join("");
   inp.disabled=go.disabled=!!over;const end=$("ms-end");
-  if(over){end.hidden=false;end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You got it in ${ST.g.length} ${ST.g.length===1?"guess":"guesses"}. `:"It was "}<b style="color:var(--fg)">${esc(b[0])}</b>, ${b[1]}${b[5]?"":"*"} off ${b[2]} for ${esc(tm.n)} against ${esc(op.n)} on ${when(x.d)}. ${esc(x.res||"")}.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="ms-share">Copy result</button><button type="button" class="gp-btn ghost" id="ms-prac">Play a practice round</button>`:`<button type="button" class="gp-btn" id="ms-prac">Another innings</button><button type="button" class="gp-btn ghost" id="ms-day">Back to today's game</button>`}</div>`;$("ms-msg").textContent=""}
+  if(over){end.hidden=false;end.innerHTML=`<h3>${won?"Got him!":"Unlucky"}</h3><p>${won?`You got it in ${ST.g.length} ${ST.g.length===1?"guess":"guesses"}. `:"It was "}<b style="color:var(--fg)">${esc(b[0])}</b>, ${b[1]}${b[5]?"":"*"} off ${b[2]} for ${esc(tm.n)} against ${esc(op.n)} on ${when(x.d)}. ${esc(x.res||"")}.</p><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="ms-share">Copy result</button><button type="button" class="gp-btn" id="ms-story">Share to story</button><button type="button" class="gp-btn ghost" id="ms-prac">Play a practice round</button>`:`<button type="button" class="gp-btn" id="ms-prac">Another innings</button><button type="button" class="gp-btn ghost" id="ms-day">Back to today's game</button>`}</div>`;$("ms-msg").textContent=""}
   else{end.hidden=true;end.innerHTML=""}};
  $("ms-form").addEventListener("submit",e=>{e.preventDefault();const Q=find(ST&&ST.q);if(!Q||ST.done)return;const v=inp.value.trim().toLowerCase();if(!v)return;
   const g=NAMES.find(p=>p.lab.toLowerCase()===v)||NAMES.find(p=>p.n.toLowerCase()===v);
@@ -2007,8 +2009,9 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
   $("ms-msg").textContent=g.k===ans?"":left>0?`Not him. A new clue is open. ${left} to go.`:"";draw();save();if(window.hmGames)window.hmGames()});
  $("ms-end").addEventListener("click",async e=>{const id=e.target.id;
   if(id==="ms-prac")start("practice",true);else if(id==="ms-day")start("daily");
-  else if(id==="ms-share"){const Q=find(ST.q),ans=Q.i.t+"|"+Q.b[0],won=ST.g.includes(ans);
+  else if(id==="ms-share"||id==="ms-story"){const Q=find(ST.q),ans=Q.i.t+"|"+Q.b[0],won=ST.g.includes(ans);
    const txt=`CricketInsider.au · Mystery scorecard · ${ST.day}\n${Q.b[1]}${Q.b[5]?"":"*"} (${Q.b[2]}) · ${won?ST.g.length:"X"}/${MAX}\n`+ST.g.map(k=>k===ans?"🟩":"🟥").join("")+"\ncricketinsider.au";
+   if(id==="ms-story"){window.ciTextStory(txt,e.currentTarget);return}
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
  window.msStat=()=>{const d=load().daily;if(!d||d.day!==syd()||!d.g||!d.g.length)return null;const a=(d.q||"").split("|").slice(1).join("|"),won=d.g.includes(a),n=d.g.length,over=won||n>=MAX;
   return{n,won,over,sub:won?`✓ Solved in ${n}`:over?"✗ Not today. A new innings at midnight.":`${MAX-n} of ${MAX} guesses left`,dots:Array.from({length:MAX},(_,k)=>k<n?(won&&k===n-1?"is-win":"is-used"):"")}};
@@ -3098,6 +3101,114 @@ details > summary { -webkit-tap-highlight-color: transparent; }
 @media(max-width:640px){.xi-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.xi-line>.xi-slot:last-child:nth-child(odd){grid-column:1/-1}.xi-field{padding:10px}}
 </style>
 <script>
+/* Story graphic for any daily game: a 1080×1920 picture built from the game's share text.
+   Coloured squares only, so it never gives the answer away. Shared by all three Insider sites. */
+window.insStoryText = function (o) {
+  var TILE = { '🟩': 'g', '🟨': 'y', '🟥': 'r', '⬛': 'n', '⬜': 'e', '🟦': 'b', '🟪': 'p' };
+  var FILL = { g: '#12804A', y: '#F5B800', r: '#C23B3B', n: '#1B3355', b: '#3B82F6', p: '#9B5DE5' };
+  // ---- read the share text ----
+  var lines = String(o.text || '').replace(/\uFE0F/g, '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+  var head = (lines.shift() || '').replace(/^[A-Za-z]+Insider\.au\s*(·\s*)?/i, '');
+  var title = head, sub = o.sub || '', big = null, m;
+  if (head.indexOf(' · ') > 0) { var parts = head.split(' · '); title = parts[0]; if (!sub && /^\d{4}-\d{2}-\d{2}$/.test(parts[1] || '')) { var d = parts[1].split('-').map(Number); sub = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }); } }
+  else if ((m = /^(.*?)\s+#(\d+)\s*(.*)$/.exec(head))) { title = m[1]; sub = sub || ('#' + m[2] + '  ·  ' + new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' })); if (/^(X|\d+)\/\d+$/.test(m[3])) big = m[3]; else if (m[3]) lines.unshift(m[3]); }
+  var rows = [];
+  lines.forEach(function (l) {
+    if (/^[a-z]+insider\.au$/i.test(l)) return;
+    l = l.replace(/\s*·?\s*[a-z]+insider\.au$/i, '').trim(); if (!l) return;
+    if (!big && (m = /^((?:X|\d+)\/\d+)(?:\s+(.*))?$/.exec(l)) && (!m[2] || Array.from(m[2].replace(/\s/g, '')).every(function (c) { return TILE[c]; }))) { big = m[1]; l = m[2] || ''; if (!l) return; }
+    var ch = Array.from(l.replace(/\s/g, ''));
+    if (ch.length && ch.every(function (c) { return TILE[c]; })) rows.push({ t: ch.map(function (c) { return TILE[c]; }) });
+    else rows.push({ s: l });
+  });
+  if (!big) rows.some(function (r) { var k = r.s && (/((?:X|\d+)\/\d+)/.exec(r.s) || /(\d+) in a row/.exec(r.s)); if (k) { big = k[1]; return true; } return false; });
+  var won = o.won != null ? o.won : big ? !/^X/.test(big) : true;
+  // ---- draw ----
+  var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), F = getComputedStyle(document.body).fontFamily || 'sans-serif';
+  function rr(px, py, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(px, py, w, h, r); else x.rect(px, py, w, h); }
+  function wrap(txt, max) { var out = [], cur = ''; String(txt).split(/\s+/).forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > max && cur) { out.push(cur); cur = w; } else cur = t; }); if (cur) out.push(cur); return out; }
+  function paint(logo) {
+    x.fillStyle = '#0A1A2F'; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W, 160, 0, W, 160, 900); g.addColorStop(0, 'rgba(18,128,74,.34)'); g.addColorStop(1, 'rgba(18,128,74,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, H - 700, 0, H); g.addColorStop(0, 'rgba(12,54,54,0)'); g.addColorStop(1, '#0C3636'); x.fillStyle = g; x.fillRect(0, H - 700, W, 700);
+    [['#F5B800', 783, 385], ['#12804A', 839, 302], ['#F5B800', 895, 219]].forEach(function (s) { x.fillStyle = s[0]; x.globalAlpha = .92; x.beginPath(); x.moveTo(s[1], 0); x.lineTo(s[1] + 37, 0); x.lineTo(W, s[2]); x.lineTo(W, s[2] + 55); x.closePath(); x.fill(); });
+    x.globalAlpha = 1;
+    if (logo) x.drawImage(logo, 88, 110, 106, 125);
+    x.font = '800 58px ' + F; x.fillStyle = '#F4F6F8'; x.fillText(o.brand[0], 224, 182); var w = x.measureText(o.brand[0]).width;
+    x.fillStyle = '#F5B800'; x.fillText(o.brand[1], 224 + w, 182); w += x.measureText(o.brand[1]).width;
+    x.fillStyle = '#12804A'; rr(224 + w + 14, 146, 64, 44, 10); x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 30px ' + F; x.fillText('.au', 224 + w + 26, 178);
+    x.fillStyle = '#DCE4EE'; x.font = '600 24px ' + F; x.fillText(o.tag, 226, 220);
+    // game name pill and date
+    var T = title.toUpperCase(); x.font = '800 30px ' + F; var tw = Math.min(x.measureText(T).width, 560);
+    x.fillStyle = '#F5B800'; rr(88, 330, tw + 44, 58, 29); x.fill();
+    x.fillStyle = '#0A1A2F'; x.fillText(T, 110, 370, 560);
+    x.fillStyle = '#A9B8CC'; x.font = '700 32px ' + F; x.fillText(sub, 88 + tw + 70, 370, W - 88 - (88 + tw + 70));
+    // score and headline
+    var y = 470;
+    if (big) { x.fillStyle = won ? '#F5B800' : '#F4F6F8'; x.font = 'italic 900 170px ' + F; x.fillText(big, 80, 560); y = 640; }
+    var hs = big ? 56 : 72; x.fillStyle = '#F4F6F8'; x.font = 'italic 900 ' + hs + 'px ' + F;
+    var hl = wrap(o.headline || '', W - 176);
+    while (hl.length > 3 && hs > 40) { hs -= 4; x.font = 'italic 900 ' + hs + 'px ' + F; hl = wrap(o.headline || '', W - 176); }
+    if (!big) y = 470 + hs;
+    hl.slice(0, 3).forEach(function (l, i) { x.fillText(l, 88, y + i * hs * 1.15); });
+    y += (Math.min(hl.length, 3) - 1) * hs * 1.15 + 90;
+    // rows of squares and lines of text, centred, scaled to fit above the footer
+    var cols = Math.max.apply(null, rows.map(function (r) { return r.t ? r.t.length : 0; }).concat([1])), gap = 14;
+    var sz = Math.min(120, Math.floor((W - 176 - (cols - 1) * gap) / cols)), TS = rows.some(function (r) { return r.t; }) ? 44 : 56;
+    var room = H - 330 - y, need = function () { return rows.reduce(function (a, r) { return a + (r.t ? sz + gap : TS * 1.5); }, 0); };
+    while (need() > room && sz > 36) { sz -= 4; gap = Math.max(8, Math.round(sz * .12)); TS = Math.max(30, TS - 1); }
+    y += Math.max(0, (room - need()) / 2 - 40);
+    rows.forEach(function (r) {
+      if (r.s) {
+        x.font = '800 ' + TS + 'px ' + F; x.fillStyle = '#F4F6F8'; x.textAlign = 'center';
+        wrap(r.s, W - 176).slice(0, 2).forEach(function (l, i) { x.fillText(l, W / 2, y + TS + i * TS * 1.2); if (i) y += TS * 1.2; });
+        x.textAlign = 'left'; y += TS * 1.5; return;
+      }
+      var gw = r.t.length * sz + (r.t.length - 1) * gap, gx = (W - gw) / 2;
+      r.t.forEach(function (v, c) {
+        var px = gx + c * (sz + gap); rr(px, y, sz, sz, Math.round(sz * .17));
+        if (v === 'e') { x.strokeStyle = 'rgba(169,184,204,.35)'; x.lineWidth = 3; x.setLineDash([10, 9]); x.stroke(); x.setLineDash([]); return; }
+        x.fillStyle = FILL[v]; x.fill(); if (v === 'n') { x.strokeStyle = '#2C4A75'; x.lineWidth = 2; x.stroke(); }
+        var k = sz / 92; x.lineCap = 'round'; x.lineJoin = 'round';
+        if (v === 'g') { x.strokeStyle = '#FFFFFF'; x.lineWidth = 9 * k; x.beginPath(); x.moveTo(px + 28 * k, y + 48 * k); x.lineTo(px + 41 * k, y + 61 * k); x.lineTo(px + 66 * k, y + 35 * k); x.stroke(); }
+        if (v === 'r') { x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 8 * k; x.beginPath(); x.moveTo(px + 32 * k, y + 32 * k); x.lineTo(px + 60 * k, y + 60 * k); x.moveTo(px + 60 * k, y + 32 * k); x.lineTo(px + 32 * k, y + 60 * k); x.stroke(); }
+      });
+      y += sz + gap;
+    });
+    // footer
+    var fy = H - 290;
+    x.strokeStyle = '#24406A'; x.lineWidth = 2; x.beginPath(); x.moveTo(88, fy); x.lineTo(W - 88, fy); x.stroke();
+    x.fillStyle = '#F4F6F8'; x.font = '800 38px ' + F; x.fillText(o.cta, 88, fy + 66, W - 176);
+    x.fillStyle = '#F5B800'; x.font = '800 32px ' + F; x.fillText(o.handle, 88, fy + 116);
+    x.fillStyle = '#A9B8CC'; x.font = '700 26px ' + F; x.fillText('A new game every day at midnight, Sydney time.', 88, fy + 164);
+    cv.toBlob(function (b) {
+      var say = function (t) { if (o.note) o.note.textContent = t; };
+      if (!b) { say('Could not make the image here.'); return; }
+      var file = new File([b], o.file, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var plain = function () {
+        var ln = document.createElement('a'); ln.href = URL.createObjectURL(b); ln.download = o.file; document.body.append(ln); ln.click(); ln.remove();
+        setTimeout(function () { URL.revokeObjectURL(ln.href); }, 4000);
+        say('Saved ' + o.file + '. Add it to your story from your photos.');
+      };
+      if (typeof claude !== 'undefined' && claude.use) claude.use('downloads').then(function (dl) {
+        if (!dl) { plain(); return; }
+        return dl.save({ filename: o.file, data: b }).then(function () { say('Saved ' + o.file + '. Add it to your story from your photos.'); }, function (e) { say(e && e.code === 'declined' ? 'Not saved.' : 'Could not save here.'); });
+      }).catch(plain);
+      else plain();
+    }, 'image/png');
+  }
+  var svg = o.mark && o.mark.cloneNode(true);
+  if (!svg) { paint(null); return; }
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', '132'); svg.setAttribute('height', '156');
+  var img = new Image();
+  img.onload = function () { paint(img); };
+  img.onerror = function () { paint(null); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+};
+
+window.ciTextStory=function(txt,end,won){let note=end.querySelector(".gp-note");if(!note){note=document.createElement("p");note.className="gp-note";note.setAttribute("aria-live","polite");end.append(note)}const h=end.querySelector("h3");window.insStoryText({mark:document.querySelector(".mark svg"),brand:["Cricket","Insider"],tag:"BBL  ·  DAILY GAME",text:txt,headline:h?h.textContent:"",won,cta:"Can you beat me? Play at cricketinsider.au",handle:"@cricketinsider.au",file:"cricketinsider-"+txt.split("\n")[0].split(" · ")[1].toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png",note})};
 /* Share to story: a 1080×1920 picture of a finished daily game. Coloured squares and arrows only, so it never gives away the answer. */
 window.insStory = function (o) {
   var W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;

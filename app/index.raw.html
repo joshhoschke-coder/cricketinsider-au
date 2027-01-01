@@ -111,6 +111,12 @@ a.mark{display:block;cursor:pointer}a.brand{display:block;color:inherit;text-dec
 <section class="page" id="start" aria-labelledby="nav-start">
  <div class="ptitle"><span class="kick">CricketInsider.au</span><h2>Home</h2><p id="st-intro">This week's BBL games and Tests, your team and the latest news, all in one place.</p></div>
  <section class="panel hm-gamebox" id="st-game" aria-label="Daily games"><div class="hm-games" id="hm-games"></div></section>
+ <section class="panel" id="st-bday" hidden aria-labelledby="st-bday-h">
+  <h2 id="st-bday-h" class="bd-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.2 1 2.4 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V8M12 5.5c.9-.9.9-1.9 0-2.5-.9.6-.9 1.6 0 2.5z"/></svg>Birthdays today</h2>
+  <ul class="bd-today" id="st-bd-list"></ul>
+  <div class="sacts bd-acts"><button type="button" class="ig-btn" data-igbd="story">Story graphic</button><button type="button" class="ig-btn" data-igbd="post">Post graphic</button><button type="button" class="ig-btn" data-igbdcap>Caption</button></div>
+  <div class="ig-panel" hidden></div>
+ </section>
  <div class="st-duo st-toprow">
   <div class="next st-next" id="st-next">
    <div class="cdtop"><span class="kick" id="st-nx-k">Next game</span><span class="cdwhen" id="st-nx-when">—</span></div>
@@ -287,6 +293,11 @@ button.st-box{cursor:pointer}button.st-box:hover{border-color:var(--gold)}
  <div class="ptitle"><span class="kick">Clubs</span><div class="pt-row"><h2>Pick a club</h2><div class="fav-row" id="fav-row"><button type="button" class="fav" id="fav-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg><span id="fav-lbl">Make this my team</span></button><span class="fav-note" id="fav-note">The Clubs page opens on your team each time you visit, on this device.</span></div></div><p>Each BBL club's games, results and full squad. Switch to Sheffield Shield above for the six states.</p></div>
  <div class="tgrid" id="team-grid" role="group" aria-label="Choose a club"></div>
  <div class="tbanner" id="team-banner"></div>
+ <section class="panel" id="team-bday">
+  <h2>Birthdays this week</h2>
+  <p class="sub">Players and the head coach with a birthday today or in the next 6 days, in Sydney time.</p>
+  <ul class="bd-list" id="tb-list"></ul>
+ </section>
  <section class="panel" id="team-games">
   <h2>Upcoming games</h2>
   <p class="sub">Sydney time (AEDT). Tap a game to open it in Fixtures, with its last five meetings.</p>
@@ -2294,6 +2305,41 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
    cta:"Pick yours at cricketinsider.au",handle:"@cricketinsider.au",file:"my-bbl-xi.png",note:msg})});
  draw()}}
 
+/* Birthdays: this week on each BBL club page, and today's on Home (hidden when there are none) */
+(function(){
+ // head coaches' dates of birth (Wikipedia)
+ const CDOB={"Adam Voges":"1979-10-04","Jeff Vaughan":"1974-03-26","Matthew Mott":"1973-10-03","Tim Paine":"1984-12-08","Cameron White":"1983-08-18","James Hopes":"1978-10-24","Luke Ronchi":"1981-04-23","Andrew Flintoff":"1977-12-06"};
+ const ROLE={BAT:"Batter",WK:"Wicketkeeper",AR:"All-rounder",BWL:"Bowler"};
+ const esc2=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+ const today=()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))};
+ const next=(dob,t)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dob||"");if(!m)return null;const y=+m[1],mo=+m[2]-1,d=+m[3];let yr=t.getUTCFullYear();
+  const on=Y=>{const lp=(Y%4===0&&Y%100!==0)||Y%400===0;return new Date(Date.UTC(Y,mo,mo===1&&d===29&&!lp?28:d))};let n=on(yr);if(n<t)n=on(++yr);return{date:n,days:Math.round((n-t)/864e5),age:yr-y}};
+ const dobOf=(k,n)=>{const P=window.PB15||{b:{}},b=P.b[k+"|"+n];if(b&&b[1])return b[1];for(const key in P.b)if(key.endsWith("|"+n)&&P.b[key][1])return P.b[key][1];return ""};
+ const people=(k,t,max)=>{const out=[];(SQ[k]||[]).forEach(p=>{const b=next(dobOf(k,p[0]),t);if(b&&b.days<=max)out.push({...b,name:p[0],k,sub:ROLE[p[1]]||"Player"})});
+  const co=T[k].coach,cb=next(CDOB[co],t);if(co&&cb&&cb.days<=max)out.push({...cb,name:co,k,sub:"Head coach",coach:true});return out};
+ const fmt=new Intl.DateTimeFormat("en-AU",{timeZone:"UTC",weekday:"short",day:"numeric",month:"short"});
+ function drawTeamBd(){const ul=document.getElementById("tb-list");if(!ul||!TEAM||!T[TEAM])return;const t=today();
+  const l=people(TEAM,t,6).sort((a,b)=>a.days-b.days||a.name.localeCompare(b.name));
+  ul.innerHTML=l.length?l.map(b=>`<li class="${b.days===0?"today":""}"><span class="bd-when">${b.days===0?"Today":b.days===1?"Tomorrow":fmt.format(b.date)}</span><span class="bd-who">${esc2(b.name)}${b.coach?'<span class="bd-role">Head coach</span>':""}</span><span class="bd-age">${b.days===0?"Turns":"Turning"} ${b.age}</span></li>`).join(""):`<li class="none">No ${esc2(T[TEAM].n)} birthdays in the next 7 days.</li>`}
+ let TODAY=[];
+ function drawHomeBd(){const sec=document.getElementById("st-bday");if(!sec)return;const t=today();TODAY=[];
+  for(const k in T)TODAY.push(...people(k,t,0));TODAY.sort((a,b)=>T[a.k].s.localeCompare(T[b.k].s)||a.name.localeCompare(b.name));
+  sec.hidden=!TODAY.length;document.getElementById("st-bd-list").innerHTML=TODAY.map(b=>`<li style="--c:${T[b.k].c}"><b>${esc2(b.name)}</b><span><i></i>${esc2(T[b.k].s)}${b.coach?" head coach":""} · turns ${b.age}</span></li>`).join("")}
+ const tag=k=>"#"+T[k].n.replace(/[^A-Za-z0-9]/g,"");
+ function caption(){const L=["🎂 HAPPY BIRTHDAY","","Birthday wishes today to:"];TODAY.forEach(b=>L.push(`• ${b.name} (${T[b.k].s}${b.coach?" head coach":""}), ${b.age} today`));
+  L.push("","Drop your birthday wishes below 👇","");const tags=["#BBL","#HappyBirthday",...[...new Set(TODAY.map(b=>tag(b.k)))].slice(0,2),"#Cricket","#CricketInsiderAU"];L.push([...new Set(tags)].slice(0,5).join(" "));return L.join("\n")}
+ document.addEventListener("click",e=>{const b=e.target.closest("#st-bday .ig-btn");if(!b||!TODAY.length)return;const panel=document.querySelector("#st-bday .ig-panel");
+  if(b.hasAttribute("data-igbdcap")){panel.hidden=false;panel.innerHTML='<label class="ig-cap-l" for="bd-cap-t">Caption</label><textarea class="bd-cap" id="bd-cap-t" rows="11"></textarea><div class="ig-actions"><button type="button" class="ig-save" data-bdcopy>Copy caption</button><button type="button" class="ig-close" data-bdclose>Close</button><span class="ig-note"></span></div>';
+   const ta=panel.querySelector("textarea");ta.value=caption();
+   panel.querySelector("[data-bdclose]").onclick=()=>{panel.replaceChildren();panel.hidden=true};
+   panel.querySelector("[data-bdcopy]").onclick=async()=>{const n=panel.querySelector(".ig-note");try{await navigator.clipboard.writeText(ta.value);n.textContent="Copied."}catch(x){ta.focus();ta.select();n.textContent="Press Ctrl+C (or Copy) to copy the selected text."}};return}
+  if(!window.igMake)return;const d=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date());
+  window.igMake("birthdays",b.dataset.igbd,{kicker:"BIRTHDAYS TODAY",date:d,headline:"Happy birthday",brandSub:"BBL · TESTS · SHEFFIELD SHIELD",
+   rows:TODAY.map(x=>({name:x.name,team:T[x.k].s,color:T[x.k].c,age:x.age,sub:x.sub})),footer:"Happy birthday from CricketInsider.au",file:"birthdays-"+d,caption:caption()},panel)});
+ const dt=window.drawTeam;window.drawTeam=function(){const r=dt?dt.apply(this,arguments):undefined;try{drawTeamBd()}catch(e){}return r};
+ const go=()=>{try{drawTeamBd();drawHomeBd()}catch(e){}};go();
+ let last=today().getTime();setInterval(()=>{const t=today().getTime();if(t!==last){last=t;go()}},60000);
+})();
 }
 </script>
 <script>
@@ -2598,6 +2644,23 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
         });
         y += rows.length * rh + (si === 0 ? secGap : 0);
       });
+    } else if (kind === 'birthdays') {
+      const rows = d.rows || [], n = rows.length || 1;
+      const rh = Math.min(S ? 190 : 150, Math.floor((bottom - y - 10) / n)), gap = Math.max(8, Math.round(rh * 0.1));
+      const big = Math.round(rh * 0.36), mid = Math.round(rh * 0.24);
+      rows.forEach((r, i) => {
+        const ry = y + i * rh, h = rh - gap;
+        rr(ctx, X, ry, MAXW, h, 20); ctx.fillStyle = PANEL; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = LINE; ctx.stroke();
+        ctx.fillStyle = hex(r.color) || MUTED; rr(ctx, X + 26, ry + h * 0.2, 10, h * 0.6, 5); ctx.fill();
+        // age on the right, with TURNS above it
+        ctx.textAlign = 'right'; ctx.font = `800 ${Math.round(mid * 0.72)}px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText('TURNS', X + MAXW - 30, ry + h / 2 - big * 0.42);
+        ctx.font = `italic 900 ${Math.round(big * 1.25)}px ${FAM}`; ctx.fillStyle = GOLD; ctx.fillText(String(r.age), X + MAXW - 30, ry + h / 2 + big * 0.62); ctx.textAlign = 'left';
+        let nf = big; ctx.font = `italic 900 ${nf}px ${FAM}`; const nm = String(r.name).toUpperCase();
+        while (nf > 22 && ctx.measureText(nm).width > MAXW - 62 - 210) { nf -= 2; ctx.font = `italic 900 ${nf}px ${FAM}`; }
+        ctx.fillStyle = FG; ctx.fillText(nm, X + 62, ry + h / 2 - 2);
+        ctx.font = `700 ${Math.round(mid * 0.95)}px ${FAM}`; ctx.fillStyle = '#C9D3DF'; ctx.fillText(`${r.team} · ${r.sub}`, X + 62, ry + h / 2 + Math.round(mid * 1.25));
+      });
+      y += n * rh;
     } else if (kind === 'result') {
       // score cards
       const ch = S ? 150 : 128;
@@ -3265,4 +3328,21 @@ window.insTeamImage = function (o) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<style>
+.bd-list,.bd-today{list-style:none;margin:0;padding:0;display:flex;gap:8px}
+.bd-list{flex-direction:column}.bd-today{flex-wrap:wrap}
+.bd-list li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bd-list li.none{display:block;color:var(--muted);font-size:14px}
+.bd-list li.today{border-color:var(--gold)}
+.bd-when{font-size:13px;font-weight:800;color:var(--muted)}.bd-list li.today .bd-when{color:var(--gold)}
+.bd-who{display:flex;justify-content:flex-start;text-align:left;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:700;font-size:15px;min-width:0}
+.bd-role{padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted)}
+.bd-age{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.bd-today li{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.bd-today b{font-size:15px;font-weight:800}.bd-today span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.bd-today i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.bd-h{display:flex;align-items:center;gap:10px}.bd-h svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#st-bday{display:flex;flex-direction:column;gap:12px}#st-bday[hidden]{display:none}
+.bd-cap{width:100%;box-sizing:border-box;min-height:220px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+</style>
 </body></html>

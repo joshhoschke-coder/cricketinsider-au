@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:12:54Z",
+ "updated": "2027-01-01T05:13:28Z",
  "stories": [
   {
    "id": "c163",
@@ -101,6 +101,20 @@
     "Scorchers"
    ],
    "summary": "Matt Gilkes' near-century set up a big Thunder total in Perth before their bowlers dismantled the Scorchers' chase for a lopsided win.",
+   "league": "BBL"
+  },
+  {
+   "id": "c164",
+   "headline": "'Go all the way': Why Gilkes believes Thunder can claim title",
+   "url": "https://www.cricket.com.au/news/4629654/go-all-the-way-why-matthew-gilkes-believes-sydney-thunder-can-claim-bbl16-title-sydney-thunder-v-perth-scorchers-stats-highlights-latest-news",
+   "source": "cricket.com.au",
+   "date": "2026-12-31",
+   "date_exact": "yes",
+   "teams": [
+    "Thunder",
+    "Scorchers"
+   ],
+   "summary": "Coming off his 99 in the win over Perth, Matthew Gilkes says the Thunder have what it takes to win BBL|16, pointing to the confidence building in the group.",
    "league": "BBL"
   },
   {
@@ -728,17 +742,6 @@
    ],
    "summary": "The Scorchers name an unchanged side for their Boxing Day night clash at Perth Stadium, keeping their pace trio of Lance Morris, Mahli Beardman and Jhye Richardson together. The Stars bring in former Scorcher Finn Allen and Austin Anlezark, with Todd Murphy away on Test duty.",
    "league": "BBL"
-  },
-  {
-   "id": "c125",
-   "headline": "Murphy, Weatherald recalled amid four Boxing Day changes",
-   "url": "https://www.cricket.com.au/news/4627966/pat-cummins-australia-xi-boxing-day-test-mcg-konstas-weatherald-renshaw-starc-injuries-melbourne-new-zealand-tom-latham",
-   "source": "cricket.com.au",
-   "date": "2026-12-25",
-   "date_exact": "yes",
-   "teams": [],
-   "summary": "Australia have made four changes for the Boxing Day Test, bringing back Jake Weatherald and Todd Murphy while Pat Cummins and Josh Hazlewood return to the attack. Mitchell Swepson and Michael Neser make way, with Matt Renshaw and Mitchell Starc sidelined by hamstring injuries as Australia trail the series 1-0.",
-   "league": "Test"
   },
   {
    "id": "c85",

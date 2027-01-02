@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:12:55Z",
+ "updated": "2027-01-02T13:13:07Z",
  "stories": [
   {
    "id": "c175",
@@ -41,6 +41,17 @@
    ],
    "summary": "Jamie Overton's time with the Stars is over. He flew out on Saturday to join England for their three-match ODI series in South Africa, which starts on 10 January, one game earlier than expected. Paul Walter returns to the Stars' side as an international replacement player.",
    "league": "BBL"
+  },
+  {
+   "id": "c176",
+   "headline": "Starc, Renshaw on track for Sydney Test returns",
+   "url": "https://www.cricket.com.au/news/4630130/mitchell-starc-matt-renshaw-josh-hazlewood-fitness-update-australia-training-watch-test-series-new-zealand-scg-sydney-hamstring-injury-latest",
+   "source": "cricket.com.au",
+   "date": "2027-01-02",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "Mitchell Starc and Matt Renshaw look set to come back into Australia's side for the series-deciding SCG Test against New Zealand after both missed Boxing Day with hamstring trouble. Encouraging training sessions in Sydney have eased concerns over their fitness.",
+   "league": "Test"
   },
   {
    "id": "c167",
@@ -731,20 +742,6 @@
     "Heat"
    ],
    "summary": "The Sixers defended 169 to beat the Heat by 27 runs at the SCG on Boxing Day, but a nasty collision between fielders during the game took the shine off the result.",
-   "league": "BBL"
-  },
-  {
-   "id": "c138",
-   "headline": "Bancroft's strategic retirement inspires Thunder to key win",
-   "url": "https://www.cricket.com.au/news/4628422/sydney-thunder-v-melbourne-renegades-match-report-big-bash-league-bbl16-news-scores-highlights-cameron-bancroft-retired-out-chris-green-daniel-sams-warner",
-   "source": "cricket.com.au",
-   "date": "2026-12-27",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Renegades"
-   ],
-   "summary": "The Thunder pulled Cameron Bancroft out of the innings mid-stream and then leaned on Chris Green's spin to beat the Renegades by 35 runs at ENGIE Stadium. David Warner's 40 off 25 led the way to 7-176 before the Renegades were all out for 141.",
    "league": "BBL"
   },
   {

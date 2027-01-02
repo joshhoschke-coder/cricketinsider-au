@@ -32,7 +32,7 @@
       return len(r.g) >= 8 || (m === 'practice' ? len(r.g) && r.g.indexOf(r.a) >= 0 : len(r.g) && ((window.cpStat && window.cpStat()) || {}).over);
     }),
     'bbl-hilo': two('hilo', 'a', function (r) { return JSON.stringify(r.c); }, function (r, m) {
-      return len(r.a) && (r.a.indexOf(0) >= 0 || len(r.a) >= (m === 'daily' ? 10 : len(r.c) - 1));
+      return len(r.a) && (r.a.filter(function (x) { return !x; }).length > 1 || len(r.a) >= (m === 'daily' ? 10 : len(r.c) - 1));
     }),
     'bbl-mystery': two('mystery', 'g', function (r) { return r.q; }, function (r) { return r.done; }),
     'smxinsider-guess': one('guess', guesses),

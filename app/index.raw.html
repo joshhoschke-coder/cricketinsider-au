@@ -920,7 +920,7 @@ tr.h2h-row:hover td{background:var(--goldsoft)}
 </section>
 <section class="page" id="hilo" hidden aria-labelledby="nav-more">
  <a class="mback" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
- <div class="ptitle"><span class="kick">More</span><h2>Higher or lower</h2><p>Today's stat comes from this Big Bash season. Does the next player have a higher or lower number than the one before? Ten in a row is a perfect day. One wrong answer ends your run.</p></div>
+ <div class="ptitle"><span class="kick">More</span><h2>Higher or lower</h2><p>Today's stat comes from this Big Bash season. Does the next player have a higher or lower number than the one before? Ten in a row is a perfect day. You can get one wrong and keep going; a second mistake ends your run.</p></div>
  <section class="panel" id="hl">
   <div class="gp-top"><span id="hl-mode"></span><span id="hl-count"></span></div>
   <div class="hl-stat" id="hl-stat"></div>
@@ -1849,7 +1849,8 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 }
 
 /* Daily game: Higher or lower (BBL|16 numbers from scorecards.json) */
-{const $=id=>document.getElementById(id),KEY="bbl-hilo",ROUNDS=10;
+{const $=id=>document.getElementById(id),KEY="bbl-hilo",ROUNDS=10,LIVES=1; /* LIVES: mistakes allowed before the run ends */
+ const missed=a=>a.filter(x=>!x).length,out=a=>missed(a)>LIVES;
  const syd=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const hash=str=>{let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
  const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -1876,24 +1877,24 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
  const fmt=(st,v)=>st==="sr"?v.toFixed(1):String(v);
  const card=(c,st,show,cls)=>{const t=T[c[1]]||{n:c[1],s:c[1],c:"#888"};return `<div class="hl-card ${cls||""}" style="--tc:${t.c}"><span class="hl-club">${esc(t.n)}</span><b class="hl-name">${esc(c[0])}</b><span class="hl-val">${show?fmt(st,c[3]):"?"}</span><span class="hl-lab">${esc(STATS.find(x=>x.id===st).lab)}</span></div>`};
  const max=()=>MODE==="daily"?ROUNDS:ST.c.length-1;
- const draw=(reveal)=>{if(!ST||!ST.c)return;const st=STATS.find(x=>x.id===ST.s),right=ST.a.filter(Boolean).length,lost=ST.a.includes(0),over=lost||ST.a.length>=max();
+ const draw=(reveal)=>{if(!ST||!ST.c)return;const st=STATS.find(x=>x.id===ST.s),right=ST.a.filter(Boolean).length,left=Math.max(0,LIVES-missed(ST.a)),lost=out(ST.a),over=lost||ST.a.length>=max();
   $("hl-mode").textContent=MODE==="daily"?"Today · "+new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",day:"numeric",month:"short"}).format(new Date()):"Endless practice";
-  $("hl-count").textContent=MODE==="daily"?`Score ${right} of ${ROUNDS}`:`Streak ${right} · Best ${Math.max(load().best||0,right)}`;
+  $("hl-count").textContent=MODE==="daily"?`Score ${right} of ${ROUNDS}${over?"":left?" · 1 mistake allowed":" · No mistakes left"}`:`Score ${right} · Best ${Math.max(load().best||0,right)}${over?"":left?" · 1 mistake allowed":" · No mistakes left"}`;
   $("hl-stat").innerHTML=`Today's stat <b>${esc(st.long)}</b>`;if(MODE!=="daily")$("hl-stat").innerHTML=`Stat <b>${esc(st.long)}</b>`;
   const i=Math.min(ST.a.length-(reveal!=null?1:0),max()-1),A=ST.c[i],B=ST.c[i+1];
   if(over&&reveal==null){$("hl-pair").innerHTML=""}else{
    const res=reveal==null?"":reveal?"is-right":"is-wrong";
    $("hl-pair").innerHTML=card(A,ST.s,true,"is-a")+`<span class="hl-vs" aria-hidden="true">vs</span>`+card(B,ST.s,reveal!=null,"is-b "+res)+
-    `<p class="hl-q">${reveal==null?`Does <b>${esc(B[0])}</b> have a higher or lower number than <b>${esc(A[0])}</b>?`:reveal?"Correct!":"Not this time."}</p>`}
+    `<p class="hl-q">${reveal==null?`Does <b>${esc(B[0])}</b> have a higher or lower number than <b>${esc(A[0])}</b>?`:reveal?"Correct!":over?"Not this time.":"Not this time. That's your one mistake, so keep going."}</p>`}
   $("hl-acts").hidden=over&&reveal==null;for(const b of $("hl-acts").children)b.disabled=reveal!=null||over;
   $("hl-trail").innerHTML=MODE==="daily"?Array.from({length:ROUNDS},(_,k)=>`<i class="${k<ST.a.length?(ST.a[k]?"ok":"no"):""}"></i>`).join(""):"";
   const end=$("hl-end");
   if(over&&reveal==null){end.hidden=false;const perfect=right===max();
    const sum=ST.c.slice(0,ST.a.length+1).map((c,k)=>`<li><b>${esc(c[0])}</b><span>${esc((T[c[1]]||{s:c[1]}).s)}</span><em>${fmt(ST.s,c[3])}</em></li>`).join("");
-   end.innerHTML=`<h3>${MODE==="daily"?(perfect?"Perfect ten!":right>=7?"Great run":right>=4?"Not bad":"Tough one"):"Run over"}</h3><p>${MODE==="daily"?`You scored <b style="color:var(--fg)">${right} out of ${ROUNDS}</b> on ${esc(st.long.toLowerCase())}.`:`Your streak: <b style="color:var(--fg)">${right}</b>. Best: ${load().best||right}.`}</p><ol class="hl-sum">${sum}</ol><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="hl-share">Copy result</button><button type="button" class="gp-btn" id="hl-story">Share to story</button><button type="button" class="gp-btn ghost" id="hl-prac">Endless practice</button>`:`<button type="button" class="gp-btn" id="hl-prac">Go again</button><button type="button" class="gp-btn ghost" id="hl-day">Back to today's game</button>`}</div>`;
+   end.innerHTML=`<h3>${MODE==="daily"?(perfect?"Perfect ten!":right>=7?"Great run":right>=4?"Not bad":"Tough one"):"Run over"}</h3><p>${MODE==="daily"?`You scored <b style="color:var(--fg)">${right} out of ${ROUNDS}</b> on ${esc(st.long.toLowerCase())}.`:`You got <b style="color:var(--fg)">${right}</b> right. Best: ${load().best||right}.`}</p><ol class="hl-sum">${sum}</ol><div class="gp-acts">${MODE==="daily"?`<button type="button" class="gp-btn" id="hl-share">Copy result</button><button type="button" class="gp-btn" id="hl-story">Share to story</button><button type="button" class="gp-btn ghost" id="hl-prac">Endless practice</button>`:`<button type="button" class="gp-btn" id="hl-prac">Go again</button><button type="button" class="gp-btn ghost" id="hl-day">Back to today's game</button>`}</div>`;
    $("hl-msg").textContent=""}else{end.hidden=true;end.innerHTML=""}};
- $("hl-acts").addEventListener("click",e=>{const b=e.target.closest("[data-hl]");if(!b||BUSY||!ST)return;const i=ST.a.length;if(ST.a.includes(0)||i>=max())return;
-  const A=ST.c[i],B=ST.c[i+1],hi=b.dataset.hl==="1",ok=hi?B[3]>A[3]:B[3]<A[3];ST.a.push(ok?1:0);if(MODE==="practice"&&!ok)ST.end=1;save();BUSY=true;draw(ok);
+ $("hl-acts").addEventListener("click",e=>{const b=e.target.closest("[data-hl]");if(!b||BUSY||!ST)return;const i=ST.a.length;if(out(ST.a)||i>=max())return;
+  const A=ST.c[i],B=ST.c[i+1],hi=b.dataset.hl==="1",ok=hi?B[3]>A[3]:B[3]<A[3];ST.a.push(ok?1:0);if(MODE==="practice"&&out(ST.a))ST.end=1;save();BUSY=true;draw(ok);
   setTimeout(()=>{BUSY=false;draw();if(window.hmGames)window.hmGames()},1100)});
  $("hl-end").addEventListener("click",async e=>{const id=e.target.id;
   if(id==="hl-prac")start("practice",true);else if(id==="hl-day")start("daily");
@@ -1901,7 +1902,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
    const txt=`CricketInsider.au · Higher or lower · ${ST.day}\n${st.lab}: ${r}/${ROUNDS}\n`+Array.from({length:ROUNDS},(_,k)=>k<ST.a.length?(ST.a[k]?"🟩":"🟥"):"⬛").join("")+"\ncricketinsider.au";
    if(id==="hl-story"){window.ciTextStory(txt,e.currentTarget);return}
    try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(err){e.target.textContent="Couldn't copy"}setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Copy result"},1800)}});
- window.hlStat=()=>{const d=load().daily;if(!d||d.day!==syd()||!d.a||!d.a.length)return null;const r=d.a.filter(Boolean).length,over=d.a.includes(0)||d.a.length>=ROUNDS;
+ window.hlStat=()=>{const d=load().daily;if(!d||d.day!==syd()||!d.a||!d.a.length)return null;const r=d.a.filter(Boolean).length,over=out(d.a)||d.a.length>=ROUNDS;
   return{n:d.a.length,won:over&&r===ROUNDS,over,sub:over?(r===ROUNDS?"✓ Perfect 10 out of 10":`Scored ${r} out of ${ROUNDS} today`):`${r} right so far · keep going`,dots:Array.from({length:ROUNDS},(_,k)=>k<d.a.length?(d.a[k]?"is-win":"is-miss"):"")}};
  const wait=f=>{if(window.SC16)f();else{let n=0;const t=setInterval(()=>{if(window.SC16||++n>60){clearInterval(t);if(window.SC16)f()}},300)}};
  window.hlShow=()=>wait(()=>{AGG=agg();$("hl-note").textContent=`Numbers are BBL|16 so far (${AGG.games} games), from the cricket.com.au scorecards. A new stat and new players every day at midnight, Sydney time.`;if(!ST||(MODE==="daily"&&ST.day!==syd()))start(MODE==="practice"&&ST?"practice":"daily");else draw()});
@@ -1965,7 +1966,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
 {const syd=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const G=[{key:"bbl-guess",start:Date.UTC(2026,11,29),max:8,title:"Guess the player",go:"#guess",ico:"?",blurb:"A new mystery Big Bash player every day. Each guess shows how close you are. 8 guesses."},
           {key:"bbl-career",start:Date.UTC(2026,11,31),max:8,title:"Career path",go:"#career",ico:"⇢",blurb:"Name the player from the teams he has played for. Every wrong guess reveals a clue. 8 guesses."},
-          {key:"bbl-hilo",fn:"hlStat",start:Date.UTC(2026,11,31),max:10,title:"Higher or lower",go:"#hilo",ico:"⇅",blurb:"Ten BBL players, one stat. Higher or lower than the last? One slip ends your run."},
+          {key:"bbl-hilo",fn:"hlStat",start:Date.UTC(2026,11,31),max:10,title:"Higher or lower",go:"#hilo",ico:"⇅",blurb:"Ten BBL players, one stat. Higher or lower than the last? One mistake allowed."},
           {key:"bbl-mystery",fn:"msStat",start:Date.UTC(2026,11,31),max:6,title:"Mystery scorecard",go:"#mystery",ico:"#",blurb:"A real BBL|16 innings with the name hidden. Wrong guesses reveal clues. 6 guesses."}];
  window.hmGames=()=>{const box=document.getElementById("hm-games");if(!box)return;const day=syd();
   box.innerHTML=G.map(g=>{let st={};try{st=(JSON.parse(localStorage.getItem(g.key)||"{}")||{}).daily||{}}catch(e){}

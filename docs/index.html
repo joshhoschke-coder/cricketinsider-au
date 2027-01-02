@@ -1517,7 +1517,7 @@ document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.targe
 /* open one Test in Fixtures (Tests view), from the calendar */
 window.openTestFx=k=>{comp="TEST";try{localStorage.setItem("bbl16comp","TEST")}catch(e){}openTest=TST[k]?k:null;drawFx();location.hash="fixtures";
  setTimeout(()=>{const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true})}},80)};
-/* Share this scorecard: an Instagram story graphic of both innings */
+/* Share this scorecard: a post-size (1080x1350) graphic of both innings */
 document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target.closest(".scd-share");if(!b||!window.igShare)return;const n=+b.dataset.scs,r=RES[n],f=F.find(x=>x[0]===n),m=(window.SC16||[]).find(x=>x.m===n);if(!r||!f||!m)return;
  const[dd,mm]=f[1].split("/").map(Number),w=T[r.winner],sh=t=>{const a=t.split(" ");return a.length>1?a[0][0]+" "+a.slice(1).join(" "):t};
  window.igShare("scorecard",{kicker:`BBL|16 · MATCH ${n} SCORECARD`,day:new Date(Date.UTC(mm===12?2026:2027,mm-1,dd)).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(",",""),headline:w?`${w.s} win by ${r.margin}`:(r.margin||"No result"),colors:[T[f[2]].c,T[f[3]].c],venue:V[f[4]],pom:r.pom||"",
@@ -2677,6 +2677,7 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
   async function render(kind, fmt, d) {
     try { await document.fonts.ready; } catch (e) { /* draw with what is loaded */ }
     const W = 1080, H = fmt === 'story' ? 1920 : 1350, S = fmt === 'story';
+    const SP = kind === 'scorecard' && !S; // post-size scorecard: a tighter header leaves room for two full innings
     const cols = (d.colors || []).map(hex).filter(Boolean); const main = cols[0] || GOLD;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
     // background: same house look as the news story graphic
@@ -2684,14 +2685,14 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     const g = ctx.createRadialGradient(W * 0.85, H * 0.12, 40, W * 0.85, H * 0.12, 1100); g.addColorStop(0, main + '55'); g.addColorStop(1, main + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     const g2 = ctx.createLinearGradient(0, H * 0.55, 0, H); g2.addColorStop(0, 'rgba(18,128,74,0)'); g2.addColorStop(1, 'rgba(18,128,74,0.28)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(W - 60, -40); ctx.rotate(Math.PI / 5);
-    (cols.length ? cols : [GOLD]).slice(0, 3).forEach((c, i) => { ctx.globalAlpha = 0.85 - i * 0.2; ctx.fillStyle = c; ctx.fillRect(-20 + i * 56, -200, 36, 640); });
+    (cols.length ? cols : [GOLD]).slice(0, 3).forEach((c, i) => { ctx.globalAlpha = 0.85 - i * 0.2; ctx.fillStyle = c; ctx.fillRect(-20 + i * 56, -200, 36, SP ? 490 : 640); });
     ctx.restore(); ctx.globalAlpha = 1;
     ctx.save(); ctx.globalAlpha = 0.05; ctx.translate(W - 560, H - 980); ctx.scale(5, 5); ctx.fillStyle = '#FFFFFF'; ctx.fill(new Path2D(SHIELD)); ctx.restore();
     const bar = cols.length ? cols : [GOLD], bTop = S ? 420 : 280, bH = S ? 1080 : 860;
     bar.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, bTop + (bH / bar.length) * i, 18, bH / bar.length); });
     const X = 88, MAXW = W - X * 2;
     // brand row
-    const by0 = S ? 200 : 90;
+    const by0 = S ? 200 : SP ? 62 : 90;
     ctx.save(); ctx.translate(X, by0); ctx.scale(0.82, 0.82); const p = new Path2D(SHIELD); ctx.fillStyle = GREEN; ctx.fill(p); ctx.lineWidth = 7; ctx.strokeStyle = GOLD; ctx.stroke(p);
     ctx.fillStyle = '#FFFFFF'; [40, 61, 82].forEach(px => ctx.fillRect(px, 56, 10, 62)); ctx.fillStyle = GOLD; ctx.fillRect(38, 48, 28, 6); ctx.fillRect(68, 48, 26, 6); ctx.restore();
     ctx.textBaseline = 'alphabetic'; ctx.fillStyle = FG; ctx.font = `900 58px ${FAM}`; ctx.fillText('Cricket', X + 140, by0 + 68);
@@ -2699,32 +2700,41 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     ctx.font = `900 30px ${FAM}`; const pw = ctx.measureText('.au').width + 24; rr(ctx, bx, by0 + 32, pw, 44, 10); ctx.fillStyle = GREEN; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.fillText('.au', bx + 12, by0 + 65);
     ctx.font = `700 24px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText(d.brandSub || 'BBL|16 · FIXTURES · CLUBS · FINALS', X + 142, by0 + 110);
     // kicker + date
-    let y = S ? 470 : 330;
+    let y = S ? 470 : SP ? 246 : 330;
     ctx.font = `800 30px ${FAM}`; const kw = ctx.measureText(d.kicker).width + 40; rr(ctx, X, y - 38, kw, 54, 27); ctx.fillStyle = GOLD; ctx.fill(); ctx.fillStyle = NAVY; ctx.fillText(d.kicker, X + 20, y - 1);
     let day = (fmtDay(d.date) || '').toUpperCase(); if (day) { ctx.fillStyle = MUTED; ctx.font = `700 30px ${FAM}`; const lim = W - 330 - (X + kw + 22); if (ctx.measureText(day).width > lim) day = day.replace(/([A-Z]{3})[A-Z]+$/, '$1'); if (ctx.measureText(day).width <= lim) ctx.fillText(day, X + kw + 22, y - 1); }
     const footY = H - (S ? 268 : 70), bottom = footY - (S ? 70 : 50);
     // headline
-    y += S ? 70 : 50;
-    const maxLines = kind === 'scorecard' ? 1 : kind === 'result' || kind === 'ladder' || kind === 'leaders' ? 2 : (S ? 5 : 4); let hs = kind === 'scorecard' ? 84 : kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' || kind === 'leaders' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
+    y += S ? 70 : SP ? 26 : 50;
+    const maxLines = kind === 'scorecard' ? 1 : kind === 'result' || kind === 'ladder' || kind === 'leaders' ? 2 : (S ? 5 : 4); let hs = kind === 'scorecard' ? (SP ? 72 : 84) : kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' || kind === 'leaders' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
     for (; hs >= (kind === 'scorecard' ? 44 : 56); hs -= 4) { ctx.font = `900 ${hs}px ${FAM}`; hl = wrap(ctx, d.headline, MAXW); if (hl.length <= maxLines) break; }
     const hLead = Math.round(hs * 1.08); ctx.fillStyle = FG; hl.forEach((ln, i) => ctx.fillText(ln, X, y + hs + i * hLead));
     y += hs + (hl.length - 1) * hLead + (S ? 48 : 36);
 
     if (kind === 'scorecard') {
       // venue and player of the match, then both innings: batting on the left, bowling on the right
-      y -= 14; ctx.font = `600 28px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText([d.venue, d.day].filter(Boolean).join(' · '), X, y + 28); y += 46;
-      if (d.pom) { ctx.font = `700 28px ${FAM}`; ctx.fillStyle = GOLD; ctx.fillText('Player of the match: ' + d.pom, X, y + 28); y += 46; }
-      y += 8;
-      const cs = d.cards || [], rowsOf = c => Math.max(c.bat.length, c.bowl.length), headH = 74, gapC = 22, padB = 14, n = cs.reduce((a, c) => a + rowsOf(c), 0) || 1;
-      const rh = Math.min(44, Math.floor((bottom + 14 - y - cs.length * (headH + padB) - gapC) / n)), fs = Math.min(28, Math.round(rh * 0.74));
+      const where = [d.venue, d.day].filter(Boolean).join(' · ');
+      if (SP) {
+        y -= 22; let z = 26; const pt = d.pom ? 'Player of the match: ' + d.pom : '';
+        for (; z > 18; z--) { ctx.font = `700 ${z}px ${FAM}`; if (ctx.measureText(where + pt).width + 30 <= MAXW) break; }
+        ctx.fillStyle = MUTED; ctx.fillText(where, X, y + 26);
+        if (pt) { ctx.fillStyle = GOLD; ctx.textAlign = 'right'; ctx.fillText(pt, X + MAXW, y + 26); ctx.textAlign = 'left'; }
+        y += 44;
+      } else {
+        y -= 14; ctx.font = `600 28px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText(where, X, y + 28); y += 46;
+        if (d.pom) { ctx.font = `700 28px ${FAM}`; ctx.fillStyle = GOLD; ctx.fillText('Player of the match: ' + d.pom, X, y + 28); y += 46; }
+        y += 8;
+      }
+      const cs = d.cards || [], rowsOf = c => Math.max(c.bat.length, c.bowl.length), headH = SP ? 62 : 74, gapC = SP ? 14 : 22, padB = SP ? 10 : 14, floor = SP ? footY - 64 : bottom + 14, lift = SP ? 6 : 0, n = cs.reduce((a, c) => a + rowsOf(c), 0) || 1;
+      const rh = Math.min(44, Math.floor((floor - y - cs.length * (headH + padB) - gapC) / n)), fs = Math.min(28, Math.round(rh * 0.74));
       const fit = (t, w, wt) => { let z = fs; ctx.font = `${wt} ${z}px ${FAM}`; while (z > 16 && ctx.measureText(t).width > w) { z--; ctx.font = `${wt} ${z}px ${FAM}`; } };
       cs.forEach(c => {
         const h = headH + rowsOf(c) * rh + padB;
         rr(ctx, X, y, MAXW, h, 24); ctx.fillStyle = PANEL; ctx.fill(); ctx.lineWidth = c.win ? 4 : 2; ctx.strokeStyle = c.win ? GOLD : LINE; ctx.stroke();
-        ctx.fillStyle = hex(c.color) || MUTED; rr(ctx, X + 24, y + 18, 10, 40, 5); ctx.fill();
-        ctx.font = `900 40px ${FAM}`; ctx.fillStyle = FG; ctx.fillText(c.nick, X + 50, y + 52);
-        ctx.textAlign = 'right'; ctx.font = `700 24px ${FAM}`; ctx.fillStyle = MUTED; const ot = c.overs + ' ov', ow = ctx.measureText(ot).width; ctx.fillText(ot, X + MAXW - 26, y + 51);
-        ctx.font = `italic 900 50px ${FAM}`; ctx.fillStyle = c.win ? GOLD : FG; ctx.fillText(c.score, X + MAXW - 26 - ow - 16, y + 54); ctx.textAlign = 'left';
+        ctx.fillStyle = hex(c.color) || MUTED; rr(ctx, X + 24, y + 18 - lift, 10, 40, 5); ctx.fill();
+        ctx.font = `900 40px ${FAM}`; ctx.fillStyle = FG; ctx.fillText(c.nick, X + 50, y + 52 - lift);
+        ctx.textAlign = 'right'; ctx.font = `700 24px ${FAM}`; ctx.fillStyle = MUTED; const ot = c.overs + ' ov', ow = ctx.measureText(ot).width; ctx.fillText(ot, X + MAXW - 26, y + 51 - lift);
+        ctx.font = `italic 900 50px ${FAM}`; ctx.fillStyle = c.win ? GOLD : FG; ctx.fillText(c.score, X + MAXW - 26 - ow - 16, y + 54 - lift); ctx.textAlign = 'left';
         const mid = X + 486, R1 = mid - 20, R2 = X + MAXW - 26, by = y + headH;
         ctx.fillStyle = LINE; ctx.fillRect(mid, by + 2, 2, h - headH - padB - 2);
         c.bat.forEach((q, i) => { const b = by + i * rh + rh * 0.72, no = q[1].slice(-1) === '*';
@@ -2854,24 +2864,24 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     return cv;
   }
 
-  // a story graphic any visitor can share: preview first, then the phone's own share sheet (or a saved image)
+  // a post-size graphic any visitor can share: preview first, then the phone's own share sheet (or a saved image)
   window.igShare = async function (kind, d, panel) {
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
     panel.hidden = false; const note = mk('p', 'ig-note', 'Making the graphic…'); panel.replaceChildren(note);
-    let cv, blob; try { cv = await render(kind, 'story', d); blob = await new Promise(f => cv.toBlob(f, 'image/png')); } catch (e) { blob = null; }
+    let cv, blob; try { cv = await render(kind, 'post', d); blob = await new Promise(f => cv.toBlob(f, 'image/png')); } catch (e) { blob = null; }
     if (!blob) { note.textContent = 'Could not make the graphic here.'; return; }
     const name = 'cricketinsider-' + kind + '-' + d.file + '.png', file = new File([blob], name, { type: 'image/png' });
     const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
-    const img = mk('img', 'ig-img'); img.src = cv.toDataURL('image/png'); img.alt = 'Scorecard story graphic: ' + d.headline;
-    const row = mk('div', 'ig-actions'), go = mk('button', 'ig-save', can ? 'Share to story' : 'Save image'), close = mk('button', 'ig-close', 'Close'); go.type = close.type = 'button'; row.append(go, close);
-    note.textContent = can ? 'Tap Share to story, then pick Instagram.' : 'Save it, then add it to your story.';
+    const img = mk('img', 'ig-img'); img.src = cv.toDataURL('image/png'); img.alt = 'Scorecard graphic: ' + d.headline;
+    const row = mk('div', 'ig-actions'), go = mk('button', 'ig-save', can ? 'Share image' : 'Save image'), close = mk('button', 'ig-close', 'Close'); go.type = close.type = 'button'; row.append(go, close);
+    note.textContent = can ? 'Tap Share image, then pick Instagram.' : 'Save it, then post it from your photos.';
     panel.replaceChildren(row, note, img);
     close.addEventListener('click', () => { panel.replaceChildren(); panel.hidden = true; });
     const save = async () => {
       let dl = null; try { dl = (typeof claude !== 'undefined' && claude.use) ? await claude.use('downloads') : null; } catch (e) { dl = null; }
-      if (dl) { try { await dl.save({ filename: name, data: blob }); note.textContent = 'Saved. Add it to your story from your photos.'; } catch (e) { note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Press and hold the image to save it.'; } return; }
+      if (dl) { try { await dl.save({ filename: name, data: blob }); note.textContent = 'Saved to your device, ready to post.'; } catch (e) { note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Press and hold the image to save it.'; } return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      note.textContent = 'Saved. Add it to your story from your photos.';
+      note.textContent = 'Saved to your device, ready to post.';
     };
     go.addEventListener('click', () => { if (!can) { save(); return; } navigator.share({ files: [file] }).catch(e => { if (!e || e.name !== 'AbortError') save(); }); });
   };

@@ -698,6 +698,16 @@ tr.tst{cursor:pointer}tr.tst:hover td,tr.tst.open td{background:var(--panel2)}tr
 .fx-res b{color:var(--fg);font-weight:700}.fx-res .dot{width:8px;height:8px;margin-right:6px}
 .msum{margin:0 8px 10px;background:var(--panel2);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;white-space:normal}
 .msum .kick{font-size:12px}
+.scd{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.scd summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;font-size:14.5px;font-weight:800;color:var(--gold)}
+.scd summary::-webkit-details-marker{display:none}.scd summary::after{content:"▾"}.scd[open] summary::after{content:"▴"}
+.scd summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:12px}
+.scd-in{padding:0 10px 12px}.scd h4{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font-size:15px;font-weight:800}.scd h4 span{flex:1}.scd h4 b{font-size:20px;font-weight:900;font-style:italic}.scd h4 small{font-size:12px;color:var(--muted);font-weight:600}
+.scd table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px;table-layout:fixed}
+.scd th{width:13%;padding:7px 2px;text-align:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);border-bottom:2px solid var(--line)}
+.scd th:first-child{width:auto;text-align:left}.scd td{padding:8px 2px;text-align:center;border-bottom:1px solid rgba(36,64,106,.6);font-variant-numeric:tabular-nums}
+.scd td:first-child{text-align:left;font-weight:700;overflow-wrap:anywhere}.scd td.k{font-weight:900}.scd td.no{color:var(--gold)}
+.scd tr.x td{color:var(--muted);font-weight:600}.scd-key{margin:0 2px;font-size:12px;color:var(--muted)}
 .m-pom{font-size:13px;color:var(--muted)}.m-pom b{color:var(--fg)}
 .m-sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
 .m-inn{display:flex;align-items:baseline;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -1447,12 +1457,19 @@ window.newsCaption=(st,cl)=>{const L=[`${st.headline} 🏏`,""];if(st.summary)L.
 let RES={};
 const resLine=r=>{if(!r.winner)return `<span class="fx-res"><b>${esc(r.margin||"No result")}</b></span>`;
  const w=T[r.winner];return `<span class="fx-res"><b><i class="dot" style="background:${w.c}"></i>${w.s} won by ${esc(r.margin)}</b>${(r.inn||[]).map(i=>T[i[0]]?` · ${T[i[0]].s} ${esc(i[1])}${i[2]&&i[2]!=="20"?` (${esc(i[2])} ov)`:""}`:"").join("")}</span>`};
+/* full scorecard of a played BBL game, from scorecards.json */
+const scoreHtml=n=>{const m=(window.SC16||[]).find(x=>x.m===n);if(!m||!(m.inn||[]).length)return"";
+ const bl=o=>{const[a,b]=String(o).split(".");return(+a||0)*6+(+b||0)};
+ return `<details class="scd"><summary>Full scorecard</summary><div class="scd-in">${m.inn.map(i=>`<h4><i class="dot" style="background:${T[i.t].c}"></i><span>${T[i.t].s}</span><b>${i.r}${i.w<10?"/"+i.w:""}</b><small>${esc(String(i.o).replace(/\.0$/,""))} ov</small></h4>
+ <table><thead><tr><th scope="col">Batting</th><th scope="col">R</th><th scope="col">B</th><th scope="col">4s</th><th scope="col">6s</th><th scope="col">SR</th></tr></thead><tbody>${i.bat.map(b=>`<tr><td>${esc(b[0])}</td><td class="k${b[5]?"":" no"}">${b[1]}${b[5]?"":"*"}</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td><td>${b[2]?Math.round(b[1]*100/b[2]):"–"}</td></tr>`).join("")}<tr class="x"><td>Extras</td><td>${i.x}</td><td colspan="4"></td></tr></tbody></table>
+ <table><thead><tr><th scope="col">Bowling</th><th scope="col">O</th><th scope="col">R</th><th scope="col">W</th><th scope="col">Dots</th><th scope="col">Econ</th></tr></thead><tbody>${i.bowl.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${b[3]}</td><td class="k">${b[4]}</td><td>${b[5]}</td><td>${bl(b[1])?(b[3]*6/bl(b[1])).toFixed(1):"–"}</td></tr>`).join("")}</tbody></table>`).join("")}<p class="scd-key">* not out · SR strike rate · Econ runs an over</p></div></details>`};
 const sumHtml=r=>{const safeU=/^https?:\/\//.test(r.url||"")?r.url:"";
  return `<div class="msum"><div class="h-top"><span class="kick">Match summary</span>${r.pom?`<span class="m-pom">Player of the match <b>${esc(r.pom)}</b></span>`:""}</div>
  <div class="m-sc">${(r.inn||[]).filter(i=>T[i[0]]).map(i=>`<div class="m-inn${i[0]===r.winner?" win":""}"><span><i class="dot" style="background:${T[i[0]].c}"></i>${T[i[0]].n}</span><b>${esc(i[1])}</b><small>${esc(i[2]||"")} ov</small></div>`).join("")}</div>
  <p class="m-res">${r.winner&&T[r.winner]?`<b>${T[r.winner].s} won by ${esc(r.margin)}</b>${r.note?" "+esc(r.note):""}`:`<b>${esc(r.margin||"No result")}</b>`}</p>
  ${r.summary?`<p class="m-txt">${esc(r.summary)}</p>`:""}
  ${(r.top||[]).length?`<div class="m-top">${r.top.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+ ${scoreHtml(r.m)}
  <div class="sacts">${safeU?`<a class="slink" href="${esc(safeU)}" target="_blank" rel="noopener">Full report${r.source?" on "+esc(r.source):""}</a>`:""}<button type="button" class="ig-btn" data-igm="${r.m}" data-fmt="post">Post graphic</button><button type="button" class="ig-btn" data-igm="${r.m}" data-fmt="story">Story graphic</button></div><div class="ig-panel" hidden></div></div>`};
 fetch("results.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{RES={};for(const r of (j.results||[]))if(r&&r.m)RES[r.m]=r;drawFx();if(window.drawLadder)window.drawLadder();if(window.drawCal)window.drawCal();if(window.drawTeam)window.drawTeam()}).catch(()=>{});
 const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textContent=t[0];document.getElementById("fx-intro").textContent=t[1];document.getElementById("fx-h").textContent=t[2];document.getElementById("fx-sub").textContent=t[3];
@@ -1480,7 +1497,7 @@ const drawFx=()=>{const t=FXT[comp];document.getElementById("fx-title").textCont
     ${team(f[2])}<span class="fc-v">v</span>${team(f[3])}
     <span class="fc-ven">${V[f[4]]}${club!=="ALL"?` · ${f[2]===club?"Home":"Away"}`:""}</span>
     ${rs?`<span class="fc-res"><b>${w&&T[w]?`${T[w].s} won by ${esc(rs.margin)}`:esc(rs.margin||"No result")}</b></span>`:""}
-    <span class="fc-go">${isOpen?"Hide details":rs?"Match summary":"Form & meetings"}</span></button>`;
+    <span class="fc-go">${isOpen?"Hide details":rs?"Summary & scorecard":"Form & meetings"}</span></button>`;
    if(isOpen)html+=`<div class="fx-det">${rs?sumHtml(rs):""}${h2hHtml(f[2],f[3],rs?isoD(f):null)}</div>`}
   html+="</div>"}
  if(!groups.length)html=`<p class="nempty">${stF==="DONE"?"No results yet for this filter.":"No games left for this filter."}</p>`;
@@ -1719,7 +1736,7 @@ const SG_HL=[["Ben Stokes","STR","England","Full season on a deal reported at ar
    <p class="ts-key">${all?"Inn innings · ":""}R runs · B balls · SR strike rate · ${all?"Gm games · ":""}O overs · Econ runs an over · Dots dot balls${all?"":" · * not out"}. Gold numbers lead the team (strike rate from 10 balls, economy from 2 overs). Tap a column to sort.</p>`};
  box.addEventListener("click",e=>{const g=e.target.closest("[data-tsg]");if(g){G=g.dataset.tsg==="all"?"all":+g.dataset.tsg;window.drawTS();return}
   const s=e.target.closest("[data-tss]");if(s){const[kd,c]=s.dataset.tss.split(":");SORT[kd]=[c,0];window.drawTS()}});
- fetch("scorecards.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SC=j.matches||[];load=1;window.SC16=SC;if(window.onSC16)window.onSC16();window.drawTS()}).catch(()=>{load=-1;window.drawTS()});
+ fetch("scorecards.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SC=j.matches||[];load=1;window.SC16=SC;if(openRow&&comp==="BBL")drawFx();if(window.onSC16)window.onSC16();window.drawTS()}).catch(()=>{load=-1;window.drawTS()});
 }
 
 /* BBL|16 player totals from scorecards.json: strike-rate chips on the squad list, and the Compare players panel */

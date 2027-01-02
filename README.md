@@ -8,3 +8,5 @@ The public website at https://cricketinsider.au, built from the CricketInsider.a
 
 The public site leaves off the Instagram graphic and caption buttons and the Reset button, which stay on the artifact.
 To update: copy the artifact's files into `app/`, run `python3 build.py`, then commit and push.
+
+`shell/analytics.html` also holds the game counter: it adds one to a private daily total when a game is started or finished (no names, IDs or cookies). It is added to the public page only.

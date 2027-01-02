@@ -631,7 +631,10 @@ tr.tst{cursor:pointer}tr.tst:hover td,tr.tst.open td{background:var(--panel2)}tr
 .scd summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;font-size:14.5px;font-weight:800;color:var(--gold)}
 .scd summary::-webkit-details-marker{display:none}.scd summary::after{content:"▾"}.scd[open] summary::after{content:"▴"}
 .scd summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:12px}
-.scd-in{padding:0 10px 12px}.scd h4{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font-size:15px;font-weight:800}.scd h4 span{flex:1}.scd h4 b{font-size:20px;font-weight:900;font-style:italic}.scd h4 small{font-size:12px;color:var(--muted);font-weight:600}
+.scd-in{padding:0 10px 12px}
+.scd-share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:2px 0 4px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#06121f;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.scd-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.scd-share:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.scd-pan{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 4px}.scd-pan[hidden]{display:none}.scd-pan .ig-note{text-align:center}.scd h4{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px;font-size:15px;font-weight:800}.scd h4 span{flex:1}.scd h4 b{font-size:20px;font-weight:900;font-style:italic}.scd h4 small{font-size:12px;color:var(--muted);font-weight:600}
 .scd table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 10px;table-layout:fixed}
 .scd th{width:13%;padding:7px 2px;text-align:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);border-bottom:2px solid var(--line)}
 .scd th:first-child{width:auto;text-align:left}.scd td{padding:8px 2px;text-align:center;border-bottom:1px solid rgba(36,64,106,.6);font-variant-numeric:tabular-nums}
@@ -1375,7 +1378,7 @@ const resLine=r=>{if(!r.winner)return `<span class="fx-res"><b>${esc(r.margin||"
 /* full scorecard of a played BBL game, from scorecards.json */
 const scoreHtml=n=>{const m=(window.SC16||[]).find(x=>x.m===n);if(!m||!(m.inn||[]).length)return"";
  const bl=o=>{const[a,b]=String(o).split(".");return(+a||0)*6+(+b||0)};
- return `<details class="scd"><summary>Full scorecard</summary><div class="scd-in">${m.inn.map(i=>`<h4><i class="dot" style="background:${T[i.t].c}"></i><span>${T[i.t].s}</span><b>${i.r}${i.w<10?"/"+i.w:""}</b><small>${esc(String(i.o).replace(/\.0$/,""))} ov</small></h4>
+ return `<details class="scd"><summary>Full scorecard</summary><div class="scd-in"><button type="button" class="scd-share" data-scs="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg>Share this scorecard</button><div class="scd-pan" hidden></div>${m.inn.map(i=>`<h4><i class="dot" style="background:${T[i.t].c}"></i><span>${T[i.t].s}</span><b>${i.r}${i.w<10?"/"+i.w:""}</b><small>${esc(String(i.o).replace(/\.0$/,""))} ov</small></h4>
  <table><thead><tr><th scope="col">Batting</th><th scope="col">R</th><th scope="col">B</th><th scope="col">4s</th><th scope="col">6s</th><th scope="col">SR</th></tr></thead><tbody>${i.bat.map(b=>`<tr><td>${esc(b[0])}</td><td class="k${b[5]?"":" no"}">${b[1]}${b[5]?"":"*"}</td><td>${b[2]}</td><td>${b[3]}</td><td>${b[4]}</td><td>${b[2]?Math.round(b[1]*100/b[2]):"–"}</td></tr>`).join("")}<tr class="x"><td>Extras</td><td>${i.x}</td><td colspan="4"></td></tr></tbody></table>
  <table><thead><tr><th scope="col">Bowling</th><th scope="col">O</th><th scope="col">R</th><th scope="col">W</th><th scope="col">Dots</th><th scope="col">Econ</th></tr></thead><tbody>${i.bowl.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${b[3]}</td><td class="k">${b[4]}</td><td>${b[5]}</td><td>${bl(b[1])?(b[3]*6/bl(b[1])).toFixed(1):"–"}</td></tr>`).join("")}</tbody></table>`).join("")}<p class="scd-key">* not out · SR strike rate · Econ runs an over</p></div></details>`};
 const sumHtml=r=>{const safeU=/^https?:\/\//.test(r.url||"")?r.url:"";
@@ -1429,6 +1432,12 @@ document.getElementById("fx-body").addEventListener("click",e=>{const tr=e.targe
 /* open one Test in Fixtures (Tests view), from the calendar */
 window.openTestFx=k=>{comp="TEST";try{localStorage.setItem("bbl16comp","TEST")}catch(e){}openTest=TST[k]?k:null;drawFx();location.hash="fixtures";
  setTimeout(()=>{const t=[...document.querySelectorAll(".fxc.tst")].find(x=>x.dataset.tk===k);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true})}},80)};
+/* Share this scorecard: an Instagram story graphic of both innings */
+document.getElementById("fx-body").addEventListener("click",e=>{const b=e.target.closest(".scd-share");if(!b||!window.igShare)return;const n=+b.dataset.scs,r=RES[n],f=F.find(x=>x[0]===n),m=(window.SC16||[]).find(x=>x.m===n);if(!r||!f||!m)return;
+ const[dd,mm]=f[1].split("/").map(Number),w=T[r.winner],sh=t=>{const a=t.split(" ");return a.length>1?a[0][0]+" "+a.slice(1).join(" "):t};
+ window.igShare("scorecard",{kicker:`BBL|16 · MATCH ${n} SCORECARD`,day:new Date(Date.UTC(mm===12?2026:2027,mm-1,dd)).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}).replace(",",""),headline:w?`${w.s} win by ${r.margin}`:(r.margin||"No result"),colors:[T[f[2]].c,T[f[3]].c],venue:V[f[4]],pom:r.pom||"",
+  cards:m.inn.map(i=>({nick:T[i.t].s,color:T[i.t].c,win:i.t===r.winner,score:i.r+(i.w<10?"/"+i.w:""),overs:String(i.o).replace(/\.0$/,""),bat:i.bat.map(x=>[sh(x[0]),x[1]+(x[5]?"":"*"),x[2]]),bowl:i.bowl.map(x=>[sh(x[0]),x[4]+"/"+x[3],x[1]])})),
+  footer:"Full scorecards on the website",file:"match"+n},b.parentElement.querySelector(".scd-pan"))});
 const igtClick=e=>{const b=e.target.closest(".ig-btn[data-igt]");if(!b||!window.igMake)return;const t=TST[b.dataset.igt];if(!t)return;
  const s=INTL.find(x=>t.key.startsWith(x.s+"|")),m=s&&s.m.find(x=>s.s+"|"+x[0]===t.key),d=t.days.find(x=>x.d===+b.dataset.day);if(!s||!m||!d)return;
  const last=(d.d===t.days.length&&!t.live),[a,c]=s.c;
@@ -2610,12 +2619,39 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     const footY = H - (S ? 268 : 70), bottom = footY - (S ? 70 : 50);
     // headline
     y += S ? 70 : 50;
-    const maxLines = kind === 'result' || kind === 'ladder' || kind === 'leaders' ? 2 : (S ? 5 : 4); let hs = kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' || kind === 'leaders' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
-    for (; hs >= 56; hs -= 4) { ctx.font = `900 ${hs}px ${FAM}`; hl = wrap(ctx, d.headline, MAXW); if (hl.length <= maxLines) break; }
+    const maxLines = kind === 'scorecard' ? 1 : kind === 'result' || kind === 'ladder' || kind === 'leaders' ? 2 : (S ? 5 : 4); let hs = kind === 'scorecard' ? 84 : kind === 'result' ? (S ? 104 : 92) : kind === 'ladder' || kind === 'leaders' ? (S ? 96 : 76) : (S ? 100 : 84), hl;
+    for (; hs >= (kind === 'scorecard' ? 44 : 56); hs -= 4) { ctx.font = `900 ${hs}px ${FAM}`; hl = wrap(ctx, d.headline, MAXW); if (hl.length <= maxLines) break; }
     const hLead = Math.round(hs * 1.08); ctx.fillStyle = FG; hl.forEach((ln, i) => ctx.fillText(ln, X, y + hs + i * hLead));
     y += hs + (hl.length - 1) * hLead + (S ? 48 : 36);
 
-    if (kind === 'ladder') {
+    if (kind === 'scorecard') {
+      // venue and player of the match, then both innings: batting on the left, bowling on the right
+      y -= 14; ctx.font = `600 28px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText([d.venue, d.day].filter(Boolean).join(' · '), X, y + 28); y += 46;
+      if (d.pom) { ctx.font = `700 28px ${FAM}`; ctx.fillStyle = GOLD; ctx.fillText('Player of the match: ' + d.pom, X, y + 28); y += 46; }
+      y += 8;
+      const cs = d.cards || [], rowsOf = c => Math.max(c.bat.length, c.bowl.length), headH = 74, gapC = 22, padB = 14, n = cs.reduce((a, c) => a + rowsOf(c), 0) || 1;
+      const rh = Math.min(44, Math.floor((bottom + 14 - y - cs.length * (headH + padB) - gapC) / n)), fs = Math.min(28, Math.round(rh * 0.74));
+      const fit = (t, w, wt) => { let z = fs; ctx.font = `${wt} ${z}px ${FAM}`; while (z > 16 && ctx.measureText(t).width > w) { z--; ctx.font = `${wt} ${z}px ${FAM}`; } };
+      cs.forEach(c => {
+        const h = headH + rowsOf(c) * rh + padB;
+        rr(ctx, X, y, MAXW, h, 24); ctx.fillStyle = PANEL; ctx.fill(); ctx.lineWidth = c.win ? 4 : 2; ctx.strokeStyle = c.win ? GOLD : LINE; ctx.stroke();
+        ctx.fillStyle = hex(c.color) || MUTED; rr(ctx, X + 24, y + 18, 10, 40, 5); ctx.fill();
+        ctx.font = `900 40px ${FAM}`; ctx.fillStyle = FG; ctx.fillText(c.nick, X + 50, y + 52);
+        ctx.textAlign = 'right'; ctx.font = `700 24px ${FAM}`; ctx.fillStyle = MUTED; const ot = c.overs + ' ov', ow = ctx.measureText(ot).width; ctx.fillText(ot, X + MAXW - 26, y + 51);
+        ctx.font = `italic 900 50px ${FAM}`; ctx.fillStyle = c.win ? GOLD : FG; ctx.fillText(c.score, X + MAXW - 26 - ow - 16, y + 54); ctx.textAlign = 'left';
+        const mid = X + 486, R1 = mid - 20, R2 = X + MAXW - 26, by = y + headH;
+        ctx.fillStyle = LINE; ctx.fillRect(mid, by + 2, 2, h - headH - padB - 2);
+        c.bat.forEach((q, i) => { const b = by + i * rh + rh * 0.72, no = q[1].slice(-1) === '*';
+          fit(q[0], 290, 600); ctx.fillStyle = '#DCE4EE'; ctx.fillText(q[0], X + 26, b);
+          ctx.textAlign = 'right'; ctx.font = `600 ${Math.round(fs * 0.86)}px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText('(' + q[2] + ')', R1, b);
+          ctx.font = `900 ${fs}px ${FAM}`; ctx.fillStyle = no ? GOLD : FG; ctx.fillText(q[1], R1 - 66, b); ctx.textAlign = 'left'; });
+        c.bowl.forEach((q, i) => { const b = by + i * rh + rh * 0.72;
+          fit(q[0], 236, 600); ctx.fillStyle = '#DCE4EE'; ctx.fillText(q[0], mid + 22, b);
+          ctx.textAlign = 'right'; ctx.font = `600 ${Math.round(fs * 0.86)}px ${FAM}`; ctx.fillStyle = MUTED; ctx.fillText('(' + q[2] + ')', R2, b);
+          ctx.font = `900 ${fs}px ${FAM}`; ctx.fillStyle = +q[1].split('/')[0] >= 3 ? GOLD : FG; ctx.fillText(q[1], R2 - 66, b); ctx.textAlign = 'left'; });
+        y += h + gapC;
+      });
+    } else if (kind === 'ladder') {
       const rows = d.rows || [], n = rows.length || 1;
       const headH = 44, rh = Math.min(S ? 118 : 84, Math.floor((bottom - y - headH - 16) / n)), gap = Math.max(6, Math.round(rh * 0.1));
       const cx = { pos: X + 40, club: X + 96, p: X + 450, w: X + 512, l: X + 574, pts: X + 648, nrr: X + 752, left: X + MAXW - 48 };
@@ -2731,6 +2767,28 @@ document.getElementById("reset-btn").addEventListener("click",()=>{
     ctx.font = `900 30px ${FAM}`; ctx.fillStyle = GOLD; const hd = '@cricketinsider.au'; ctx.fillText(hd, X + MAXW - ctx.measureText(hd).width, footY);
     return cv;
   }
+
+  // a story graphic any visitor can share: preview first, then the phone's own share sheet (or a saved image)
+  window.igShare = async function (kind, d, panel) {
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    panel.hidden = false; const note = mk('p', 'ig-note', 'Making the graphic…'); panel.replaceChildren(note);
+    let cv, blob; try { cv = await render(kind, 'story', d); blob = await new Promise(f => cv.toBlob(f, 'image/png')); } catch (e) { blob = null; }
+    if (!blob) { note.textContent = 'Could not make the graphic here.'; return; }
+    const name = 'cricketinsider-' + kind + '-' + d.file + '.png', file = new File([blob], name, { type: 'image/png' });
+    const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+    const img = mk('img', 'ig-img'); img.src = cv.toDataURL('image/png'); img.alt = 'Scorecard story graphic: ' + d.headline;
+    const row = mk('div', 'ig-actions'), go = mk('button', 'ig-save', can ? 'Share to story' : 'Save image'), close = mk('button', 'ig-close', 'Close'); go.type = close.type = 'button'; row.append(go, close);
+    note.textContent = can ? 'Tap Share to story, then pick Instagram.' : 'Save it, then add it to your story.';
+    panel.replaceChildren(row, note, img);
+    close.addEventListener('click', () => { panel.replaceChildren(); panel.hidden = true; });
+    const save = async () => {
+      let dl = null; try { dl = (typeof claude !== 'undefined' && claude.use) ? await claude.use('downloads') : null; } catch (e) { dl = null; }
+      if (dl) { try { await dl.save({ filename: name, data: blob }); note.textContent = 'Saved. Add it to your story from your photos.'; } catch (e) { note.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Press and hold the image to save it.'; } return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      note.textContent = 'Saved. Add it to your story from your photos.';
+    };
+    go.addEventListener('click', () => { if (!can) { save(); return; } navigator.share({ files: [file] }).catch(e => { if (!e || e.name !== 'AbortError') save(); }); });
+  };
 
   window.igMake = async function (kind, fmt, d, panel) {
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };

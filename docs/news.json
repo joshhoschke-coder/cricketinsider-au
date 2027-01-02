@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:18:18Z",
+ "updated": "2027-01-02T03:15:11Z",
  "stories": [
   {
    "id": "c167",
@@ -90,6 +90,17 @@
    "date_exact": "yes",
    "teams": [],
    "summary": "Starc is pushing to return from his hamstring issue for the series-deciding SCG Test against New Zealand, without letting the India tour weigh on the call. Nearing 37, he has committed to the heavy Test schedule ahead and says this year's World Cup will be his white-ball farewell.",
+   "league": "Test"
+  },
+  {
+   "id": "c172",
+   "headline": "Australia v New Zealand, fourth Test: match preview",
+   "url": "https://www.cricket.com.au/news/4627475/australia-v-new-zealand-third-test-match-preview-guide-ayntkg-sydney-scg-new-years-test-broadcast-details-how-to-watch-team-news-session-start-times-2026-2027",
+   "source": "cricket.com.au",
+   "date": "2027-01-01",
+   "date_exact": "yes",
+   "teams": [],
+   "summary": "New Zealand head to the SCG needing only a draw to lift the Trans-Tasman Trophy for the first time in 41 years, at a ground where they have never won a Test. Australia are unbeaten in Sydney since 2011, and spin has been a bigger factor there in this summer's Shield games.",
    "league": "Test"
   },
   {
@@ -733,20 +744,6 @@
    "teams": [],
    "summary": "Josh Hazlewood says lingering lower-back trouble dating back to the October series against South Africa is why he sat out Perth and Adelaide, with the team playing it safe. Mitchell Starc and Matt Renshaw are both aiming to be fit for the Sydney Test.",
    "league": "Test"
-  },
-  {
-   "id": "c131",
-   "headline": "Sydney Thunder v Melbourne Renegades: match preview",
-   "url": "https://www.cricket.com.au/news/4628121/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets",
-   "source": "cricket.com.au",
-   "date": "2026-12-26",
-   "date_exact": "yes",
-   "teams": [
-    "Thunder",
-    "Renegades"
-   ],
-   "summary": "The Thunder have left out Nic Maddinson and called up Reiley Mark for Sunday night's clash, with David Warner and Cameron Bancroft set to lead the batting. Harry Manenti joins the Renegades squad with Caleb Jewell hurt, while Chris Lynn returns.",
-   "league": "BBL"
   },
   {
    "id": "c85",
